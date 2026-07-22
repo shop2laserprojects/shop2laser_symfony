@@ -1,0 +1,38 @@
+services:
+  mailer:
+    image: axllent/mailpit
+    ports:
+      - "1025"
+      - "8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+  # Lokaler WebDAV-Server zum Testen des WebDAV-Exports
+  # Credentials: test / test  |  http://localhost:8080
+  webdav:
+    image: bytemark/webdav
+    ports:
+      - "8080:80"
+    environment:
+      AUTH_TYPE: Basic
+      USERNAME: test
+      PASSWORD: test
+    volumes:
+      - ./var/webdav_test:/var/lib/dav/data
+
+  # Lokaler FTP-Server zum Testen des FTPS-Exports
+  # Credentials: test / test  |  localhost:21
+  # Hinweis: SSL/TLS ist deaktiviert – FileTransferService ggf. auf ssl: false setzen für lokalen Test
+  ftps:
+    image: delfer/alpine-ftp-server
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    environment:
+      USERS: "test|test|/ftp/test|1000"
+      ADDRESS: "127.0.0.1"
+      MIN_PORT: 21100
+      MAX_PORT: 21110
+    volumes:
+      - ./var/ftps_test:/ftp/test

@@ -1,0 +1,19 @@
+{% extends 'color/_layout.html.twig' %}
+{% trans_default_domain 'color' %}
+
+{% block title %}{{ 'color.new.title'|trans }}{% endblock %}
+
+{% block color_content %}
+    <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
+        {{ 'color.new.header'|trans }}
+    </h1>
+
+    <div class="bg-white shop2laserclass rounded-lg shadow p-6">
+        {{ include('color/_form.html.twig') }}
+    </div>
+
+    {% include '_partials/explanation_toggle.html.twig' with {
+        title: 'explanations.color.title',
+        text: 'explanations.color.text'
+    } %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% trans_default_domain 'base' %}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Access Denied{% endblock %}
+
+{% block base_body %}
+    <div class="flex flex-col items-center justify-center min-h-screen px-4 py-8 bg-gray-100">
+        <div class="w-full max-w-lg p-8 bg-white rounded-lg shadow-md">
+            <div class="flex flex-col items-center">
+
+                <a href="{{ path('app_task_index') }}">
+                    <img
+                            src="{{ asset(customer_logo()) }}"
+                            alt="Zur Startseite"
+                            class="max-w-[60%] md:max-w-[100%]"
+                            width="230"
+                    >
+                </a>
+
+                <h1 class="mt-8 mb-4 text-3xl font-bold text-center text-gray-800">
+                    403 – Our Server’s Having a Meltdown 😵‍💫
+                </h1>
+
+                <p class="mb-8 text-center text-gray-600">
+                    Something went horribly wrong. The hamsters powering our servers are on a break. But don’t worry – our team is on it with coffee and duct tape!
+                </p>
+
+                <a href="{{ path('app_landing') }}" class="mb-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                    {{ 'base.error.404.back_home'|trans }}
+                </a>
+
+                <a href="mailto:info@example.com" class="mb-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                    Contact our (still sane) Support
+                </a>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

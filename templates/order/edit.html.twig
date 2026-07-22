@@ -1,0 +1,23 @@
+{% extends 'order/_layout.html.twig' %}
+{% trans_default_domain 'order' %}
+
+{% block title %}{{ 'order.edit.title'|trans }}{% endblock %}
+
+{% block order_content %}
+	<h1 class="text-3xl font-semibold text-black mb-4">
+		{{ 'order.edit.header'|trans }}
+	</h1>
+
+	<div class="bg-white shop2laserclass rounded-lg shadow p-4">
+
+		{{ include('order/_form.html.twig', {'button_label': 'order.edit.refresh_button'|trans }) }}
+
+	</div>
+
+
+	{% include '_partials/explanation_toggle.html.twig' with {
+		title: 'explanations.order_edit.title',
+		text: 'explanations.order_edit.text'
+	} %}
+
+{% endblock %}

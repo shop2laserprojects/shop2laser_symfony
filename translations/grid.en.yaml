@@ -1,0 +1,147 @@
+grid:
+  orientation:
+    horizontal: Horizontal
+    vertical: Vertical
+  list:
+    title: 'Grids'
+    header: 'Grids'
+    table_header_id: 'ID'
+    table_header_name: 'Name'
+    table_header_work_surface_width: 'Work Surface Width ↔'
+    table_header_work_surface_height: 'Work Surface Height ↕'
+    table_header_start_margin_top: 'Start Margin Top ↧'
+    table_header_start_margin_left: 'Start Margin Left ↦'
+    table_header_columns_max: 'Maximum Columns'
+    table_header_rows_max: 'Maximum Rows ↕'
+    table_header_column_margin: 'Column Margin ↔'
+    table_header_row_margin: 'Row Margin ↕'
+    table_header_product_orientation: 'Product Orientation'
+    table_header_mtime: 'Last Modified'
+    table_header_laser: 'Laser'
+    table_header_products: 'Products'
+    table_header_counter: 'Product&nbsp;Count'
+    create_new: 'Add Grid'
+    no_results: 'No grids found.'
+    no_products_linked: 'No products selected.'
+    pagination_previous: 'Previous'
+    pagination_next: 'Next'
+    pagination_first: 'First'
+    pagination_last: 'Last'
+    pagination_page: 'Page'
+    pagination_of: 'of'
+    pagination_total: 'entries'
+    pagination_showing: 'Showing'
+    pagination_to: 'to'
+    pagination_entries: 'entries'
+
+    action:
+      show: 'Show'
+      edit: 'Edit'
+      delete: 'Delete'
+
+  edit:
+    title: 'Edit Grid'
+    preview_title: "Grid Preview"
+    header: 'Edit Grid'
+    update_button: 'Save'
+    back_to_list: 'Cancel'
+    demoorders_headline: 'Test the Grid'
+    demoorders_text: 'To verify that the product and grid are set up correctly, we recommend using test orders for validation.'
+
+  new:
+    title: 'New Grid'
+    header: 'Add Grid'
+    back_to_list: 'Cancel'
+    save_button: "Save"
+    preview_title: "Preview"
+    preview_description: "Grid preview"
+
+  show:
+    title: 'Grid'
+    header: 'Grid'
+    id: 'ID'
+    name: 'Name'
+    work_surface_width: 'Work Surface Width ↔'
+    work_surface_height: 'Work Surface Height ↕'
+    start_margin_top: 'Start Margin Top ↧'
+    start_margin_left: 'Start Margin Left ↦'
+    columns_max: 'Maximum Columns ⋯'
+    rows_max: 'Maximum Rows ⋮'
+    column_margin: 'Column Margin ↔'
+    row_margin: 'Row Margin ↕'
+    product_orientation: 'Product Orientation'
+    notes: 'Notes'
+    mtime: 'Last Modified'
+    ctime: 'Date Created'
+    back_to_list: 'Cancel'
+    edit: 'Edit'
+    products: 'Products'
+    no_products: 'No products linked to Grid.'
+
+  delete:
+    confirm_message: 'Are you sure you want to delete this grid?'
+    button: 'Delete'
+    disabled_tooltip: 'The grid cannot be deleted because it is used in tasks.'
+
+  form:
+    name: 'Name'
+    work_surface_width: 'Work Surface Width ↔'
+    work_surface_height: 'Work Surface Height ↕'
+    start_margin_top: 'Start Margin Top ↧'
+    start_margin_left: 'Start Margin Left ↦'
+    columns_max: 'Maximum Columns ⋯'
+    rows_max: 'Maximum Rows ⋮'
+    column_margin: 'Column Margin ↔'
+    row_margin: 'Row Margin ↕'
+    laser_id: 'Laser'
+    laser_placeholder: 'Select a laser'
+    product_orientation: 'Product Orientation'
+    notes: 'Notes'
+    notes_placeholder: 'Additional notes about the grid...'
+    product_id: 'Product'
+    product_variant_id: 'Product Variant'
+    select_products: 'Select Products'
+    save_button: 'Save'
+    save_and_close_button: 'Save and Close'
+    max_columns_hint: 'Maximum'
+    max_rows_hint: 'Maximum'
+    max_start_margin_top_hint: 'Maximum'
+    max_start_margin_left_hint: 'Maximum'
+    product_count_title: 'Product Count'
+    product_count_description: 'Columns × Rows = Total number of products'
+    products: 'Products'
+
+  product_selector:
+    title: 'Select Products'
+    search: 'Search'
+    search_placeholder: 'Search product...'
+    showing: 'Showing'
+    products: 'Products'
+    loading: 'Loading products...'
+    cancel: 'Cancel'
+    confirm: 'Save and Close'
+    no_products_selected: 'No products selected.'
+    no_products_selected_display: 'No products selected.'
+    loading_selected_products: 'Loading selected products...'
+    no_products_found: 'No products found.'
+    error_loading_products: 'Error loading products.'
+
+  generate_svg:
+    button: 'Generate SVG Preview for Grid'
+    button_disabled: 'Save grid to generate SVG preview'
+    no_products: 'No products found in grid. Please add products first.'
+    error: 'Error generating SVG preview'
+    error_title: 'Error'
+
+  validation:
+    columns_max_required: 'The number of columns cannot be empty.'
+    columns_max_positive: 'The maximum number of columns must be greater than 0.'
+    rows_max_required: 'The number of rows cannot be empty.'
+    rows_max_positive: 'The maximum number of rows must be greater than 0.'
+    columns_max_min: 'The number of columns must be at least 1.'
+    columns_max_invalid: 'The number of columns must be an integer.'
+    rows_max_min: 'The number of rows must be at least 1.'
+    rows_max_invalid: 'The number of rows must be an integer.'
+
+flash:
+  grid_saved_successfully: 'The grid was successfully saved.'

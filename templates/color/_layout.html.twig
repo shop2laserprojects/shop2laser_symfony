@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block base_body %}
+    {% include '_partials/subscription_alert_banner.html.twig' %}
+
+    <div class="flex flex-wrap {% if app.user and app.user.isDemoAccount %}min-h-calc{% else %}min-h-dvh{% endif %}">
+        {% include '_partials/sidebar.html.twig' %}
+
+        <div class="flex-1 flex flex-col bg-dot-pattern">
+            <main class="flex-1 pl-6 md:pl-2 pe-6 pt-6 pb-6">
+                <div class="w-full">
+                    {% block color_content %}{% endblock %}
+                </div>
+            </main>
+        </div>
+    </div>
+{% endblock %}

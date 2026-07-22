@@ -1,0 +1,243 @@
+help:
+  title: "Centro de Ayuda"
+  heading: "Centro de Ayuda"
+  navigation:
+    title: "Documentación"
+    overview: "Resumen"
+    getting_started: "Primeros Pasos"
+    etsy_integration: "Integración con Etsy"
+    laser_setup: "Configuración del Láser"
+    shop_integrations: "Integraciones de Tienda"
+    shopify_integration: "Integración con Shopify"
+    book_demo: "Reservar Demo"
+
+  index:
+    title: "Ayuda para automatizar tus trabajos individuales de láser"
+    intro: "Bienvenido al Centro de Ayuda de SHOP2LASER. Aquí encontrarás documentación, guías y respuestas a preguntas comunes sobre el uso de nuestra plataforma."
+    read_more: "Leer más"
+    getting_started:
+      title: "Primeros Pasos"
+      description: "Aprende los conceptos básicos de SHOP2LASER y cómo configurar tu cuenta."
+    etsy_integration:
+      title: "Integración con Etsy"
+      description: "Aprende cómo conectar tu tienda Etsy a SHOP2LASER."
+    laser_setup:
+      title: "Configuración del Láser"
+      description: "Configura los ajustes de tu láser para obtener resultados óptimos."
+    contact_support:
+      title: "¿Necesitas más ayuda?"
+      description: "¿No encuentras lo que buscas? Contacta con nuestro equipo de soporte."
+      link: "Contactar Soporte"
+
+  getting_started:
+    title: "Primeros pasos con SHOP2LASER"
+    intro: "¡Bienvenido a SHOP2LASER! Esta guía te ayudará a comenzar con nuestra plataforma y a configurar tu cuenta para el éxito."
+    account_setup:
+      title: "Configuración de la Cuenta"
+      description: "Después de registrarte en SHOP2LASER, sigue estos pasos para configurar tu cuenta:"
+      item1: "Completa la información de tu perfil, incluyendo el nombre de tu empresa y datos de contacto"
+      item2: "Elige un plan de suscripción que se adapte a las necesidades de tu negocio"
+      item3: "Configura tu método de pago"
+    laser_setup:
+      title: "Configuración del Láser"
+      description: "Para comenzar a crear trabajos de láser, necesitas configurar los ajustes de tu láser:"
+      item1: "Ve a \"Configuración\" > \"Láseres\""
+      item2: "Haz clic en \"Agregar Nuevo Láser\""
+      item3: "Introduce las especificaciones de tu láser, incluyendo:"
+      item3_1: "Nombre del láser (p. ej., \"Láser Principal del Taller\")"
+      item3_2: "Tipo de láser (CO₂, Fibra, Diodo, etc.)"
+      item3_3: "Dimensiones del área de trabajo"
+      item3_4: "Software usado (Lightburn, RDWorks, etc.)"
+      item4: "Haz clic en \"Guardar\""
+      note: "Para instrucciones detalladas sobre la configuración del láser, consulta nuestra <a href=\"{{ path('app_help_laser_setup') }}\" class=\"text-blue-600 dark:text-blue-400 hover:underline\">Guía de Configuración del Láser</a>."
+    shop_integration:
+      title: "Integración de Tienda"
+      description: "Conecta tu tienda online para importar pedidos automáticamente:"
+      item1: "Ve a \"Perfil\" > \"Credenciales API\""
+      item2: "Haz clic en \"Agregar Nueva Credencial API\""
+      item3: "Selecciona la plataforma de tu tienda (Etsy, Shopify, WooCommerce, etc.)"
+      item4: "Sigue las instrucciones específicas de la plataforma para conectar tu tienda"
+      note: "Para instrucciones específicas de Etsy, consulta nuestra <a href=\"{{ path('app_help_etsy_integration') }}\" class=\"text-blue-600 dark:text-blue-400 hover:underline\">Guía de Integración con Etsy</a>."
+    first_order:
+      title: "Procesando tu primer pedido"
+      description: "Una vez que tu tienda esté conectada, puedes comenzar a procesar pedidos:"
+      item1: "Ve a \"Pedidos\" para ver los pedidos importados"
+      item2: "Selecciona un pedido para procesar"
+      item3: "Haz clic en \"Crear Trabajo de Láser\""
+      item4: "Configura los ajustes y la disposición del trabajo"
+      item5: "Haz clic en \"Generar Trabajo\""
+      item6: "Descarga los archivos generados para tu software de láser"
+    next_steps:
+      title: "Próximos pasos"
+      description: "Después de configurar lo básico, explora estas funciones avanzadas:"
+      item1: "<strong>Plantillas Personalizadas</strong>: Crea plantillas para diseños usados frecuentemente"
+      item2: "<strong>Procesamiento por Lotes</strong>: Procesa múltiples pedidos a la vez"
+      item3: "<strong>Tareas Automáticas</strong>: Configura reglas para la creación automática de trabajos"
+      item4: "<strong>Generación de Plantillas</strong>: Crea plantillas de posicionamiento para resultados consistentes"
+    tip: "Consejo: Comienza con algunos pedidos de prueba para familiarizarte con el flujo antes de procesar todos tus pedidos de tienda."
+
+  etsy_integration:
+    title: "Guía de Integración con Etsy"
+    intro: "Esta guía te llevará paso a paso por el proceso de conectar tu tienda Etsy a SHOP2LASER, permitiéndote importar pedidos automáticamente y crear trabajos de láser."
+    prerequisites:
+      title: "Requisitos previos"
+      item1: "Una tienda Etsy activa con acceso de administrador"
+      item2: "Una cuenta SHOP2LASER con suscripción activa"
+    step1:
+      title: "Paso 1: Generar claves API de Etsy"
+      description: "Para conectar SHOP2LASER con tu tienda Etsy, necesitas crear claves API:"
+      item1: "Inicia sesión en tu cuenta Etsy"
+      item2: "Ve a \"Administrador de Tienda\" > \"Configuración\" > \"Opciones\" > \"Acceso API\""
+      item3: "Haz clic en \"Crear una nueva app\""
+      item4: "Rellena la información requerida:"
+      item4_1: "Nombre de la app: \"Integración SHOP2LASER\" (o el nombre que prefieras)"
+      item4_2: "Descripción: \"Integración para automatizar trabajos de láser desde pedidos de Etsy\""
+      item4_3: "URL de redirección: dejar por defecto"
+      item5: "Haz clic en \"Crear app\""
+      item6: "Copia tu \"Keystring\" y \"Shared Secret\" — los necesitarás en el siguiente paso"
+    warning: "Mantén tus claves API seguras. No las compartas ni expongas en repositorios públicos."
+    step2:
+      title: "Paso 2: Conectar Etsy con SHOP2LASER"
+      description: "Ahora que tienes tus claves API de Etsy, puedes conectar tu tienda a SHOP2LASER:"
+      item1: "Inicia sesión en tu cuenta SHOP2LASER"
+      item2: "Ve a \"Perfil\" > \"Credenciales API\""
+      item3: "Haz clic en \"Agregar nueva credencial API\""
+      item4: "Selecciona \"Etsy\" del menú desplegable"
+      item5: "Introduce tu Keystring en el campo \"API Key\""
+      item6: "Introduce tu Shared Secret en el campo \"API Secret\""
+      item7: "Haz clic en \"Guardar\""
+    step3:
+      title: "Paso 3: Configurar sincronización de pedidos"
+      description: "Después de conectar tu tienda Etsy, necesitas configurar cómo se sincronizan los pedidos:"
+      item1: "Ve a \"Configuración\" > \"Sincronización de pedidos\""
+      item2: "Activa \"Importación automática de pedidos\""
+      item3: "Configura la frecuencia de sincronización (recomendamos cada 30 minutos)"
+      item4: "Configura qué estados de pedido importar (normalmente pedidos \"Pagados\")"
+      item5: "Haz clic en \"Guardar configuración\""
+    testing:
+      title: "Prueba de la integración"
+      description: "Para verificar que tu integración con Etsy funciona correctamente:"
+      item1: "Ve a \"Pedidos\" > \"Importar pedidos\""
+      item2: "Haz clic en \"Importación manual\" para forzar una sincronización inmediata"
+      item3: "Comprueba que tus pedidos de Etsy aparecen en la lista de pedidos"
+    troubleshooting:
+      title: "Solución de problemas"
+      description: "Si tienes problemas con tu integración de Etsy:"
+      item1: "Verifica que tus claves API estén correctas"
+      item2: "Comprueba que tu app de Etsy esté aprobada y activa"
+      item3: "Asegúrate de que tu suscripción SHOP2LASER esté activa"
+      item4: "Revisa los registros de sincronización para mensajes de error específicos"
+    note: "Para asistencia adicional, contacta con nuestro equipo de soporte en support@example.com"
+
+  laser_setup:
+    title: "Guía de Configuración del Láser"
+    intro: "Configurar correctamente tu láser es esencial para obtener resultados óptimos con SHOP2LASER. Esta guía te llevará por el proceso de configurar tu láser en nuestro sistema."
+    adding_laser:
+      title: "Agregar un nuevo láser"
+      description: "Para agregar un nuevo láser a tu cuenta SHOP2LASER:"
+      item1: "Navega a \"Configuración\" > \"Láseres\" en la barra lateral"
+      item2: "Haz clic en el botón \"Agregar nuevo láser\""
+      item3: "Completa la información requerida (ver detalles abajo)"
+      item4: "Haz clic en \"Guardar\" para añadir el láser a tu cuenta"
+    laser_details:
+      title: "Detalles del Láser"
+      description: "Al agregar un láser, deberás proporcionar la siguiente información:"
+      basic_info:
+        title: "Información básica"
+        item1: "<strong>Nombre del láser</strong>: Un nombre descriptivo para identificar tu láser (p. ej., \"Láser CO₂ del Taller\", \"Láser de Fibra 30W\")"
+        item2: "<strong>Tipo de láser</strong>: Selecciona el tipo de láser que usas (CO₂, Fibra, Diodo, etc.)"
+        item3: "<strong>Fabricante</strong>: Marca o fabricante de tu máquina láser (opcional)"
+        item4: "<strong>Modelo</strong>: Modelo específico de tu máquina láser (opcional)"
+      work_area:
+        title: "Dimensiones del área de trabajo"
+        item1: "<strong>Ancho</strong>: Ancho del área de trabajo de tu láser en milímetros"
+        item2: "<strong>Alto</strong>: Alto del área de trabajo de tu láser en milímetros"
+        item3: "<strong>Posición del origen</strong>: Ubicación del punto origen (0,0) en tu láser (arriba-izquierda, abajo-izquierda, etc.)"
+        note: "Importante: Las dimensiones exactas del área de trabajo son cruciales para la generación correcta de trabajos. Mide cuidadosamente o consulta la documentación de tu láser."
+      software:
+        title: "Configuración del software"
+        item1: "<strong>Software</strong>: Selecciona el software que usas con tu láser (Lightburn, RDWorks, etc.)"
+        item2: "<strong>Formato de archivo</strong>: Elige el formato preferido para tus trabajos láser (SVG, AI, PDF, etc.)"
+    advanced_settings:
+      title: "Configuraciones avanzadas"
+      description: "Para un control más preciso de tus trabajos, puedes configurar estos ajustes avanzados:"
+      material_presets:
+        title: "Preajustes de materiales"
+        description: "Los preajustes te permiten guardar configuraciones óptimas para diferentes materiales:"
+        item1: "Haz clic en la pestaña \"Preajustes de Material\" en la configuración del láser"
+        item2: "Haz clic en \"Agregar nuevo material\""
+        item3: "Introduce el nombre del material (p. ej., \"Contrachapado 3mm\", \"Acrílico 5mm\")"
+        item4: "Configura los ajustes para este material:"
+        item4_1: "Potencia para corte y grabado"
+        item4_2: "Velocidad para corte y grabado"
+        item4_3: "Número de pasadas necesarias"
+        item4_4: "Configuración de enfoque (si aplica)"
+        item5: "Haz clic en \"Guardar\" para añadir el preajuste"
+      calibration:
+        title: "Calibración"
+        description: "La calibración asegura que los trabajos tengan dimensiones precisas:"
+        item1: "Haz clic en la pestaña \"Calibración\" en la configuración del láser"
+        item2: "Genera un patrón de prueba con \"Generar patrón de calibración\""
+        item3: "Descarga y ejecuta el patrón en tu láser"
+        item4: "Mide las dimensiones reales tras el corte"
+        item5: "Introduce los valores medidos en el formulario"
+        item6: "Haz clic en \"Guardar calibración\" para aplicar los ajustes"
+    managing_lasers:
+      title: "Gestionar múltiples láseres"
+      description: "Si tienes varias máquinas láser, puedes agregarlas todas a SHOP2LASER y cambiar fácilmente entre ellas al crear trabajos:"
+      item1: "Agrega cada láser siguiendo los pasos anteriores"
+      item2: "Al crear un trabajo láser, selecciona el láser adecuado del menú desplegable"
+      item3: "SHOP2LASER ajustará automáticamente la configuración según el láser seleccionado"
+    troubleshooting:
+      title: "Solución de problemas"
+      description: "Si tienes problemas con la configuración de tu láser:"
+      item1: "<strong>Dimensiones incorrectas</strong>: Verifica las dimensiones del área de trabajo y la calibración"
+      item2: "<strong>Compatibilidad de archivos</strong>: Asegúrate de haber seleccionado el software y formato correcto"
+      item3: "<strong>Posición del origen</strong>: Confirma que la posición del origen coincida con tu configuración real"
+    tip: "Consejo: Después de configurar tu láser, crea un trabajo de prueba con formas simples para verificar que todo funciona antes de procesar pedidos de clientes."
+
+  book_demo:
+    title: "Reservar una Demo"
+    intro: "Descubre cómo SHOP2LASER puede revolucionar tus procesos de láser. Agenda una demo gratuita y personalizada con nuestro equipo experto."
+    cta:
+      title: "¿Listo para tu demo?"
+      description: "Haz clic abajo para completar el formulario de demo y agendar una cita."
+      button: "Reservar Demo Ahora"
+    what_to_expect:
+      title: "Qué esperar"
+      intro: "En tu demo personalizada, te mostraremos:"
+    benefits:
+      analysis:
+        title: "Análisis de Objetivos Empresariales"
+        description: "Analizaremos juntos tus requerimientos y desafíos específicos."
+      efficiency:
+        title: "Hasta 80% de ahorro de tiempo"
+        description: "Aprende cómo automatizar y optimizar tus procesos de láser."
+      integration:
+        title: "Integración multicanal"
+        description: "Conecta Etsy, Amazon, Shopify y otras plataformas sin problemas."
+      best_practices:
+        title: "Mejores prácticas específicas de la industria"
+        description: "Benefíciate de soluciones probadas en tu sector."
+    process:
+      title: "Cómo funciona tu demo"
+      step1:
+        title: "Completa el formulario"
+        description: "Comparte tus datos de contacto y requerimientos de negocio."
+      step2:
+        title: "Agenda la cita"
+        description: "Nuestro equipo te contactará en 24 horas para agendar la demo."
+      step3:
+        title: "Demo personalizada"
+        description: "Experimenta SHOP2LASER en una demo online de 30-45 minutos adaptada a tus necesidades."
+    faq:
+      title: "Preguntas frecuentes"
+      duration:
+        question: "¿Cuánto dura la demo?"
+        answer: "Una demo típica dura entre 30 y 45 minutos, según tus preguntas y necesidades."
+      preparation:
+        question: "¿Necesito prepararme para la demo?"
+        answer: "No se requiere preparación especial. Es útil que tengas preguntas sobre tus procesos actuales."
+      cost:
+        question: "¿La demo tiene algún costo?"
+        answer: "No, la demo es completamente gratuita y sin compromiso."

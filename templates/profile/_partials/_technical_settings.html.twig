@@ -1,0 +1,82 @@
+{% trans_default_domain 'profile' %}
+
+<!-- Technical Settings  -->
+<div class="bg-white shadow rounded-lg mb-6 p-6">
+    <form method="post" action="{{ path('app_profile_index') }}">
+        <h3 class="text-xl font-semibold mb-6 flex items-center">
+            {{ 'profile.technical_settings'|trans }}
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+
+            <div>
+                <label for="laserJobRetentionDays" class="block text-sm font-medium text-gray-700 mb-2">
+                    {{ 'profile.laser_job_retention_days'|trans }}
+                </label>
+                <select
+                        id="laserJobRetentionDays"
+                        name="laserJobRetentionDays"
+                        class="w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                    <option value="60" {% if user.laserJobRetentionDays == 60 %}selected{% endif %}>60</option>
+                    <option value="90" {% if user.laserJobRetentionDays == 90 %}selected{% endif %}>90</option>
+                </select>
+                <p class="text-sm text-gray-500 mt-1">{{ 'profile.laser_job_retention_help'|trans }}</p>
+            </div>
+
+            <div>
+                <label for="orderRetentionDays" class="block text-sm font-medium text-gray-700 mb-2">
+                    {{ 'profile.order_retention_days'|trans }}
+                </label>
+                <select
+                        id="orderRetentionDays"
+                        name="orderRetentionDays"
+                        class="w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                    <option value="60" {% if user.orderRetentionDays == 60 %}selected{% endif %}>60</option>
+                    <option value="90" {% if user.orderRetentionDays == 90 %}selected{% endif %}>90</option>
+                </select>
+                <p class="text-sm text-gray-500 mt-1">{{ 'profile.order_retention_help'|trans }}</p>
+            </div>
+
+        </div>
+
+        <!-- Info Box -->
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+            <div class="flex items-start">
+                <div class="text-sm text-gray-700">
+                    <p class="font-medium mb-1">{{ 'profile.data_retention_info_title'|trans }}</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>{{ 'profile.data_retention_info_1'|trans }}</li>
+                        <li>{{ 'profile.data_retention_info_2'|trans }}</li>
+                        <li>{{ 'profile.data_retention_info_3'|trans }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Privacy -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div>
+                <a href="{{ asset('documents/SHOP2LASER-Nutzungsbedingungen.pdf') }}"
+                   target="_blank"
+                   class="w-full block text-center px-5 py-2.5 rounded-md border border-black text-black bg-white transition-all duration-200 hover:bg-black hover:text-white hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                    {{ 'profile.terms'|trans }}
+                </a>
+            </div>
+            <div>
+                <a href="{{ asset('documents/SHOP2LASER-Vereinbarung-zur-Auftragsverarbeitung.pdf') }}"
+                   target="_blank"
+                   class="w-full block text-center px-5 py-2.5 rounded-md border border-black text-black bg-white transition-all duration-200 hover:bg-black hover:text-white hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                    {{ 'profile.processing'|trans }}
+                </a>
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <button type="submit"
+                class="w-full text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+            {{ 'profile.save_button'|trans }}
+        </button>
+    </form>
+</div>

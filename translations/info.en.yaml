@@ -1,0 +1,116 @@
+impress:
+  login_heading: "Login"
+  title: "Imprint"
+  back: "Back"
+  label_tmg: "Information according to § 5 TMG:"
+  provider_heading: "Provider and party responsible for content pursuant to § 55 Para. 2 RStV"
+  address_example: |
+    EXAMPLE
+    Managing Directors: Max Mustermann
+    Musterstraße 1
+    12345 Musterstadt
+    Germany
+
+  contact_heading: "Contact"
+  phone_label: "Phone:"
+  mail_label: "Email:"
+  mailto_text: "&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;"
+  website_label: "Website:"
+  website_link_text: "https://example.com"
+  vat_heading: "VAT ID"
+  vat_paragraph: "VAT identification number pursuant to § 27a of the German VAT Act: DE000000000"
+  responsible_heading: "Responsible for content pursuant to § 55 Para. 2 RStV"
+  concept_heading: "Concept and Design"
+  eu_dispute_heading: "EU Dispute Resolution"
+  eu_dispute_paragraph: "The European Commission provides a platform for online dispute resolution (ODR): https://ec.europa.eu/consumers/odr. You can find our email address in the contact section above."
+  disclaimer_heading: "Disclaimer"
+  liability_content_heading: "Liability for Content"
+  liability_content_text_1: "As a service provider, we are responsible for our own content on these pages pursuant to § 7 Para. 1 TMG and general laws. According to §§ 8 to 10 TMG, we are not obligated to monitor transmitted or stored third-party information or to investigate circumstances indicating illegal activity."
+  liability_content_text_2: "Obligations to remove or block the use of information under general law remain unaffected. However, liability in this regard is only possible from the moment we become aware of a specific infringement. Upon becoming aware of such infringements, we will remove this content immediately."
+  liability_links_heading: "Liability for Links"
+  liability_links_text_1: "Our site contains links to external third-party websites whose contents we cannot control. Therefore, we cannot accept any liability for these external contents. The respective provider or operator of the linked pages is always responsible for their content. The linked pages were checked for possible legal violations at the time of linking. Illegal content was not recognizable at the time of linking."
+  liability_links_text_2: "However, permanent monitoring of the content of the linked pages is not reasonable without specific evidence of a violation of law. If we become aware of any infringements, we will remove such links immediately."
+
+datenschutz:
+  login_heading: "Login"
+  title: "Privacy Policy"
+  back: "Back"
+  teaser: "The protection of your personal data is especially important to us. We process your data exclusively on the basis of legal provisions."
+  heading_1: "1. Controller"
+  text_1: "EXAMPLE<br>Max Mustermann<br>Musterstraße 1<br>12345 Musterstadt<br><a href=\"mailto:&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;\" class=\"text-black underline\">&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;</a>"
+  heading_2: "2. Data We Process"
+  text_2: "We collect and process:<br><br>• Registration data (name, email, password)<br><br>• Usage data (login times, engraving counts)<br><br>• Order data from third-party integrations (e.g., Etsy, Amazon)<br><br>• Device and connection information (IP address, browser)"
+  heading_3: "3. Purpose of Processing"
+  text_3: "Data is processed for:<br><br>• Providing the service<br><br>• Fulfilling contractual obligations (Art. 6(1)(b) GDPR)<br><br>• Technical support, maintenance, and abuse detection<br><br>• API integrations with third-party systems (upon user request)"
+  heading_4: "4. Third Parties & Transfers"
+  text_4: "We access APIs from third parties (e.g., Etsy, Amazon) only if configured by the user. Personal data retrieved may be temporarily processed. We do not share your data unless contractually or legally required."
+  heading_5: "5. Data Processors"
+  text_5: "We use service providers (e.g., hosting, IT services) as data processors according to Art. 28 GDPR. All processors are contractually bound to confidentiality."
+  heading_6: "6. Data Retention"
+  text_6: "We delete data when it is no longer necessary and not subject to legal retention obligations."
+  heading_7: "7. User Rights"
+  text_7_part1: "You have the right to:<br><br>• Access (Art. 15 GDPR)<br><br>• Rectification (Art. 16 GDPR)<br><br>• Erasure (Art. 17 GDPR)<br><br>• Restriction (Art. 18 GDPR)<br><br>• Portability (Art. 20 GDPR)<br><br>• Objection (Art. 21 GDPR)"
+  text_7_part2: "To exercise these rights, contact us at <a href=\"mailto:&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;\" class=\"text-black underline\">&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;</a>"
+  heading_8: "8. Payment Provider: Stripe"
+  text_8_part1: "We use Stripe to process payments. When you place an order, payment data (e.g. credit card number, name, billing address) is transmitted directly to Stripe. We do not store full payment details."
+  text_8_part2: "Processing is based on Art. 6(1)(b) GDPR (contract performance) and Art. 6(1)(f) GDPR (legitimate interest in secure transactions). For details on Stripe's data handling, visit: <a href=\"https://stripe.com/privacy\" class=\"text-black underline\" target=\"_blank\">https://stripe.com/privacy</a>"
+
+agb:
+  title: "Terms and Conditions"
+  heading: "Terms and Conditions"
+  back: "Back"
+  imprint: "Imprint"
+  privacy_policy: "Privacy Policy"
+  section_1_title: "Scope"
+  section_1_content: "These Terms and Conditions apply to all contracts between the user (hereinafter \"Customer\") and SHOP2LASER (hereinafter \"Provider\"). By registering, the Customer accepts these terms as legally binding."
+  section_2_title: "Subject of the Contract"
+  section_2_content: "SHOP2LASER is a cloud-based software service for generating SVG files for laser engraving, intended for use in applications such as Lightburn."
+  section_3_title: "Registration and User Account"
+  section_3_content: "Use of the service requires registration. The Customer agrees to provide truthful information and to keep login credentials secure."
+  section_4_title: "Services & Pricing"
+  section_4_content: |
+    <p class="font-semibold mt-4">Plan "Freelancer"</p>
+    <ul class="mt-4 space-y-3 text-md text-gray-700">
+    <li class="flex items-center">
+    <span>One laser machine (CO₂ or fiber laser, all manufacturers)</span>
+    </li>
+    <li class="flex items-center">
+    <span>100% connection costs</span>
+    </li>
+    <li class="flex items-center">
+    <span>All current and future S2L features</span>
+    </li>
+    <li class="flex items-center">
+    <span>Each additional engraving €0.10 net</span>
+    </li>
+    </ul>
+
+    <p class="font-semibold mt-4">Plan "Business"</p>
+    <ul class="mt-4 space-y-3 text-md text-gray-700">
+    <li class="flex items-center">
+    <span>Up to 10 laser machines (CO₂ or fiber laser, all manufacturers)</span>
+    </li>
+    <li class="flex items-center">
+    <span>50% discount on your connection costs</span>
+    </li>
+    <li class="flex items-center">
+    <span>All current and future S2L features</span>
+    </li>
+    <li class="flex items-center">
+    <span>Each additional engraving €0.10 net</span>
+    </li>
+    </ul>
+  section_5_title: "Availability & Liability Disclaimer"
+  section_5_content: "The Provider aims to ensure high availability of the platform but does not guarantee uninterrupted access. The Provider is not liable for any damages resulting from service outages, especially in the case of business process integration. Use is at the Customer's own risk."
+  section_6_title: "Customer Obligations"
+  section_6_content: "The Customer agrees to use the service lawfully. Uploading or generating content that violates copyrights is prohibited. Breaches may result in account suspension."
+  section_7_title: "Payment Terms"
+  section_7_content: "All prices are net plus VAT. Billing occurs monthly in advance. Usage beyond plan limits will be charged according to the respective tier."
+  section_8_title: "Termination"
+  section_8_content: "Customers can cancel on a monthly basis. No refunds are given for mid-month cancellations."
+  section_9_title: "Final Provisions"
+  section_9_content: "German law applies. Jurisdiction for business customers is the location of the Provider."
+  section_10_title: "Use of Interfaces / API Integrations"
+  section_10_content: "SHOP2LASER optionally connects to third-party systems such as Etsy, Amazon, or the Customer's own platforms (e.g., webshop, ERP). The Customer authorizes SHOP2LASER to access and process such data (e.g., order information) as necessary for service delivery.<br><br>The Customer remains responsible for ensuring the legal compliance of this data transfer, especially regarding data protection and the terms of third-party platforms. SHOP2LASER is not liable for issues caused by third-party API outages, incorrect data, or business loss due to automated processing."
+  section_11_title: "Payment Processing via Stripe"
+  section_11_content: "Payments are processed through the payment provider Stripe (Stripe Payments Europe Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Ireland). Stripe's own terms and privacy policies apply in addition. SHOP2LASER does not store any credit card or bank account details.<br><br>In case of chargebacks, payment issues, or suspected fraud, we reserve the right to suspend accounts until resolved."

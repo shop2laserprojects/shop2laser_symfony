@@ -1,0 +1,23 @@
+{% extends 'order/_layout.html.twig' %}
+{% trans_default_domain 'order' %}
+
+{% block title %}{{ 'order.new.title'|trans }}{% endblock %}
+
+{% block order_content %}
+	<h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
+		{{ 'order.new.header'|trans }}
+	</h1>
+
+	<div class="bg-white shop2laserclass rounded-lg shadow p-4">
+		{{ include('order/_form.html.twig') }}
+	</div>
+
+	<!--
+	<div class="mt-4">
+		<a class="inline-flex items-center px-4 py-2 bg-black text-white text-sm font-medium hover:bg-neutral-800 rounded-md"
+			href="{{ path('app_order_index') }}">
+			{{ 'order.new.back_to_overview'|trans }}
+		</a>
+	</div>
+	-->
+{% endblock %}

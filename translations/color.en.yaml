@@ -1,0 +1,135 @@
+color:
+  title: Colors
+  new:
+    title: New Color
+    header: Create New Color
+  create: Create Color
+  update: Update Color
+  delete: Delete Color
+  confirm_delete: Are you sure you want to delete this color?
+  created_success: Color has been created successfully
+  updated_success: Color has been updated successfully
+  deleted_success: Color has been deleted successfully
+  
+  edit:
+    title: Edit Color
+    header: Edit Color
+  
+  form:
+    section:
+      basic: Basic Settings
+      laser_settings: Laser Settings
+    code: Lightburn-Code
+    code_placeholder: e.g. 00, 01, T1
+    code_help: Unique identifier for this color (e.g. 00, 01, T1)
+    name: Name
+    name_placeholder: e.g. Black, Red, Blue
+    hex_value: Color
+    hex_value_help: 'Color in hexadecimal format (for example #FF0000 for red or #00FF00 for green)'
+    type: Type
+    type_engrave: Engrave
+    type_vector: Vector/Cut
+    type_help: Select the mode - Engrave or Vector/Cut
+    is_vector: Vector/Cut
+    is_vector_help: Enabled = Vector/Cut mode, Disabled = Engrave mode
+    speed: Speed
+    speed_placeholder: 1-100
+    speed_help: Speed in percent (1-100)
+    power: Power
+    power_placeholder: 1-100
+    power_help: Power in percent (1-100)
+    frequency: Frequency
+    frequency_placeholder: e.g. 5000
+    frequency_help: Frequency for the laser
+    resolution: Resolution
+    resolution_placeholder: e.g. 300
+    resolution_help: DPI resolution for engravings
+    air_assist: Air Assist
+    air_assist_help: Enable air assist during the laser process
+    cycles: Cycles
+    cycles_placeholder: e.g. 1, 2, 3
+    cycles_help: Number of passes
+    cancel: Cancel
+    save: Save
+  
+  list:
+    title: Color List
+    header: Color List
+    no_results: No colors found
+    action:
+      edit: Edit
+      delete: Delete
+    table_header_code: Lightburn-Code
+    table_header_color: Color
+    table_header_name: Name
+    table_header_type: Type
+    table_header_laser_settings: Laser Settings
+    table_header_laser_speed: Speed
+    table_header_laser_power: Power
+    create_new: New Color
+    pagination_first: First
+    pagination_previous: Previous
+    pagination_next: Next
+    pagination_last: Last
+    pagination_showing: Showing
+    pagination_to: to
+    pagination_of: of
+    pagination_entries: entries
+
+  type:
+    vector: Vector/Cut
+    engrave: Engrave
+  
+  field:
+    code: Lightburn-Code
+    hex_value: Hex Value
+    name: Name
+    is_vector: Vector/Cut
+    speed: Speed
+    power: Power
+    frequency: Frequency
+    resolution: Resolution
+    air_assist: Air Assist
+    cycles: Cycles
+    user: User
+    created_at: Created At
+    updated_at: Updated At
+
+  laser:
+    speed: Speed
+    power: Power
+    frequency: Frequency
+
+  help:
+    code: Unique Lightburn-Code (e.g. 00, 01, T1)
+    hex_value: Color in hexadecimal format (#RRGGBB)
+    name: Display name of the color
+    is_vector: On = Vector/Cut, Off = Engrave
+    speed: Speed in % (1-100)
+    power: Power in % (1-100)
+    frequency: Frequency in Hz
+    resolution: DPI resolution
+    air_assist: Enable air assist
+    cycles: Number of passes
+
+  mode:
+    vector: Vector/Cut
+    engrave: Engrave
+
+  system_color: System Color
+  user_color: User Color
+  no_colors: No colors found
+  total_colors: Total Colors
+  system_color_protected: System colors cannot be deleted
+  not_owner: You can only delete your own colors
+  
+  validation:
+    code_required: Code is required
+    code_exists: This code already exists
+    hex_required: Hex value is required
+    name_required: Name is required
+  
+  flash:
+    color_saved_successfully: Color has been saved successfully
+    color_deleted_successfully: Color has been deleted successfully
+    color_code_changed: The code was changed from %original% to %new% as it already exists

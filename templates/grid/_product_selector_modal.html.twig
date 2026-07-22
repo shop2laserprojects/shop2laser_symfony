@@ -1,0 +1,101 @@
+{% trans_default_domain 'grid' %}
+
+<!-- Hidden translation spans for JavaScript -->
+<span class="hidden" data-translation-key="grid.product_selector.no_products_selected_display">{{ 'grid.product_selector.no_products_selected_display'|trans }}</span>
+<span class="hidden" data-translation-key="grid.product_selector.loading_selected_products">{{ 'grid.product_selector.loading_selected_products'|trans }}</span>
+<span class="hidden" data-translation-key="grid.product_selector.no_products_found">{{ 'grid.product_selector.no_products_found'|trans }}</span>
+<span class="hidden" data-translation-key="grid.product_selector.error_loading_products">{{ 'grid.product_selector.error_loading_products'|trans }}</span>
+
+<div 
+    data-product-selector-target="modal"
+    class="fixed inset-0 z-50 hidden overflow-y-auto"
+>
+    <div class="flex items-start justify-center min-h-screen p-4">
+        <!-- Modal backdrop -->
+        <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+        
+        <!-- Modal content -->
+        <div class="relative bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-y-auto">
+            <!-- Modal header -->
+            <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+                    {{ 'grid.product_selector.title'|trans }}
+                </h3>
+                <button 
+                    type="button" 
+                    class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                    data-action="product-selector#closeModal"
+                >
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Search and filters -->
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="flex-grow">
+                        <label for="product-search" class="sr-only">{{ 'grid.product_selector.search'|trans }}</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                </svg>
+                            </div>
+                            <input 
+                                type="search" 
+                                id="product-search" 
+                                data-product-selector-target="searchInput"
+                                data-action="input->product-selector#search"
+                                class="block w-full p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                placeholder="{{ 'grid.product_selector.search_placeholder'|trans }}"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Additional filters could be added here -->
+                </div>
+            </div>
+            
+            <!-- Product list -->
+            <div class="flex-grow  p-4">
+                <div class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                    {{ 'grid.product_selector.showing'|trans }} 
+                    <span data-product-selector-target="productCount">0</span> 
+                    {{ 'grid.product_selector.products'|trans }}
+                </div>
+                
+                <div data-product-selector-target="productList" class="divide-y divide-gray-200 dark:divide-gray-700">
+                    <!-- Products will be rendered here by JavaScript -->
+                    <div class="py-4 text-center text-gray-500 dark:text-gray-400">
+                        {{ 'grid.product_selector.loading'|trans }}
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="mt-4 flex justify-center" data-product-selector-target="pagination">
+                    <!-- Pagination will be rendered here by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Modal footer -->
+            <div class="p-4 border-t border-gray-200 grid grid-cols-1 md:grid-cols-4 gap-3 mt-4">
+                <button
+                        type="button"
+                        class="md:col-span-2 xl:col-span-3  text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+                        data-action="product-selector#confirmSelection"
+                >
+                    {{ 'grid.product_selector.confirm'|trans }}
+                </button>
+                <button 
+                    type="button" 
+                    class="md:col-span-2 xl:col-span-1 text-center text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 rounded-md px-5 py-2.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700"
+                    data-action="product-selector#closeModal"
+                >
+                    {{ 'grid.product_selector.cancel'|trans }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

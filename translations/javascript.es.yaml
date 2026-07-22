@@ -1,0 +1,73 @@
+javascript:
+  order_positions:
+    select_at_least_one: '¡Por favor seleccione al menos una posición de pedido!'
+
+  grid:
+    select_valid_product: 'Por favor seleccione un producto con dimensiones válidas.'
+    enter_valid_columns_rows: 'Por favor ingrese valores válidos para columnas y filas.'
+    too_many_cells: 'Ocurrió un error. Por favor intente con un número menor.'
+    creating_test_orders: 'Creando pedidos de prueba...'
+    create_test_orders:
+      confirm: '¿Desea crear 10 pedidos de prueba para esta rejilla? Se guardarán automáticamente.'
+      error: 'Ocurrió un error. Por favor intente nuevamente.'
+
+  product_elements:
+    default_text: 'Tu texto aquí'
+    success_created: '¡Elemento creado con éxito!'
+    success_updated: '¡Elemento actualizado con éxito!'
+    success_deleted: '¡Elemento eliminado con éxito!'
+    error_general: 'Ocurrió un error.'
+    error_request_failed: 'La solicitud falló.'
+    edit_element: 'Editar elemento (Página %page%)'
+    no_element_id: 'No se proporcionó ID de elemento para eliminación'
+    position_info: 'Alineación: %alignment%, Distancia: %distance%%unit%, Arriba: %top%%unit%'
+    element_height_limited: 'Altura del elemento limitada a %value%%unit%'
+    element_width_limited: 'Ancho del elemento limitado a %value%%unit%'
+    margin_top_limited: 'Margen superior limitado a %value%%unit%'
+    margin_left_limited: 'Margen izquierdo limitado a %value%%unit%'
+
+  shopify_order_lookup:
+    enter_order_number: 'Por favor ingrese un número de pedido.'
+    order_found: 'Pedido encontrado:'
+    customer: 'Cliente:'
+    date: 'Fecha:'
+    not_available: 'No disponible'
+    line_items: 'Artículos del pedido con propiedades personalizadas:'
+    no_custom_properties: 'No se encontraron propiedades personalizadas.'
+    no_line_items: 'No se encontraron artículos del pedido.'
+    tip: '💡 Consejo: Use los nombres de las propiedades personalizadas (p. ej., "Grabado", "Fuente") en los mapeos de campos abajo.'
+    order_not_found: 'Pedido no encontrado.'
+    search_error: 'Error al buscar el pedido. Por favor intente nuevamente.'
+    searching: 'Buscando...'
+    search: 'Buscar'
+    debug_info: 'Información de depuración:'
+    input: 'Entrada:'
+    cleaned: 'Limpiado:'
+    attempts: 'Intentos:'
+    final_error: 'Error final:'
+
+  font_upload_validator:
+    requirements_error: 'Por favor asegúrese de que su archivo cumple con todos los requisitos.'
+  
+  order_import_results:
+    error_details_title: 'Detalles del Error'
+    order_label: 'Pedido'
+    unknown_order: 'desconocido'
+  
+  shop2laser:
+    opening_app: 'Abriendo aplicación SHOP2LASER...'
+    data_sent: 'Datos láser enviados a SHOP2LASER'
+    error_opening: 'Error al abrir la aplicación SHOP2LASER'
+    app_not_installed_title: 'SHOP2LASER no instalado'
+    app_not_installed: 'La aplicación de escritorio SHOP2LASER no está instalada o no está configurada correctamente en este equipo.'
+    please_install: 'Por favor, instale la aplicación SHOP2LASER para enviar datos láser directamente a su láser Epilog.'
+    installation_required: 'Instalación requerida:'
+    contact_admin: 'Contacte a su administrador del sistema o descargue la aplicación SHOP2LASER de la fuente oficial.'
+    close: 'Cerrar'
+    download_loading: 'Descargando...'
+    download_success: 'Descarga iniciada con éxito'
+    download_error: 'Error de descarga'
+    client_error: 'Error del cliente'
+    server_error: 'Error del servidor'
+    unknown_error: 'Error desconocido'
+    status_processed: 'Procesado'

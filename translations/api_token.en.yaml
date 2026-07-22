@@ -1,0 +1,61 @@
+api_token:
+  title: 'API Token Management'
+  description: 'Manage your API tokens for secure programmatic access to the order import system.'
+
+  create:
+    title: 'Create New API Token'
+    name_label: 'Token Name'
+    name_placeholder: 'e.g. Shopify Integration'
+    name_help: 'At least 3 characters required'
+    rate_limit_label: 'Rate Limit (requests/min)'
+    rate_limit_10: '10 requests/min'
+    rate_limit_50: '50 requests/min'
+    rate_limit_100: '100 requests/min'
+    rate_limit_500: '500 requests/min'
+    rate_limit_1000: '1000 requests/min'
+    expiry_label: 'Expires After (optional)'
+    expiry_never: 'Never expires'
+    expiry_30: '30 days'
+    expiry_90: '90 days'
+    expiry_365: '1 year'
+    ip_whitelist_label: 'IP Whitelist (optional)'
+    ip_whitelist_placeholder: '192.168.1.100, 10.0.0.0/24 (comma separated, leave blank to allow access from any IP address)'
+    ip_whitelist_help: 'Leave empty to allow access from any IP address'
+    submit_button: 'Create Token'
+
+  modal:
+    title: 'New API Token Created'
+    token_label: 'Your new API token:'
+    warning: '⚠️ <strong>Important:</strong> This token will only be shown once. Please save it securely.'
+    close_button: "I've saved the token"
+
+  list:
+    title: 'Your API Tokens'
+    no_tokens: 'No API tokens created yet'
+    loading: 'Loading tokens...'
+    created: 'Created:'
+    rate_limit: 'Rate Limit: %limit% req/min'
+    last_used: 'Last used:'
+    never_used: 'Never'
+    expires: 'Expires:'
+    ip_whitelist: 'IP Whitelist:'
+    status_active: 'Active'
+    status_inactive: 'Inactive'
+    action_rotate: 'Rotate'
+    action_delete: 'Delete'
+
+  usage:
+    title: 'API Usage'
+    authentication:
+      title: 'Authentication'
+      description: 'Include your token in the request header: Authorization: Bearer YOUR_TOKEN_HERE'
+      alternative: 'Or use: <code>X-API-Key: YOUR_TOKEN_HERE</code>'
+    documentation:
+      title: 'API Documentation'
+      description: 'Complete API documentation and examples:'
+      interactive_docs: 'Interactive API Documentation'
+      openapi_json: 'OpenAPI JSON'
+      openapi_yaml: 'OpenAPI YAML'
+    json_import:
+      title: 'JSON Import (Manual)'
+      link: 'JSON Import'

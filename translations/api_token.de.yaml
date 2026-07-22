@@ -1,0 +1,61 @@
+api_token:
+  title: 'API-Token Verwaltung'
+  description: 'Verwalte deine API-Tokens für sicheren programmatischen Zugriff auf das Bestellimport-System.'
+
+  create:
+    title: 'Neuen API-Token erstellen'
+    name_label: 'Token-Name'
+    name_placeholder: 'z.B. Shopify Integration'
+    name_help: 'Mindestens 3 Zeichen erforderlich'
+    rate_limit_label: 'Rate Limit (Anfragen/min)'
+    rate_limit_10: '10 Anfragen/min'
+    rate_limit_50: '50 Anfragen/min'
+    rate_limit_100: '100 Anfragen/min'
+    rate_limit_500: '500 Anfragen/min'
+    rate_limit_1000: '1000 Anfragen/min'
+    expiry_label: 'Läuft ab nach (optional)'
+    expiry_never: 'Läuft nie ab'
+    expiry_30: '30 days'
+    expiry_90: '90 days'
+    expiry_365: '1 year'
+    ip_whitelist_label: 'IP Whitelist (optional)'
+    ip_whitelist_placeholder: '192.168.1.100, 10.0.0.0/24 (Komma separiert, Leer lassen, um den Zugriff von jeder IP-Adresse zu ermöglichen)'
+    ip_whitelist_help: 'Leer lassen, um den Zugriff von jeder IP-Adresse zu ermöglichen'
+    submit_button: 'Token erstellen'
+
+  modal:
+    title: 'Neuer API-Token erstellt'
+    token_label: 'Dein neuer API-Token:'
+    warning: '⚠️ <strong>Wichtig:</strong> Dieser Token wird nur einmal angezeigt. Bitte speichere ihn sicher.'
+    close_button: 'Ich habe den Token gespeichert'
+
+  list:
+    title: 'Generierte API-Tokens'
+    no_tokens: 'Noch keine API-Tokens erstellt'
+    loading: 'Lade Tokens...'
+    created: 'Erstellt:'
+    rate_limit: 'Rate Limit: %limit% Anfragen/Min'
+    last_used: 'Zuletzt verwendet:'
+    never_used: 'Noch nie'
+    expires: 'Läuft ab:'
+    ip_whitelist: 'IP-Whitelist:'
+    status_active: 'Aktiv'
+    status_inactive: 'Inaktiv'
+    action_rotate: 'Rotieren'
+    action_delete: 'Löschen'
+
+  usage:
+    title: 'API-Nutzung'
+    authentication:
+      title: 'Authentifizierung'
+      description: 'Füge den Token im Request-Header hinzu: Authorization: Bearer DEIN_TOKEN_HIER'
+      alternative: 'Oder per: <code>X-API-Key: DEIN_TOKEN_HIER</code>'
+    documentation:
+      title: 'API-Dokumentation'
+      description: 'Komplette API-Dokumentation und Beispiele:'
+      interactive_docs: 'Interaktive API-Dokumentation'
+      openapi_json: 'OpenAPI JSON'
+      openapi_yaml: 'OpenAPI YAML'
+    json_import:
+      title: 'JSON-Import (Manuell)'
+      link: 'JSON-Import'

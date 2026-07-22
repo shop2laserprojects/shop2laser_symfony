@@ -1,0 +1,125 @@
+/* General styles */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.4;
+    color: #111827;
+    background-color: #f3eee6;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    margin: 0;
+}
+
+.header-tagline {
+    color: #ffffff;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+/* Container styles */
+.container {
+    margin: 0 auto;
+    background-color: #f3eee6;
+    overflow: hidden;
+}
+
+.header-container {
+    background-color: #f3eee6;
+    padding: 1.5rem;
+}
+
+.content-container {
+    padding: 1.5rem;
+    background-color: #ffffff;
+}
+
+/* Button styles */
+.button {
+    display: inline-block;
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: normal;
+    margin: 10px 0;
+    border: none;
+    font-size: 16px;
+    padding: .5rem 4.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+    .button {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .content-container {
+        background-color: #1a1a1a !important;
+    }
+
+    body {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+    }
+}
+
+/* Footer styles */
+.footer {
+    background-color: #f3eee6;
+    padding: 1.5rem;
+    border-top: 1px solid #eeeeee;
+}
+
+.footer p {
+    font-size: 16px;
+    color: #111827;
+    margin: 5px 0;
+}
+
+/* Link styles */
+a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #000000;
+}
+
+
+.mt-20 {
+    margin-top: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 10px;
+}
+
+.verification-url {
+    word-break: break-all;
+    font-size: 16px;
+    color: #111827;
+    background-color: #ffffff;
+    padding: 10px;
+    border: 1px solid #111827;
+}
+
+.signature {
+    margin-top: 15px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 10px;
+}

@@ -1,0 +1,407 @@
+profile:
+  # API Credentials access control
+  processing: "Vereinbarung zur Auftragsverarbeitung herunterladen"
+  terms: "Nutzungsbedingungen herunterladen"
+  unavailable: "Nicht verfügbar"
+  delete_orders: "Automatisches Löschen von Bestellungen in SHOP2LASER"
+  delete_tasks: "Automatisches Löschen von Laserdaten in SHOP2LASER"
+  manually_granted: "Manuell gewährt"
+  service_not_available: "Dieser Dienst ist in Ihrem aktuellen Abonnement nicht enthalten."
+  upgrade_subscription: "Abonnement upgraden"
+  contact_us: "Kontakt"
+  api_access_denied: "Sie haben keinen Zugriff auf diesen Dienst."
+  title: 'Profil'
+  heading: 'Profil'
+  personal_info: 'Persönliche Informationen'
+  email: 'E-Mail'
+  customer_number: 'Kundennummer'
+  customer_number_help: 'Ihre eindeutige Kundennummer für Support-Anfragen und Login'
+  customer_number_not_available: 'Nicht verfügbar'
+  company_name: 'Firmenname'
+  registration_coupon: 'Registrierungs-Coupon'
+  language_preference: 'Spracheinstellung'
+  language_de: 'Deutsch'
+  language_en: 'English'
+  language_es: 'español'
+  current_language: 'Aktuelle Sprache'
+  unit_system_preference: 'Einheitensystem'
+  unit_system_metric: 'Metrisch (mm, cm, m)'
+  unit_system_imperial: 'Imperial (inch, ft)'
+  timezone_preference: 'Zeitzone'
+  timezone_auto: 'Automatisch (basierend auf Land)'
+  timezone_help: 'Wählen Sie Ihre Zeitzone für die korrekte Anzeige von Datum und Uhrzeit'
+  timezone_invalid: 'Ungültige Zeitzone ausgewählt.'
+  paper_size_preference: 'Papierformat für Laufzettel'
+  paper_size_auto: 'Automatisch (A4)'
+  paper_size_help: 'Wählen Sie das bevorzugte Papierformat für Laufzettel-PDFs'
+  paper_orientation_preference: 'Papierausrichtung für Laufzettel'
+  paper_orientation_auto: 'Automatisch (Hochformat)'
+  paper_orientation_portrait: 'Hochformat (Portrait)'
+  paper_orientation_landscape: 'Querformat (Landscape)'
+  paper_orientation_help: 'Wählen Sie die bevorzugte Ausrichtung für Laufzettel-PDFs'
+  billing_address: 'Rechnungsadresse'
+  billing_country: 'Land'
+  edit_button: 'Bearbeiten'
+  view_subscription: 'Mein Abonnement anzeigen'
+  update_success: 'Profil erfolgreich aktualisiert.'
+  file_transfer_credentials_saved: 'Zugangsdaten erfolgreich gespeichert.'
+  file_transfer_credentials_error: 'Fehler beim Speichern der Zugangsdaten.'
+  file_transfer_credentials_updated: 'Zugangsdaten erfolgreich aktualisiert.'
+  file_transfer_credentials_deleted: 'Zugangsdaten erfolgreich gelöscht.'
+  api_credentials_updated: 'API-Zugangsdaten erfolgreich aktualisiert.'
+  
+  # Error messages
+  error:
+    invalid_type: 'Ungültiger Typ'
+    credentials_not_found: 'Zugangsdaten nicht gefunden.'
+    order_number_required: 'Bitte geben Sie eine Bestellungsnummer ein.'
+    no_shopify_credentials: 'Keine Shopify-Zugangsdaten gefunden. Bitte konfigurieren Sie zuerst Ihre API-Zugangsdaten.'
+    shopify_init_error: 'Fehler beim Initialisieren der Shopify-Verbindung.'
+    order_not_found: "Keine Bestellung mit der Nummer '%order_number%' gefunden."
+    order_search_error: 'Fehler beim Suchen der Bestellung: %error%'
+    customer_info_restricted: 'Kundeninformationen nicht verfügbar (PII-Beschränkung)'
+  
+  edit_title: 'Profil bearbeiten'
+  edit_heading: 'Profil bearbeiten'
+  edit_heading_info: 'Bearbeiten Sie Ihre Profilinformationen.'
+  email_cannot_be_changed: 'E-Mail-Adresse kann nicht geändert werden.'
+  
+  # Email Change
+  email_change:
+    title: 'E-Mail-Adresse ändern'
+    heading: 'E-Mail-Adresse ändern'
+    change_button: 'Ändern'
+    change_info: 'Klicken Sie auf "Ändern", um Ihre E-Mail-Adresse zu aktualisieren'
+    important: 'Wichtige Informationen'
+    info_1_new: 'Sie müssen nur Ihre neue E-Mail-Adresse bestätigen'
+    info_2: 'Bestätigungslinks sind 24 Stunden gültig'
+    info_3: 'Ihr aktuelles Passwort wird zur Sicherheit benötigt'
+    info_4_new: 'Die E-Mail-Änderung wird nach Bestätigung der neuen Adresse wirksam'
+    current_email: 'Aktuelle E-Mail-Adresse'
+    new_email: 'Neue E-Mail-Adresse'
+    new_email_placeholder: 'neue@email.de'
+    password_confirmation: 'Passwort zur Bestätigung'
+    password_placeholder: 'Ihr aktuelles Passwort'
+    password_help: 'Geben Sie Ihr aktuelles Passwort zur Sicherheit ein'
+    submit_button: 'E-Mail-Änderung beantragen'
+    
+    # Flash messages
+    missing_fields: 'Bitte füllen Sie alle Felder aus.'
+    invalid_email: 'Ungültige E-Mail-Adresse.'
+    same_email: 'Die neue E-Mail-Adresse ist identisch mit der aktuellen.'
+    invalid_password: 'Falsches Passwort.'
+    email_exists: 'Diese E-Mail-Adresse wird bereits verwendet.'
+    confirmation_sent: 'Bestätigungslinks wurden an beide E-Mail-Adressen gesendet.'
+    invalid_token: 'Ungültiger oder abgelaufener Bestätigungslink.'
+    invalid_type: 'Ungültiger Bestätigungstyp.'
+    old_email_confirmed: 'Alte E-Mail-Adresse bestätigt. Bitte bestätigen Sie auch die neue E-Mail-Adresse.'
+    new_email_confirmed: 'Neue E-Mail-Adresse bestätigt. Bitte bestätigen Sie auch die alte E-Mail-Adresse.'
+    completed: 'E-Mail-Adresse erfolgreich geändert!'
+    
+    # Email subjects and content
+    old_email_subject: 'E-Mail-Änderung bestätigen (alte Adresse)'
+    new_email_subject: 'E-Mail-Änderung bestätigen (neue Adresse)'
+    old_email_heading: 'E-Mail-Änderung bestätigen'
+    new_email_heading: 'Neue E-Mail-Adresse bestätigen'
+    old_email_greeting: 'Hallo %name%,'
+    new_email_greeting: 'Hallo %name%,'
+    old_email_message: 'Sie haben eine Änderung Ihrer E-Mail-Adresse zu %new_email% beantragt.'
+    new_email_message: 'Sie haben eine Änderung Ihrer E-Mail-Adresse von %old_email% zu dieser Adresse beantragt.'
+    security_notice: 'Sicherheitshinweis'
+    security_message: 'Falls Sie diese Änderung nicht beantragt haben, ignorieren Sie diese E-Mail oder kontaktieren Sie unseren Support.'
+    customer_info: 'Ihre Kundendaten'
+    customer_number_info: 'Ihre Kundennummer: %customer_number%'
+    old_email_info_only: 'Diese E-Mail dient nur zur Information. Sie müssen nur Ihre neue E-Mail-Adresse bestätigen, um die Änderung abzuschließen.'
+    new_email_action: 'Klicken Sie auf den folgenden Button, um diese neue E-Mail-Adresse zu bestätigen:'
+    confirm_old_email_button: 'Alte E-Mail-Adresse bestätigen'
+    confirm_new_email_button: 'Neue E-Mail-Adresse bestätigen'
+    link_alternative: 'Oder kopieren Sie diesen Link in Ihren Browser:'
+    expire_notice: 'Dieser Link läuft in %hours% Stunden ab.'
+    both_confirmations_needed: 'Beide E-Mail-Adressen müssen bestätigt werden, damit die Änderung wirksam wird.'
+    no_action_needed: 'Falls Sie diese E-Mail-Änderung nicht beantragt haben, ist keine weitere Aktion erforderlich.'
+
+  save_button: 'Speichern'
+  cancel_button: 'Abbrechen'
+  
+  # API Credentials
+  manage_api_credentials: 'API-Zugangsdaten verwalten'
+  api_credentials_title: 'Shops'
+  api_credentials_heading: 'Shops'
+  api_credentials_heading_info: 'Die Zugangsdaten für Ihre Shops. Damit wir Ihre Bestellungen zu SHOP2LASER übertragen können.'
+  api_credentials: 'API-Zugangsdaten'
+  api_credentials_timetolive: 'Unsere Software ermöglicht es Ihnen, API-Zugangsdaten zu speichern, um Bestellungen direkt von Ihren Shops in unser System zu übertragen. Nach der Übermittlung der Daten dauert die Einrichtung bis zu drei Werktage. Sie werden per E-Mail benachrichtigt, sobald die Verbindung hergestellt ist.'
+  
+  # Etsy Integration
+  etsy_oauth_info: 'Verwenden Sie die OAuth-Verbindung, um sich einfach und sicher mit Etsy zu verbinden.'
+  connect_with_etsy: 'Mit Etsy verbinden'
+  etsy_connected: 'Ihr Etsy-Shop ist verbunden'
+  etsy_disclaimer: 'Der Begriff "Etsy" ist eine Marke von Etsy, Inc. Diese Anwendung verwendet die Etsy-API, wird aber nicht von Etsy, Inc. unterstützt oder zertifiziert.'
+  
+  # Etsy Auth Messages
+  etsy.auth.invalid_state: 'Ungültiger Statusparameter. Bitte versuchen Sie erneut, eine Verbindung herzustellen.'
+  etsy.auth.missing_code: 'Fehlender Autorisierungscode von Etsy. Bitte versuchen Sie erneut, eine Verbindung herzustellen.'
+  etsy.auth.token_error: 'Fehler beim Abrufen des Zugriffstokens'
+  etsy.auth.connection_success: 'Erfolgreich mit Etsy verbunden!'
+  etsy.auth.no_credentials: 'Keine Etsy-Zugangsdaten gefunden.'
+  etsy.auth.missing_refresh_token: 'Fehlender Aktualisierungstoken für Etsy.'
+  etsy.auth.token_refreshed: 'Etsy-Token erfolgreich aktualisiert.'
+  etsy.auth.refresh_error: 'Fehler beim Aktualisieren des Etsy-Tokens'
+  
+  # Amazon Integration
+  amazon_oauth_info: 'Verwenden Sie die OAuth-Verbindung, um sich einfach und sicher mit Amazon zu verbinden.'
+  connect_with_amazon: 'Mit Amazon verbinden'
+  amazon_connected: 'Ihr Amazon-Verkäuferkonto ist verbunden'
+  amazon_disclaimer: 'Durch die Verbindung autorisieren Sie Shop2Laser, auf die Daten Ihres Amazon-Verkäuferkontos zuzugreifen.'
+  
+  # Amazon Auth Messages
+  amazon.auth.invalid_state: 'Ungültiger Statusparameter. Bitte versuchen Sie erneut, eine Verbindung herzustellen.'
+  amazon.auth.missing_code: 'Fehlender Autorisierungscode von Amazon. Bitte versuchen Sie erneut, eine Verbindung herzustellen.'
+  amazon.auth.token_error: 'Fehler beim Abrufen des Zugriffstokens'
+  amazon.auth.connection_success: 'Erfolgreich mit Amazon verbunden!'
+  amazon.auth.no_credentials: 'Keine Amazon-Zugangsdaten gefunden.'
+  amazon.auth.missing_refresh_token: 'Fehlender Aktualisierungstoken für Amazon.'
+  amazon.auth.token_refreshed: 'Amazon-Token erfolgreich aktualisiert.'
+  amazon.auth.refresh_error: 'Fehler beim Aktualisieren des Amazon-Tokens'
+  
+  # Amazon Region Selection
+  amazon.region_select.title: 'Amazon-Marktplatz auswählen'
+  amazon.region_select.header: 'Wählen Sie Ihren Amazon-Marktplatz'
+  amazon.region_select.description: 'Bitte wählen Sie den Amazon-Marktplatz aus, mit dem Sie sich verbinden möchten.'
+  amazon.region_select.choose_marketplace: 'Marktplatz auswählen:'
+  amazon.region_select.germany: 'Deutschland'
+  amazon.region_select.uk: 'Vereinigtes Königreich'
+  amazon.region_select.us: 'Vereinigte Staaten'
+  amazon.region_select.france: 'Frankreich'
+  amazon.region_select.italy: 'Italien'
+  amazon.region_select.spain: 'Spanien'
+  amazon.region_select.continue: 'Weiter'
+  
+  # File Transfer Credentials
+  manage_file_transfer_credentials: 'Dateiübertragungszugangsdaten verwalten'
+  file_transfer_credentials_title: 'Zugangsdaten für den Hotfolder der Laser'
+  file_transfer_credentials_heading: 'Zugangsdaten für den Hotfolder der Laser'
+  file_transfer_credentials: 'Dateiübertragungszugangsdaten'
+  file_transfer_credentials_edit_title: 'Dateiübertragungszugangsdaten bearbeiten'
+  file_transfer_credentials_edit_heading: 'Dateiübertragungszugangsdaten bearbeiten'
+  add_file_transfer_credentials: 'Neue Zugangsdaten hinzufügen'
+  no_file_transfer_credentials: 'Keine Dateiübertragungszugangsdaten verfügbar'
+  test_connection: 'Verbindung testen'
+  connection_successful: 'Verbindung erfolgreich'
+  connection_failed: 'Verbindung fehlgeschlagen'
+  connection_status:
+    not_configured: 'Nicht eingerichtet'
+    testing: 'Teste...'
+    server_error: 'Server-Fehler'
+    connected: 'Verbunden'
+    connection_error: 'Verbindungsfehler'
+    no_test_url: 'Keine Test-URL'
+    test_error: 'Fehler beim Testen'
+    saved: 'gespeichert'
+    testing_connection: 'Teste Verbindung'
+    select_type: 'Bitte wählen Sie einen Typ aus.'
+    wait_for_fields: 'Bitte warten Sie, bis die Felder geladen sind.'
+    save_first: 'Bitte speichern Sie die Zugangsdaten zuerst, bevor Sie die Verbindung testen.'
+    server_error_prefix: 'Server-Fehler: '
+    test_connection: 'Verbindung testen'
+    test_connection_error: 'Fehler beim Testen der Verbindung'
+  check_special_characters: 'Bitte überprüfen Sie, ob Ihr Benutzername oder Passwort Sonderzeichen enthält'
+  active: 'Aktiv'
+  inactive: 'Inaktiv'
+  delete_confirm: 'Sind Sie sicher, dass Sie diese Zugangsdaten löschen möchten?'
+  
+  # File Transfer Form Fields
+  file_transfer.type: 'Typ'
+  file_transfer.please_select: 'Bitte auswählen'
+  file_transfer.server: 'Server'
+  file_transfer.username: 'Benutzername'
+  file_transfer.password: 'Passwort'
+  file_transfer.base_path: 'Basispfad'
+  
+  # Shopify Integration
+  shopify_test_connection: 'Verbindung testen'
+  shopify_test_success: 'Verbindung zu Shopify erfolgreich!'
+  shopify_test_failed: 'Verbindung zu Shopify fehlgeschlagen. Bitte überprüfen Sie Ihre Zugangsdaten.'
+  shopify_test_init_failed: 'Fehler bei der Initialisierung der Shopify-API. Bitte überprüfen Sie Ihre Shop-URL.'
+  shopify_test_missing_params: 'URL oder Zugriffstoken fehlt.'
+
+  # Password fields
+  password_saved: 'Passwort gespeichert. Leer lassen, um aktuelles Passwort beizubehalten.'
+  button:
+    cancel: 'Abbrechen'
+  
+  # API Credentials Page
+  api_credentials_stored: 'API Credentials sind gespeichert'
+  test_with_saved_credentials: 'Um mit gespeicherten Zugangsdaten zu testen, klicken Sie auf "Verbindung testen"'
+  shopify_url_example: 'Beispiel: abc12345-a1.myshopify.com'
+  connect_with: 'Mit %service% verbinden'
+  order_lookup_title: 'Bestellungssuche für Custom Properties'
+  order_number: 'Bestellungsnummer'
+  order_number_placeholder: 'z.B. #1234 oder Bestellnummer eingeben'
+  search_button: 'Suchen'
+  testing_connection: 'Teste Verbindung...'
+  test_connection_button: 'Verbindung testen'
+  missing_credentials: 'Bitte geben Sie die Zugangsdaten ein'
+  connection_test_error: 'Ein Fehler ist aufgetreten beim Testen der Verbindung.'
+  
+  # Shopify Custom Fields
+  page: 'Seite'
+  engraving_text_field: 'Gravurtext Feld'
+  font_field: 'Schriftart Feld'
+  icon_field: 'Icon Feld'
+  svg_code_field: 'SVG Code Feld'
+
+  # Security Settings
+  security_settings: 'Sicherheitseinstellungen'
+  security:
+    2fa_enabled: 'Zwei-Faktor-Authentifizierung aktiviert'
+    2fa_disabled: 'Zwei-Faktor-Authentifizierung deaktiviert'
+    setup_2fa: "2FA einrichten"
+    disable_2fa: '2FA deaktivieren'
+    level: 'Sicherheitsstufe'
+    level_standard: 'Standard'
+    level_elevated: 'Erhöht'
+    level_Extrem: 'Extrem'
+    level_standard_desc: 'Ausgewogene Sicherheit mit benutzerfreundlichen Einstellungen'
+    level_elevated_desc: 'Erhöhte Sicherheit mit kürzeren Timeouts'
+    level_paranoid_desc: 'Maximale Sicherheit, 2FA bei jeder Anmeldung'
+    current: 'Aktuell'
+    select: 'Auswählen'
+    auth_methods: 'Anmeldemethoden'
+    password: 'Passwort'
+    password_desc: 'Ihr Hauptpasswort für die Anmeldung'
+    change: 'Ändern'
+    authenticator_app: 'Authenticator App'
+    authenticator_app_desc: 'Google Authenticator, Microsoft Authenticator, etc.'
+    authenticator_app_active: 'Aktiv und konfiguriert'
+    setup: 'Einrichten'
+    remove: 'Entfernen'
+    passkeys: 'Passkeys'
+    passkeys_desc: 'Moderne, sichere Anmeldung ohne Passwort'
+    hardware_tokens: 'Sicherheitsschlüssel'
+    hardware_tokens_desc: 'YubiKey, Nitrokey und andere Hardware-Token'
+    manage: 'Verwalten'
+    trusted_devices: 'Vertrauenswürdige Geräte'
+    trusted_devices_count: 'Vertrauenswürdige Geräte (%count%)'
+    trusted_devices_desc: 'Geräte, die für 30 Tage vertraut werden'
+    trusted_devices_cookie: 'Cookie-basierte vertrauenswürdige Geräte'
+    trusted_devices_cookie_desc: 'Vertrauenswürdige Geräte werden über sichere Cookies verwaltet (30 Tage gültig)'
+    coming_soon: 'Demnächst verfügbar'
+    created: 'Erstellt'
+    last_used: 'Zuletzt verwendet'
+    expires: 'Läuft ab'
+    expired: 'Abgelaufen'
+    remove_device_confirm: 'Sind Sie sicher, dass Sie dieses vertrauenswürdige Gerät entfernen möchten?'
+    no_trusted_devices: 'Keine vertrauenswürdigen Geräte'
+    no_trusted_devices_desc: 'Sie haben noch keine Geräte als vertrauenswürdig markiert. Geräte werden automatisch vertraut, wenn Sie sich mit 2FA anmelden.'
+    show_details: 'Details anzeigen'
+    help_title: 'Über vertrauenswürdige Geräte'
+    help_1: 'Vertrauenswürdige Geräte müssen nicht bei jeder Anmeldung 2FA durchlaufen'
+    help_2: 'Die Vertrauensdauer hängt von Ihrer Sicherheitsstufe ab'
+    help_3: 'Sie können Geräte jederzeit aus der Liste entfernen'
+    type: 'Typ'
+    webauthn_remove_coming_soon: 'Entfernen von Hardware-Tokens wird bald verfügbar sein'
+    add_hardware_key: 'Hardware-Schlüssel hinzufügen'
+    add_hardware_key_coming_soon: 'Hardware-Schlüssel hinzufügen wird bald verfügbar sein'
+    hardware_keys_desc: 'Verwalten Sie Ihre Hardware-Sicherheitsschlüssel für starke Authentifizierung'
+    hardware_keys_info: 'Hardware-Schlüssel bieten die höchste Sicherheit für Ihr Konto'
+    no_hardware_keys: 'Keine Hardware-Schlüssel registriert'
+    no_hardware_keys_desc: 'Sie haben noch keine Hardware-Sicherheitsschlüssel hinzugefügt. Diese bieten die stärkste Authentifizierung.'
+    supported_hardware: 'Unterstützte Hardware'
+    yubikey_support: 'YubiKey 5 Serie, Security Key Serie, Bio Serie'
+    titan_support: 'Google Titan Security Keys (USB-A, USB-C, Bluetooth)'
+    other_keys: 'Andere Schlüssel'
+    other_keys_support: 'Feitian, SoloKeys, Nitrokey FIDO2 und andere FIDO2-kompatible Geräte'
+    builtin_auth: 'Eingebaute Authentifikatoren'
+    builtin_auth_support: 'Windows Hello, macOS Touch ID, Android/iOS Biometrie'
+
+  back_button: 'Zurück'
+
+  customer: 'Benutzer'
+  system_settings: 'System-Einstellungen'
+  adresses: 'Adressen'
+
+  # Technical Settings
+  technical_settings: 'Einstellungen'
+  laser_job_retention_days: 'Fertige Laser Jobs nach X Tagen löschen'
+  laser_job_retention_help: 'Mindestens 60 Tage (für Abrechnungszwecke)'
+  order_retention_days: 'Bestellungen älter als X Tage löschen'
+  order_retention_help: 'Mindestens 60 Tage (für Abrechnungszwecke)'
+  data_retention_info_title: 'Wichtige Informationen zur Datenaufbewahrung'
+  data_retention_info_1: 'Nur abgeschlossene Bestellungen und Laser Jobs werden gelöscht'
+  data_retention_info_2: 'Nutzungsstatistiken werden für Abrechnungszwecke gespeichert'
+  data_retention_info_3: 'Mindestaufbewahrungszeit beträgt 60 Tage'
+  required_for_subscription: 'Erforderlich für Abonnement-Änderungen'
+  
+  # Tax ID validation errors
+  tax_id_errors:
+    us_invalid_format: 'Ungültiges US Tax ID Format. Bitte verwenden Sie das Format: XX-XXXXXXX'
+    ca_invalid_format: 'Ungültiges kanadisches Business Number Format. Bitte verwenden Sie das Format: 123456789RP0001'
+    stripe_tax_id_invalid: 'Ungültige Tax ID: %message%'
+    stripe_tax_id_error: 'Tax ID Fehler: %message%'
+
+  # VAT ID validation errors
+  validation:
+    vat_id:
+      invalid_format: 'Ungültiges USt-IdNr. Format. Bitte verwenden Sie das Format: Ländercode (2 Buchstaben) gefolgt von der Nummer (z.B. DE123456789)'
+      country_mismatch: 'Der Ländercode in der USt-IdNr. stimmt nicht mit dem ausgewählten Land überein'
+      invalid_country_format: 'Ungültiges USt-IdNr. Format für das ausgewählte Land. Bitte überprüfen Sie Ihre Eingabe'
+
+  # Account Deactivation
+  account_deactivation: 'Account deaktivieren'
+  deactivate_account: 'Account deaktivieren'
+  deactivate_account_title: 'Account deaktivieren'
+  deactivate_account_heading: 'Account deaktivieren'
+  deactivate_account_warning: 'Warnung: Diese Aktion deaktiviert Ihren Account dauerhaft'
+  deactivate_account_info: 'Wenn Sie Ihren Account deaktivieren, werden folgende Aktionen durchgeführt:'
+  deactivate_account_consequences: |
+    • Alle API-Zugangsdaten werden entfernt
+    • Alle Dateiübertragungszugangsdaten werden entfernt
+    • Sie können keine neuen Tasks erstellen
+    • Sie können keine Bestellungen bearbeiten
+    • Sie können keine Laser anlegen, bearbeiten oder löschen
+    • Sie können keine Bilder anlegen, bearbeiten oder löschen
+    • Sie können keine Produkte verwalten
+    • Sie können keine Grids verwenden
+    • Der Jig-Generator ist nicht verfügbar
+    • Ihr Account wird als deaktiviert markiert
+  deactivate_confirmation_text: 'Um Ihren Account zu deaktivieren, geben Sie "DEAKTIVIEREN" ein:'
+  deactivate_confirmation_placeholder: 'DEAKTIVIEREN eingeben'
+  deactivate_button: 'Account deaktivieren'
+  deactivation_confirmation_invalid: 'Ungültige Bestätigung. Bitte geben Sie "DEAKTIVIEREN" ein.'
+  account_deactivated: 'Ihr Account wurde erfolgreich deaktiviert.'
+  account_reactivated: 'Ihr Account wurde erfolgreich reaktiviert.'
+  account_status: 'Account-Status'
+  account_active: 'Aktiv'
+  account_deactivated_status: 'Deaktiviert'
+  account_deactivated_since: 'Deaktiviert seit: %date%'
+  reactivate_account: 'Account reaktivieren'
+  reactivate_account_info: 'Ihr Account ist derzeit deaktiviert. Sie können ihn jederzeit reaktivieren.'
+  account_deactivated_access_denied: 'Ihr Account ist deaktiviert. Sie können nur auf begrenzte Funktionen zugreifen.'
+  subscription_required: 'Für diese Funktion benötigen Sie ein aktives Abonnement.'
+  subscription_cancelled_with_deactivation: 'Ihr Stripe-Abonnement wurde automatisch gekündigt.'
+  subscription_cancel_error: 'Warnung: Fehler beim Kündigen des Abonnements: %error%. Bitte kontaktieren Sie den Support.'
+  subscription_resumed: 'Ihr Abonnement wurde erfolgreich fortgesetzt.'
+  subscription_resume_error: 'Warnung: Fehler beim Fortsetzen des Abonnements: %error%. Bitte kontaktieren Sie den Support.'
+  api_credentials_deactivated_info: 'Sie können keine API-Zugangsdaten verwalten, da Ihr Account deaktiviert ist.'
+  file_transfer_credentials_deactivated_info: 'Sie können keine Dateiübertragungszugangsdaten verwalten, da Ihr Account deaktiviert ist.'
+  
+  # Deactivation form
+  deactivate_stripe_warning: 'Zusätzlich wird Ihr aktives Stripe-Abonnement automatisch gekündigt.'
+  account_information: 'Account-Informationen'
+  email_label: 'E-Mail'
+  company_label: 'Firma'
+  not_specified: 'Nicht angegeben'
+  registered_since: 'Registriert seit'
+  account_type: 'Account-Typ'
+  demo_account: 'Demo-Account'
+  active_subscription: 'Aktives Abonnement'
+  standard_account: 'Standard-Account'
+  deactivate_exact_text: 'Geben Sie exakt "DEAKTIVIEREN" ein, um fortzufahren.'
+  deactivate_exact_error: 'Bitte geben Sie exakt "DEAKTIVIEREN" ein, um fortzufahren.'
+  deactivate_final_confirm: 'Sind Sie sicher, dass Sie Ihren Account deaktivieren möchten? Diese Aktion kann nicht rückgängig gemacht werden.'
+  important_notes: 'Wichtige Hinweise'
+  deactivate_note_reactivate: 'Sie können Ihren Account jederzeit reaktivieren'
+  deactivate_note_data: 'Ihre Profildaten bleiben erhalten'
+  deactivate_note_subscription: 'Aktive Abonnements werden automatisch gekündigt'
+  deactivate_note_support: 'Bei Fragen kontaktieren Sie unseren Support'
+  deactivate_confirmation_keyword: 'DEAKTIVIEREN'

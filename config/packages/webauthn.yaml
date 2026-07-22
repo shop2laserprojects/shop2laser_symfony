@@ -1,0 +1,31 @@
+webauthn:
+    # Credential repository
+    credential_repository: 'App\Repository\WebauthnCredentialRepository'
+    
+    # User repository  
+    user_repository: 'App\Repository\UserRepository'
+    
+    # Creation options
+    creation_profiles:
+        default:
+            rp:
+                name: 'SHOP2LASER'
+                id: 'localhost'
+            challenge_length: 32
+            timeout: 60000
+            authenticator_selection_criteria:
+                authenticator_attachment: 'cross-platform'
+                resident_key: 'discouraged'
+                user_verification: 'discouraged'
+            public_key_credential_parameters:
+                - -7   # ES256
+                - -257 # RS256
+            attestation_conveyance: 'none'
+    
+    # Request options
+    request_profiles:
+        default:
+            rp_id: 'localhost'
+            challenge_length: 32
+            timeout: 60000
+            user_verification: 'preferred'

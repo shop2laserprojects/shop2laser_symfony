@@ -1,0 +1,16 @@
+{% extends 'order/_layout.html.twig' %}
+{% trans_default_domain 'order' %}
+
+{% block title %}{{ 'order.order_position.edit.title'|trans }}{% endblock %}
+
+{% block order_content %}
+
+    <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        {{ 'order.order_position.edit.header'|trans }}
+    </h1>
+
+    <div class="bg-white shop2laserclass rounded-lg shadow p-4">
+        {{ include('order_position/_form.html.twig') }}
+    </div>
+
+{% endblock %}

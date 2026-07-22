@@ -1,0 +1,137 @@
+color:
+  title: Farben
+  new:
+    title: Neue Farbe
+    header: Neue Farbe erstellen
+  create: Farbe erstellen
+  update: Farbe aktualisieren
+  delete:
+    button: Löschen
+    disabled_tooltip: Diese Farbe kann nicht gelöscht werden, da sie in Elementen verwendet wird
+  confirm_delete: Sind Sie sicher, dass Sie diese Farbe löschen möchten?
+  created_success: Farbe wurde erfolgreich erstellt
+  updated_success: Farbe wurde erfolgreich aktualisiert
+  deleted_success: Farbe wurde erfolgreich gelöscht
+  
+  edit:
+    title: Farbe bearbeiten
+    header: Farbe bearbeiten
+  
+  form:
+    section:
+      basic: Grundeinstellungen
+      laser_settings: Lasereinstellungen
+    code: Lightburn-Code
+    code_placeholder: z.B. 00, 01, T1
+    code_help: Eindeutiger Identifikator für diese Farbe (z.B. 00, 01, T1)
+    name: Name
+    name_placeholder: z.B. Schwarz, Rot, Blau
+    hex_value: Farbe
+    hex_value_help: 'Farbe im Hexadezimalformat (zum Beispiel #FF0000 für Rot oder #00FF00 für Grün)'
+    type: Typ
+    type_engrave: Gravur/Füllung
+    type_vector: Schnitt/Vektor/Linie
+    type_help: Wählen Sie den Modus - Gravur oder Vektor/Schnitt
+    is_vector: Vektor/Schnitt
+    is_vector_help: Aktiviert = Vektor/Schnitt-Modus, Deaktiviert = Gravur-Modus
+    speed: Geschwindigkeit
+    speed_placeholder: 1-100
+    speed_help: Geschwindigkeit in Prozent (1-100)
+    power: Leistung
+    power_placeholder: 1-100
+    power_help: Leistung in Prozent (1-100)
+    frequency: Frequenz
+    frequency_placeholder: z.B. 5000
+    frequency_help: Frequenz für den Laser
+    resolution: Auflösung
+    resolution_placeholder: z.B. 300
+    resolution_help: DPI-Auflösung für Gravuren
+    air_assist: Luftunterstützung
+    air_assist_help: Luftunterstützung während des Laserprozesses aktivieren
+    cycles: Zyklen
+    cycles_placeholder: z.B. 1, 2, 3
+    cycles_help: Anzahl der Durchläufe
+    cancel: Abbrechen
+    save: Speichern
+  
+  list:
+    title: Farben
+    header: Farben
+    no_results: Keine Farben gefunden
+    action:
+      edit: Bearbeiten
+      delete: Löschen
+    table_header_code: Lightburn-Code
+    table_header_color: Farbe
+    table_header_name: Name
+    table_header_type: Typ
+    table_header_laser_settings: Lasereinstellungen
+    table_header_laser_speed: Geschwindigkeit
+    table_header_laser_power: Leistung
+    create_new: Farbe erstellen
+    pagination_first: Erste
+    pagination_previous: Zurück
+    pagination_next: Weiter
+    pagination_last: Letzte
+    pagination_showing: Zeige
+    pagination_to: bis
+    pagination_of: von
+    pagination_entries: Einträgen
+
+  type:
+    vector: Vektor/Schnitt
+    engrave: Gravur
+  
+  field:
+    code: Lightburn-Code
+    hex_value: Hex-Wert
+    name: Name
+    is_vector: Vektor/Schnitt
+    speed: Geschwindigkeit
+    power: Leistung
+    frequency: Frequenz
+    resolution: Auflösung
+    air_assist: Luftunterstützung
+    cycles: Zyklen
+    user: Benutzer
+    created_at: Erstellt am
+    updated_at: Aktualisiert am
+
+  laser:
+    speed: Geschwindigkeit
+    power: Leistung
+    frequency: Frequenz
+
+  help:
+    code: Eindeutiger Lightburn-Code (z.B. 00, 01, T1)
+    hex_value: Farbe im Hexadezimalformat (#RRGGBB)
+    name: Anzeigename der Farbe
+    is_vector: An = Vektor/Schnitt, Aus = Gravur
+    speed: Geschwindigkeit in % (1-100)
+    power: Leistung in % (1-100)
+    frequency: Frequenz in Hz
+    resolution: DPI-Auflösung
+    air_assist: Luftunterstützung aktivieren
+    cycles: Anzahl der Durchläufe
+
+  mode:
+    vector: Vektor/Schnitt
+    engrave: Gravur
+
+  system_color: Systemfarbe
+  user_color: Benutzerfarbe
+  no_colors: Keine Farben gefunden
+  total_colors: Gesamt Farben
+  system_color_protected: Systemfarben können nicht gelöscht werden
+  not_owner: Sie können nur Ihre eigenen Farben löschen
+  
+  validation:
+    code_required: Code ist erforderlich
+    code_exists: Dieser Code existiert bereits
+    hex_required: Hex-Wert ist erforderlich
+    name_required: Name ist erforderlich
+  
+  flash:
+    color_saved_successfully: Farbe wurde erfolgreich gespeichert
+    color_deleted_successfully: Farbe wurde erfolgreich gelöscht
+    color_code_changed: Der Code wurde von %original% zu %new% geändert, da er bereits existiert

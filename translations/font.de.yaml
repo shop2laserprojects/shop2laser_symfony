@@ -1,0 +1,74 @@
+font:
+  list:
+    title: 'Schriften'
+    header: 'Schriften'
+    table_header: 'Übersicht'
+    search_placeholder: 'Schriftname suchen...'
+    filter_button: 'Filter anwenden'
+    pagination_previous: 'Vorherige'
+    pagination_next: 'Nächste'
+    pagination_first: 'Erste'
+    pagination_last: 'Letzte'
+    pagination_page: 'Seite'
+    pagination_of: 'von'
+    pagination_total: 'Gesamt'
+    pagination_showing: 'Zeige'
+    pagination_to: 'bis'
+    pagination_entries: 'Einträge'
+    table_header_id: 'ID'
+    table_header_name: 'Name/ Zuweisung in der Bestellung'
+    table_header_filename: 'Dateiname'
+    table_header_preview: 'Vorschau'
+    table_header_mtime: 'Änderungsdatum'
+    table_header_ctime: 'Erstellungsdatum'
+    create_new: 'Schrift hochladen'
+    no_results: 'Keine Schriften gefunden'
+    action:
+      show: 'Anzeigen'
+      edit: 'Bearbeiten'
+      delete: 'Löschen'
+
+  edit:
+    title: 'Schrift bearbeiten'
+    header: 'Schrift bearbeiten'
+    update_button: 'Speichern'
+    back_to_list: 'Abbrechen'
+    current_image: 'Aktuelle Schrift'
+
+  new:
+    title: 'Neue Schrift'
+    header: 'Schrift hochladen'
+    back_to_list: 'Abbrechen'
+
+  delete:
+    confirm_message: 'Sind Sie sicher, dass Sie das Schrift löschen möchten?'
+    button: 'Löschen'
+
+  form:
+    name: 'Name/ Zuweisung in der Bestellung'
+    name_explanation: 'Der Name wird mit den Daten aus Ihrer Bestellung verknüpft und sollte dem Namen im Betriebssystem entsprechen. Bpsw. nur "Arial" und nicht "Arial-Schrift-Regular"'
+    file: 'Schrift hochladen oder ersetzen'
+    file_invalid: 'Bitte laden Sie ein gültiges Schrift hoch (.ttf, TTF, TrueTypeFont)'
+    file_invalid_svg_only: 'Bitte laden Sie eine gültige Schrift-Datei hoch (max. 2MB)'
+    save_button: 'Speichern'
+    requirements_title: 'Anforderungen'
+    requirement_svg_format: 'TTF-Format'
+    requirement_max_size: 'Maximale Dateigröße: 10MB'
+    requirement_no_animation: 'Keine Animationen (kein <animate>, CSS-Animationen oder JavaScript)'
+    requirement_no_linked_fonts: 'Es sind keine verlinkten Schriftarten möglich.'
+    validation_error: 'Bitte stellen Sie sicher, dass Ihre Datei alle Anforderungen erfüllt.'
+    preview_alt: 'Schriftvorschau'
+    preserve_original_color: 'Originalfarbe beibehalten'
+    preserve_original_color_hint: 'Wenn deaktiviert, kann die Farbe in Produktelementen mit einer Cut-Color für Lightburn überschrieben werden'
+    download_existing_file: 'Datei herunterladen'
+    preserve_original_color_check: 'Ja'
+    preserve_original_color_check_no: 'Nein, überschreiben'
+
+  validation:
+    name_already_exists: 'Ein Schrift mit diesem Namen existiert bereits. Bitte wählen Sie einen anderen Namen.'
+    no_animations: 'Die TTF-Datei darf keine Animationen enthalten (animate-Elemente, CSS-Animationen oder JavaScript).'
+    requirements_error: 'Bitte stellen Sie sicher, dass Ihre Datei alle Anforderungen erfüllt.'
+
+flash:
+  image_saved_successfully: 'Das Schrift wurde erfolgreich gespeichert.'
+  image_name_changed: 'Der Schriftname wurde von "%original%" zu "%new%" geändert, da bereits ein Schrift mit diesem Namen existiert.'

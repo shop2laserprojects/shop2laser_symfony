@@ -1,0 +1,193 @@
+{% extends 'profile/_layout.html.twig' %}
+{% trans_default_domain 'profile' %}
+
+{% block title %}{{ 'profile.deactivate_account_title'|trans }}{% endblock %}
+
+{% block profile_content %}
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-red-600">{{ 'profile.deactivate_account_heading'|trans }}</h1>
+        
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        <!-- Warning Section -->
+        <div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-6">
+            <div class="flex items-start">
+                <svg class="w-6 h-6 text-red-600 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                </svg>
+                <div>
+                    <h2 class="text-lg font-semibold text-red-800 mb-2">{{ 'profile.deactivate_account_warning'|trans }}</h2>
+                    <p class="text-red-700 mb-4">{{ 'profile.deactivate_account_info'|trans }}</p>
+                    
+                    <div class="text-red-700 text-sm whitespace-pre-line">{{ 'profile.deactivate_account_consequences'|trans }}</div>
+                    
+                    {% if user.subscription and user.subscription.stripeSubscriptionId and not user.subscription.isTrial %}
+                        <div class="mt-4 p-3 bg-yellow-100 border border-yellow-300 rounded">
+                            <p class="text-yellow-800 font-medium text-sm">
+                                <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                </svg>
+                                {{ 'profile.deactivate_stripe_warning'|trans }}
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Information -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="p-6">
+                <h3 class="text-lg font-semibold mb-4">{{ 'profile.account_information'|trans }}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <span class="font-medium text-gray-700">{{ 'profile.email_label'|trans }}:</span>
+                        <span class="text-gray-900">{{ user.emailAddress }}</span>
+                    </div>
+                    <div>
+                        <span class="font-medium text-gray-700">{{ 'profile.company_label'|trans }}:</span>
+                        <span class="text-gray-900">{{ user.companyName ?: ('profile.not_specified'|trans) }}</span>
+                    </div>
+                    <div>
+                        <span class="font-medium text-gray-700">{{ 'profile.registered_since'|trans }}:</span>
+                        <span class="text-gray-900">{{ user.ctime|format_date_intl }}</span>
+                    </div>
+                    <div>
+                        <span class="font-medium text-gray-700">{{ 'profile.account_type'|trans }}:</span>
+                        <span class="text-gray-900">
+                            {% if user.isDemoAccount %}
+                                {{ 'profile.demo_account'|trans }}
+                            {% elseif user.hasActiveSubscription %}
+                                {{ 'profile.active_subscription'|trans }}
+                            {% else %}
+                                {{ 'profile.standard_account'|trans }}
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deactivation Form -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="p-6">
+                <form method="post" action="{{ path('app_profile_deactivate') }}" id="deactivateForm">
+                    <div class="mb-6">
+                        <label for="confirmation" class="block text-sm font-medium text-gray-700 mb-2">
+                            {{ 'profile.deactivate_confirmation_text'|trans }}
+                        </label>
+                        <input
+                            type="text"
+                            id="confirmation"
+                            name="confirmation"
+                            placeholder="{{ 'profile.deactivate_confirmation_placeholder'|trans }}"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                            required
+                        />
+                        <p class="text-sm text-gray-500 mt-1">{{ 'profile.deactivate_exact_text'|trans }}</p>
+                        
+                        <!-- Error message container -->
+                        <div id="confirmationError" class="hidden mt-2 p-3 bg-red-100 border border-red-300 rounded text-red-700 text-sm">
+                            <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            {{ 'profile.deactivate_exact_error'|trans }}
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button type="submit" 
+                                id="deactivateButton"
+                                class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            {{ 'profile.deactivate_button'|trans }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('deactivateForm');
+            const confirmationInput = document.getElementById('confirmation');
+            const errorDiv = document.getElementById('confirmationError');
+            const submitButton = document.getElementById('deactivateButton');
+            
+            // Get the confirmation keyword from translation
+            const confirmationKeyword = '{{ 'profile.deactivate_confirmation_keyword'|trans }}';
+            const finalConfirmMessage = '{{ 'profile.deactivate_final_confirm'|trans }}';
+            
+            // Initially disable the button
+            submitButton.disabled = true;
+            
+            // Check input on every keystroke
+            confirmationInput.addEventListener('input', function() {
+                const value = this.value.trim();
+                
+                if (value === confirmationKeyword) {
+                    // Correct input
+                    errorDiv.classList.add('hidden');
+                    submitButton.disabled = false;
+                    confirmationInput.classList.remove('border-red-500');
+                    confirmationInput.classList.add('border-green-500');
+                } else {
+                    // Incorrect input
+                    submitButton.disabled = true;
+                    confirmationInput.classList.remove('border-green-500');
+                    
+                    if (value.length > 0) {
+                        errorDiv.classList.remove('hidden');
+                        confirmationInput.classList.add('border-red-500');
+                    } else {
+                        errorDiv.classList.add('hidden');
+                        confirmationInput.classList.remove('border-red-500');
+                    }
+                }
+            });
+            
+            // Prevent form submission if confirmation is wrong
+            form.addEventListener('submit', function(e) {
+                const value = confirmationInput.value.trim();
+                
+                if (value !== confirmationKeyword) {
+                    e.preventDefault();
+                    errorDiv.classList.remove('hidden');
+                    confirmationInput.classList.add('border-red-500');
+                    confirmationInput.focus();
+                    return false;
+                }
+                
+                // Show confirmation dialog as final safety check
+                if (!confirm(finalConfirmMessage)) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+        });
+        </script>
+
+        <!-- Additional Information -->
+        <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <div class="flex items-start">
+                <svg class="w-5 h-5 text-blue-600 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div class="text-sm text-blue-800">
+                    <p class="font-medium mb-1">{{ 'profile.important_notes'|trans }}:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>{{ 'profile.deactivate_note_reactivate'|trans }}</li>
+                        <li>{{ 'profile.deactivate_note_data'|trans }}</li>
+                        <li>{{ 'profile.deactivate_note_subscription'|trans }}</li>
+                        <li>{{ 'profile.deactivate_note_support'|trans }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

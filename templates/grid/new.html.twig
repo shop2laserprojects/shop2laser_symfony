@@ -1,0 +1,88 @@
+{% extends 'grid/_layout.html.twig' %}
+{% trans_default_domain 'grid' %}
+
+{% block title %}{{ 'grid.new.title'|trans }}{% endblock %}
+
+{% block grid_content %}
+    <div
+            data-controller="grid"
+            class="w-full"
+    >
+        <div class="grid gap-8 grid-cols-1 md:grid-cols-2 items-start">
+            
+            <!-- LEFT COLUMN: Form -->
+            <div class="md:col-span-1 space-y-6">
+                <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+                    {{ 'grid.new.header'|trans }}
+                </h1>
+                
+                <!-- Flash Messages -->
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+                    {{ include('grid/_form.html.twig', { 'button_label': 'grid.new.save_button'|trans }) }}
+                </div>
+            </div>
+            
+            <!-- RIGHT COLUMN: The dynamic preview box -->
+            <div class="md:col-span-1">
+                <div class="mb-4">
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-6 mt-2">
+                        {{ 'grid.new.preview_title'|trans|default('Preview') }}
+                    </h2>
+                </div>
+                
+                <!-- Stimulus will render the grid cells here in real time -->
+                <div
+                        data-grid-target="preview"
+                        data-product-width-value="{{ grid.productId|first ? grid.productId|first.width : '' }}"
+                        data-product-height-value="{{ grid.productId|first ? grid.productId|first.height : '' }}"
+                        class="relative bg-white rounded-lg shadow"
+                        style="min-width: 100px; min-height: 80px;"
+                >
+                </div>
+
+
+                <div class="w-full bg-white dark:bg-gray-800 rounded-lg shadow p-4 mt-3">
+
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-alert-icon lucide-shield-alert"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                        <span class="mt-3 block">
+                            {{ 'grid.edit.demoorders_headline'|trans|default('Testbestellungen') }}
+                        </span>
+                    </h2>
+
+                    <p class="text-gray-900 dark:text-gray-100 mb-5">
+
+                        {{ 'grid.edit.demoorders_text'|trans|default('Testbestellungen') }}
+                    </p>
+
+                        <button
+                                type="submit"
+                                disabled
+                                class="opacity-50 w-full text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+                        >
+                            {{ 'grid.generate_svg.button_disabled'|trans }}
+                        </button>
+
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    {% include '_partials/explanation_toggle.html.twig' with {
+        title: 'explanations.grids_add.title',
+        text: 'explanations.grids_add.text'
+    } %}
+
+{% endblock %}

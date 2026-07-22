@@ -1,0 +1,176 @@
+{% trans_default_domain 'profile' %}
+
+<!-- Security Settings Section -->
+<div class="bg-white shadow rounded-lg overflow-hidden mb-6">
+    <div class="p-6">
+        <h2 class="text-xl font-semibold mb-4 flex items-center">
+            {{ 'profile.security_settings'|trans }}
+        </h2>
+
+        <!-- 2FA Status -->
+        <div class="mb-6 p-4 rounded-lg {% if user.isTwoFactorEnabled %}bg-green-50 border border-green-200{% else %}bg-gray-50 border border-gray-200{% endif %}">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    {% if user.isTwoFactorEnabled %}
+                        <span class="text-green-800 font-medium">{{ 'profile.security.2fa_enabled'|trans }}</span>
+                    {% else %}
+                        <span class="text-gray-700 font-medium">{{ 'profile.security.2fa_disabled'|trans }}</span>
+                    {% endif %}
+                </div>
+                <div>
+                    {% if user.isTwoFactorEnabled %}
+                        <a href="{{ path('app_profile_security_disable_2fa') }}"
+                           class="px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700">
+                            {{ 'profile.security.disable_2fa'|trans }}
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_profile_security_setup_2fa') }}"
+                           class="text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                            {{ 'profile.security.setup_2fa'|trans }}
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Level -->
+        <div class="mb-6">
+            <h3 class="text-lg font-medium mb-3">{{ 'profile.security.level'|trans }}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {% set currentLevel = user.securityLevel ?? 'standard' %}
+
+                <div class="p-4 border rounded-lg {% if currentLevel == 'standard' %}border-gray-500 bg-gray-50{% else %}border-gray-200{% endif %}">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-medium">{{ 'profile.security.level_standard'|trans }}</h4>
+                        {% if currentLevel == 'standard' %}
+                            <span class="text-gray-700 text-sm">{{ 'profile.security.current'|trans }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">{{ 'profile.security.level_standard_desc'|trans }}</p>
+                    {% if currentLevel != 'standard' %}
+                        <a href="{{ path('app_profile_security_level', {level: 'standard'}) }}"
+                           class="text-gray-700 text-sm underline">
+                            {{ 'profile.security.select'|trans }}
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="p-4 border rounded-lg {% if currentLevel == 'elevated' %}border-gray-500 bg-gray-50{% else %}border-gray-200{% endif %}">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-medium">{{ 'profile.security.level_elevated'|trans }}</h4>
+                        {% if currentLevel == 'elevated' %}
+                            <span class="text-gray-700 text-sm">{{ 'profile.security.current'|trans }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">{{ 'profile.security.level_elevated_desc'|trans }}</p>
+                    {% if currentLevel != 'elevated' %}
+                        <a href="{{ path('app_profile_security_level', {level: 'elevated'}) }}"
+                           class="text-gray-700 text-sm underline">
+                            {{ 'profile.security.select'|trans }}
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="p-4 border rounded-lg {% if currentLevel == 'paranoid' %}border-gray-500 bg-gray-50{% else %}border-gray-200{% endif %}">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-medium">{{ 'profile.security.level_paranoid'|trans }}</h4>
+                        {% if currentLevel == 'paranoid' %}
+                            <span class="text-gray-700 text-sm">{{ 'profile.security.current'|trans }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">{{ 'profile.security.level_paranoid_desc'|trans }}</p>
+                    {% if currentLevel != 'paranoid' %}
+                        <a href="{{ path('app_profile_security_level', {level: 'paranoid'}) }}"
+                           class="text-gray-700 text-sm underline">
+                            {{ 'profile.security.select'|trans }}
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Authentication Methods -->
+        <div class="mb-6">
+            <h3 class="text-lg font-medium mb-3">{{ 'profile.security.auth_methods'|trans }}</h3>
+
+            <!-- Password -->
+            <div class="border rounded-lg p-4 mb-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div>
+                            <h4 class="font-medium">{{ 'profile.security.password'|trans }}</h4>
+                            <p class="text-sm text-gray-600">{{ 'profile.security.password_desc'|trans }}</p>
+                        </div>
+                    </div>
+                    <a href="{{ path('app_profile_change_password') }}"
+                       class="text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                        {{ 'profile.security.change'|trans }}
+                    </a>
+                </div>
+            </div>
+
+            <!-- TOTP/Authenticator App -->
+            {% if user.isTotpAuthenticationEnabled %}
+                <div class="border rounded-lg p-4 mb-3 bg-green-50 border-green-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div>
+                                <h4 class="font-medium text-green-800">{{ 'profile.security.authenticator_app'|trans }}</h4>
+                                <p class="text-sm text-green-600">{{ 'profile.security.authenticator_app_active'|trans }}</p>
+                            </div>
+                        </div>
+                        <a href="{{ path('app_profile_security_disable_totp') }}"
+                           class="px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700">
+                            {{ 'profile.security.remove'|trans }}
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="border rounded-lg p-4 mb-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div>
+                                <h4 class="font-medium">{{ 'profile.security.authenticator_app'|trans }}</h4>
+                                <p class="text-sm text-gray-600">{{ 'profile.security.authenticator_app_desc'|trans }}</p>
+                            </div>
+                        </div>
+                        <a href="{{ path('app_profile_security_setup_totp') }}"
+                           class="text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                            {{ 'profile.security.setup'|trans }}
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Hardware Tokens -->
+            <div class="border rounded-lg p-4 mb-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div>
+                            <h4 class="font-medium">{{ 'profile.security.hardware_tokens'|trans }}
+                                ({{ user.webauthnCredentials|length }})</h4>
+                            <p class="text-sm text-gray-600">{{ 'profile.security.hardware_tokens_desc'|trans }}</p>
+                        </div>
+                    </div>
+                    <a href="{{ path('app_profile_hardware_keys') }}"
+                       class="text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                        {{ 'profile.security.manage'|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trusted Devices -->
+        <div class="mb-6">
+            <h3 class="text-lg font-medium mb-3">{{ 'profile.security.trusted_devices'|trans }}</h3>
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center">
+                    <div>
+                        <h4 class="font-medium">{{ 'profile.security.trusted_devices_cookie'|trans }}</h4>
+                        <p class="text-sm text-gray-600">{{ 'profile.security.trusted_devices_cookie_desc'|trans }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

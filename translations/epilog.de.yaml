@@ -1,0 +1,13 @@
+epilog:
+  error:
+    no_grid_assigned: 'Task hat kein Grid zugewiesen'
+    no_laser_assigned: 'Grid hat keinen Laser zugewiesen'
+    no_user_assigned: 'Grid hat keinen User zugewiesen'
+    color_not_found: 'Farbe nicht in Color-Tabelle gefunden'
+    prn_generation_error: 'Fehler bei Epilog PRN Generierung'
+    service_unreachable: 'Epilog Runner Service nicht erreichbar: %error%'
+    service_error: 'Epilog Runner Service Fehler (HTTP %status%): %response%'
+    empty_response: 'Epilog Runner Service lieferte leere Antwort'
+    unknown_error: 'Unbekannter Fehler'
+  job:
+    name_with_side: 'Task %task% Seite %side%'

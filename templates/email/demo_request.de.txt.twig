@@ -1,0 +1,16 @@
+Neue Demo-Anfrage
+==================
+
+Eine neue Demo-Anfrage wurde über das Formular auf der Website eingereicht:
+
+Name: {{ data.firstName }} {{ data.lastName }}
+E-Mail: {{ data.email }}
+{% if data.phone %}Telefon: {{ data.phone }}{% endif %}
+Unternehmen: {{ data.company }}
+Unternehmensgröße: {{ data.companySize }}
+{% if data.message %}
+Nachricht:
+{{ data.message }}
+{% endif %}
+
+Datum/Zeit: {{ "now"|format_datetime_intl }} Uhr

@@ -1,0 +1,31 @@
+base:
+  delete:
+    confirm_message: '¿Está seguro de que desea eliminar el trabajo láser?'
+    button: 'Eliminar'
+    disabled_tooltip: 'Se eliminará automáticamente después del tiempo establecido.'
+  language:
+    english: 'Inglés'
+    german: 'Alemán'
+  modal:
+    logout:
+      title: 'Cerrar sesión'
+      message: '¿Está seguro de que desea cerrar sesión?'
+      cancel: 'Cancelar'
+      confirm: 'Cerrar sesión'
+  button:
+    back: 'Volver'
+    save: 'Guardar y cerrar'
+    cancel: 'Cancelar'
+  table:
+    actions: 'Acciones'
+    no_results: 'No se encontraron resultados'
+  form:
+    submit: 'Enviar'
+    reset: 'Restablecer'
+  error:
+    required: 'Este campo es obligatorio'
+    invalid: 'Entrada inválida'
+    404:
+      title: 'Página no encontrada'
+      message: 'La página que busca no existe o ha sido movida.'
+      back_home: 'Volver al inicio'

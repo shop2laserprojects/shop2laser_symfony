@@ -1,0 +1,61 @@
+api_token:
+  title: 'Gestión de Tokens API'
+  description: 'Administra tus tokens API para un acceso programático seguro al sistema de importación de pedidos.'
+
+  create:
+    title: 'Crear nuevo token API'
+    name_label: 'Nombre del token'
+    name_placeholder: 'p.ej. Integración con Shopify'
+    name_help: 'Se requieren al menos 3 caracteres'
+    rate_limit_label: 'Límite de solicitudes (solicitudes/min)'
+    rate_limit_10: '10 solicitudes/min'
+    rate_limit_50: '50 solicitudes/min'
+    rate_limit_100: '100 solicitudes/min'
+    rate_limit_500: '500 solicitudes/min'
+    rate_limit_1000: '1000 solicitudes/min'
+    expiry_label: 'Expira después de (opcional)'
+    expiry_never: 'Nunca expira'
+    expiry_30: '30 días'
+    expiry_90: '90 días'
+    expiry_365: '1 año'
+    ip_whitelist_label: 'Lista blanca de IP (opcional)'
+    ip_whitelist_placeholder: '192.168.1.100, 10.0.0.0/24 (separado por comas, dejar en blanco para permitir el acceso desde cualquier dirección IP)'
+    ip_whitelist_help: 'Dejar vacío para permitir acceso desde cualquier dirección IP'
+    submit_button: 'Crear token'
+
+  modal:
+    title: 'Nuevo token API creado'
+    token_label: 'Tu nuevo token API:'
+    warning: '⚠️ <strong>Importante:</strong> Este token se mostrará solo una vez. Por favor guárdalo de forma segura.'
+    close_button: 'He guardado el token'
+
+  list:
+    title: 'Tus tokens API'
+    no_tokens: 'Aún no se han creado tokens API'
+    loading: 'Cargando tokens...'
+    created: 'Creado:'
+    rate_limit: 'Límite: %limit% solicitudes/min'
+    last_used: 'Último uso:'
+    never_used: 'Nunca usado'
+    expires: 'Expira:'
+    ip_whitelist: 'Lista blanca de IP:'
+    status_active: 'Activo'
+    status_inactive: 'Inactivo'
+    action_rotate: 'Rotar'
+    action_delete: 'Eliminar'
+
+  usage:
+    title: 'Uso de la API'
+    authentication:
+      title: 'Autenticación'
+      description: 'Agrega tu token en el encabezado de la solicitud: Authorization: Bearer YOUR_TOKEN_HERE'
+      alternative: 'O usa: <code>X-API-Key: YOUR_TOKEN_HERE</code>'
+    documentation:
+      title: 'Documentación de la API'
+      description: 'Documentación completa de la API y ejemplos:'
+      interactive_docs: 'Documentación interactiva de la API'
+      openapi_json: 'OpenAPI JSON'
+      openapi_yaml: 'OpenAPI YAML'
+    json_import:
+      title: 'Importación JSON (manual)'
+      link: 'Importar JSON'

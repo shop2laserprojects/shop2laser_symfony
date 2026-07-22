@@ -1,0 +1,113 @@
+# Traducciones de la entidad Laser
+
+# Campos generales
+laser.field.id: 'ID'
+laser.field.name: 'Nombre'
+laser.field.work_surface_width: 'Ancho de la superficie de trabajo ↔'
+laser.field.work_surface_height: 'Alto de la superficie de trabajo ↕'
+laser.field.export_folder: 'Hotfolder (carpeta de exportación)'
+laser.field.details: 'Detalles'
+laser.field.actions: 'Acciones'
+laser.field.associated_grids: 'Rejillas vinculadas'
+
+# Formulario
+laser.form.type: 'Tipo de dispositivo'
+laser.form.type_laser: 'Láser'
+laser.form.type_plotter: 'Plotter'
+laser.form.name: 'Nombre'
+laser.form.work_surface_width: 'Ancho de la superficie de trabajo ↔'
+laser.form.work_surface_height: 'Alto de la superficie de trabajo ↕'
+laser.form.export_folder: 'Hotfolder (carpeta de exportación)'
+laser.form.export_folder_help: 'Nombre de la carpeta para la exportación automática de datos (se genera automáticamente a partir del nombre si está vacío)'
+laser.form.manufacturer: 'Fabricante / Controlador'
+laser.form.manufacturer_placeholder: 'Sin selección'
+laser.form.model: 'Modelo'
+laser.form.model_placeholder: 'Sin selección'
+laser.form.firmware_version: 'Versión de Firmware'
+laser.form.firmware_version_help: 'La versión de firmware del láser Epilog (p.ej. 1.2.3)'
+laser.form.ip_address: 'Dirección IP'
+laser.form.ip_address_help: 'Dirección IP del láser Epilog en la red'
+laser.form.svg_mode: 'Modo SVG'
+laser.form.svg_mode_help: 'Determina cómo se escalan los datos durante la exportación'
+laser.form.save: 'Guardar'
+laser.form.islinked: 'El dispositivo está vinculado a rejillas, por lo que no se puede cambiar de tamaño. Desvincúlelo para cambiar el tamaño y luego vuelva a vincularlo si es necesario.'
+laser.form.isunlocked: 'Cambiar la carpeta de exportación puede provocar pérdida de datos. Consulte con su departamento de IT antes de cambiar.'
+
+# Modos SVG
+laser.svg_mode.dpi_72: '72 DPI (Estándar)'
+laser.svg_mode.dpi_96: '96 DPI'
+laser.svg_mode.transform: 'Transformar (Illustrator)'
+
+# Punto de origen
+laser.form.origin_point: 'Punto de origen'
+laser.form.origin_point_help: 'Determina el punto de origen (0,0) del dispositivo'
+laser.origin_point.top_left: 'Arriba a la izquierda'
+laser.origin_point.bottom_right: 'Abajo a la derecha'
+
+flash:
+  laser_saved_successfully: 'El dispositivo se guardó correctamente.'
+
+# Página índice
+laser.index.title: 'Dispositivos'
+laser.index.heading: 'Dispositivos'
+laser.index.no_records: 'No se encontraron dispositivos.'
+
+# Paginación
+laser.list.pagination_previous: 'Anterior'
+laser.list.pagination_next: 'Siguiente'
+laser.list.pagination_first: 'Primero'
+laser.list.pagination_last: 'Último'
+laser.list.pagination_page: 'Página'
+laser.list.pagination_of: 'de'
+laser.list.pagination_total: 'entradas'
+laser.list.pagination_showing: 'Mostrando'
+laser.list.pagination_to: 'a'
+laser.list.pagination_entries: 'entradas'
+
+# Página de detalle
+laser.show.title: 'Detalles del Dispositivo'
+laser.show.no_grids: 'No hay rejillas vinculadas.'
+
+# Página de edición
+laser.edit.title: 'Editar Dispositivo'
+laser.edit.heading: 'Editar Dispositivo'
+
+# Página de creación
+laser.new.title: 'Nuevo Dispositivo'
+laser.new.heading: 'Agregar Dispositivo'
+
+# Acciones
+laser.action.show: 'Mostrar'
+laser.action.edit: 'Editar'
+laser.action.delete: 'Eliminar'
+laser.action.create: 'Agregar Dispositivo'
+laser.action.update: 'Guardar'
+laser.action.back_to_list: 'Volver a la lista'
+
+# Mensajes flash
+laser.flash.created: 'El dispositivo fue creado con éxito.'
+laser.flash.updated: 'El dispositivo fue actualizado con éxito.'
+laser.flash.deleted: 'El dispositivo fue eliminado con éxito.'
+
+# Confirmaciones
+laser.delete_confirm: '¿Está seguro de que desea eliminar este dispositivo?'
+laser.action.cancel: 'Cancelar'
+laser.action.confirm: 'Sí, eliminar'
+laser.delete.disabled_tooltip: 'Este dispositivo no puede ser eliminado porque está siendo utilizado por una o más rejillas.'
+
+# Formulario de rejilla
+grid.form.laser_placeholder: 'Seleccione un dispositivo'
+
+# Publicidad OMTech
+omtech.ad.label: 'Publicidad de OMTech'
+omtech.ad.heading: '¿Más pedidos? ¿Estándares más altos? ¡Necesita potencia!'
+omtech.ad.text1: 'El <strong>Pronto-75</strong> ofrece 150 W de potencia láser CO₂ en una amplia superficie de 1600×1000 mm — para quienes quieren trabajar más rápido, con mayor precisión y profesionalismo.'
+omtech.ad.text2: 'Ahora por <strong class="text-green-600 text-lg">€8,999.99</strong> en lugar de <s>€9,999.99</s> — <strong class="text-red-600">¡Ahorre €1,000!</strong>'
+omtech.ad.cta: 'Obtenga rendimiento de primera ahora'
+
+# Advertencias Hotfolder
+laser.hotfolder.duplicate_warning: 'Esta carpeta hotfolder es utilizada por múltiples dispositivos.'
+laser.hotfolder.duplicate_tooltip: 'Advertencia: La carpeta hotfolder "%folder%" es utilizada por múltiples dispositivos.'
+
+# Validación
+laser.validation.invalid_ip_address: 'Formato de dirección IP no válido. Por favor, ingrese una dirección IPv4 o IPv6 válida.'

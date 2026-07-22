@@ -1,0 +1,116 @@
+{% extends 'grid/_layout.html.twig' %}
+{% trans_default_domain 'grid' %}
+
+{% block title %}{{ 'grid.show.title'|trans }}{% endblock %}
+
+{% block grid_content %}
+	<h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
+		{{ 'grid.show.header'|trans }}
+	</h1>
+
+	<div class="bg-white shop2laserclass rounded-lg shadow p-4">
+		<table class="min-w-full text-sm">
+			<tbody>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.id'|trans }}</th>
+					<td class="p-2">{{ grid.uuid }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.name'|trans }}</th>
+					<td class="p-2">{{ grid.name }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.work_surface_width'|trans }}</th>
+					<td class="p-2">{{ grid.workSurfaceWidth }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.work_surface_height'|trans }}</th>
+					<td class="p-2">{{ grid.workSurfaceHeight }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.start_margin_top'|trans }}</th>
+					<td class="p-2">{{ grid.startMarginTop }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.start_margin_left'|trans }}</th>
+					<td class="p-2">{{ grid.startMarginLeft }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.columns_max'|trans }}</th>
+					<td class="p-2">{{ grid.columnsMax }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.rows_max'|trans }}</th>
+					<td class="p-2">{{ grid.rowsMax }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.column_margin'|trans }}</th>
+					<td class="p-2">{{ grid.columnMargin }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.row_margin'|trans }}</th>
+					<td class="p-2">{{ grid.rowMargin }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.product_orientation'|trans }}</th>
+					<td class="p-2">{{ ('grid.orientation.' ~ grid.productOrientation.value)|trans({}, 'grid') }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.notes'|trans }}</th>
+					<td class="p-2">
+						{% if grid.notes %}
+							<div class="whitespace-pre-wrap">{{ grid.notes }}</div>
+						{% else %}
+							<span class="text-gray-500 italic">-</span>
+						{% endif %}
+					</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.mtime'|trans }}</th>
+					<td class="p-2">{{ grid.mtime ? grid.mtime|format_datetime_intl : '' }}</td>
+				</tr>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">{{ 'grid.show.ctime'|trans }}</th>
+					<td class="p-2">{{ grid.ctime ? grid.ctime|format_datetime_intl : '' }}</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<!-- Products Section -->
+	<div class="bg-white shop2laserclass rounded-lg shadow p-4 mt-4">
+		<h2 class="text-xl font-semibold">{{ 'grid.show.products'|trans }}</h2>
+		<table class="min-w-full text-sm">
+			<thead>
+				<tr class="border-b">
+					<th class="p-2 text-left font-medium">ID</th>
+					<th class="p-2 text-left font-medium">Name</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for product in grid.productId %}
+					<tr class="border-b">
+						<td class="p-2">{{ product.uuid }}</td>
+						<td class="p-2">{{ product.name }}</td>
+					</tr>
+				{% else %}
+					<tr>
+						<td class="p-2" colspan="2">{{ 'grid.show.no_products'|trans }}</td>
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+
+	<div class="flex items-center gap-2 mt-4">
+		<a class="inline-flex items-center px-4 py-2 bg-black text-white text-sm font-medium hover:bg-neutral-800 rounded-md"
+			href="{{ path('app_grid_index') }}">
+			{{ 'grid.show.back_to_list'|trans }}
+		</a>
+		<a class="inline-flex items-center px-4 py-2 bg-black text-white text-sm font-medium hover:bg-neutral-800 rounded-md"
+			href="{{ path('app_grid_edit', {'id': grid.uuid}) }}">
+			{{ 'grid.show.edit'|trans }}
+		</a>
+		{{ include('grid/_delete_form.html.twig') }}
+	</div>
+{% endblock %}

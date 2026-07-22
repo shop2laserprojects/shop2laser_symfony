@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'profile' %}
+
+{% block title %}{{ 'profile.amazon.region_select.title'|trans }}{% endblock %}
+
+{# No custom JavaScript needed, using standard form submission #}
+
+{% block main_content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
+        <h1 class="text-2xl font-bold mb-6">{{ 'profile.amazon.region_select.header'|trans }}</h1>
+        
+        <p class="mb-6">{{ 'profile.amazon.region_select.description'|trans }}</p>
+        
+        <form action="{{ path('app_amazon_connect_with_region') }}" method="post" class="space-y-6" id="region-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('amazon_region_select') }}">
+            <div class="space-y-4">
+                <div class="font-medium">{{ 'profile.amazon.region_select.choose_marketplace'|trans }}</div>
+                
+                <div class="space-y-2">
+                    <div class="flex items-center">
+                        <input type="radio" id="region_de" name="amazon_region" value="de" class="mr-2" checked>
+                        <label for="region_de" class="flex items-center">
+                            <span class="ml-2">{{ 'profile.amazon.region_select.germany'|trans }} (amazon.de)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="radio" id="region_uk" name="amazon_region" value="uk" class="mr-2">
+                        <label for="region_uk" class="flex items-center">
+                            <span class="ml-2">{{ 'profile.amazon.region_select.uk'|trans }} (amazon.co.uk)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="radio" id="region_us" name="amazon_region" value="us" class="mr-2">
+                        <label for="region_us" class="flex items-center">
+                            <span class="ml-2">{{ 'profile.amazon.region_select.us'|trans }} (amazon.com)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="radio" id="region_fr" name="amazon_region" value="fr" class="mr-2">
+                        <label for="region_fr" class="flex items-center">
+                            <span class="ml-2">{{ 'profile.amazon.region_select.france'|trans }} (amazon.fr)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="radio" id="region_it" name="amazon_region" value="it" class="mr-2">
+                        <label for="region_it" class="flex items-center">
+                            <span class="ml-2">{{ 'profile.amazon.region_select.italy'|trans }} (amazon.it)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="radio" id="region_es" name="amazon_region" value="es" class="mr-2">
+                        <label for="region_es" class="flex items-center">
+                            <span class="ml-2">{{ 'profile.amazon.region_select.spain'|trans }} (amazon.es)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between">
+                <a href="{{ path('app_api_credentials') }}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded">
+                    {{ 'profile.button.cancel'|trans }}
+                </a>
+                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                    {{ 'profile.amazon.region_select.continue'|trans }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

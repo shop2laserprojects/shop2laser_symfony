@@ -1,0 +1,113 @@
+# Laser-Entität Übersetzungen
+
+# Allgemeine Felder
+laser.field.id: 'ID'
+laser.field.name: 'Name'
+laser.field.work_surface_width: 'Arbeitsflächenbreite ↔'
+laser.field.work_surface_height: 'Arbeitsflächenhöhe ↕'
+laser.field.export_folder: 'Hotfolder (Export-Ordner)'
+laser.field.details: 'Details'
+laser.field.actions: 'Aktionen'
+laser.field.associated_grids: 'Zugeordnete Raster'
+
+# Formular
+laser.form.type: 'Gerätetyp'
+laser.form.type_laser: 'Laser'
+laser.form.type_plotter: 'Plotter'
+laser.form.name: 'Name'
+laser.form.work_surface_width: 'Arbeitsflächenbreite ↔'
+laser.form.work_surface_height: 'Arbeitsflächenhöhe ↕'
+laser.form.export_folder: 'Hotfolder (Export-Ordner)'
+laser.form.export_folder_help: 'Ordnername für den automatischen Daten-Export (wird automatisch aus dem Namen generiert, wenn leer)'
+laser.form.manufacturer: 'Hersteller/ Steuereinheit'
+laser.form.manufacturer_placeholder: 'Keine Auswahl'
+laser.form.model: 'Modell'
+laser.form.model_placeholder: 'Keine Auswahl'
+laser.form.firmware_version: 'Firmware Version'
+laser.form.firmware_version_help: 'Die Firmware Version des Epilog Lasers (z.B. 1.2.3)'
+laser.form.ip_address: 'IP-Adresse'
+laser.form.ip_address_help: 'IP-Adresse des Epilog Lasers im Netzwerk'
+laser.form.svg_mode: 'SVG-Modus'
+laser.form.svg_mode_help: 'Bestimmt, wie Daten beim Export skaliert werden'
+laser.form.save: 'Speichern'
+laser.form.islinked: 'Das Gerät ist mit Rastern verknüpft, daher kann die Größe nicht geändert werden. Trennen Sie die Verknüpfung, um die Größe zu ändern, und verknüpfen Sie das Gerät bei Bedarf erneut.'
+laser.form.isunlocked: 'Das verändern des Export-Ordners kann zu Datenverlust führen. Sprechen Sie mit Ihrer IT-Abteilung vor der Änderung.'
+
+# SVG-Modi
+laser.svg_mode.dpi_72: '72 DPI (Standard)'
+laser.svg_mode.dpi_96: '96 DPI'
+laser.svg_mode.transform: 'Transform (Illustrator)'
+
+# Nullpunkt
+laser.form.origin_point: 'Nullpunkt'
+laser.form.origin_point_help: 'Bestimmt den Ursprungspunkt (0,0) des Geräts'
+laser.origin_point.top_left: 'Oben links'
+laser.origin_point.bottom_right: 'Unten rechts'
+
+flash:
+  laser_saved_successfully: 'Das Gerät wurde erfolgreich gespeichert.'
+
+# Index-Seite
+laser.index.title: 'Geräte'
+laser.index.heading: 'Geräte'
+laser.index.no_records: 'Keine Geräte gefunden'
+
+# Paginierung
+laser.list.pagination_previous: 'Zurück'
+laser.list.pagination_next: 'Weiter'
+laser.list.pagination_first: 'Erste'
+laser.list.pagination_last: 'Letzte'
+laser.list.pagination_page: 'Seite'
+laser.list.pagination_of: 'von'
+laser.list.pagination_total: 'Einträge'
+laser.list.pagination_showing: 'Zeige'
+laser.list.pagination_to: 'bis'
+laser.list.pagination_entries: 'Einträge'
+
+# Show-Seite
+laser.show.title: 'Geräte-Details'
+laser.show.no_grids: 'Keine Raster zugeordnet'
+
+# Edit-Seite
+laser.edit.title: 'Gerät bearbeiten'
+laser.edit.heading: 'Gerät bearbeiten'
+
+# New-Seite
+laser.new.title: 'Neues Gerät'
+laser.new.heading: 'Gerät hinzufügen'
+
+# Aktionen
+laser.action.show: 'Anzeigen'
+laser.action.edit: 'Bearbeiten'
+laser.action.delete: 'Löschen'
+laser.action.create: 'Gerät erstellen'
+laser.action.update: 'Speichern'
+laser.action.back_to_list: 'Zurück zur Liste'
+
+# Flash-Nachrichten
+laser.flash.created: 'Gerät wurde erfolgreich erstellt.'
+laser.flash.updated: 'Gerät wurde erfolgreich aktualisiert.'
+laser.flash.deleted: 'Gerät wurde erfolgreich gelöscht.'
+
+# Bestätigungen
+laser.delete_confirm: 'Sind Sie sicher, dass Sie dieses Gerät löschen möchten?'
+laser.action.cancel: 'Abbrechen'
+laser.action.confirm: 'Ja, löschen'
+laser.delete.disabled_tooltip: 'Dieses Gerät kann nicht gelöscht werden, da es von einem oder mehreren Rastern verwendet wird'
+
+# Grid-Formular
+grid.form.laser_placeholder: 'Wählen Sie ein Gerät aus'
+
+# OMTech Werbung
+omtech.ad.label: 'Anzeige von OMTech'
+omtech.ad.heading: 'Mehr Aufträge? Höhere Ansprüche? Dann braucht’s Power!'
+omtech.ad.text1: 'Der <strong>Pronto-75</strong> liefert 150 W CO₂-Laserleistung auf einer großzügigen Arbeitsfläche von 1600×1000 mm – für alle, die schneller, präziser und professioneller arbeiten wollen.'
+omtech.ad.text2: 'Jetzt für <strong class="text-green-600 text-lg">8.999,99 €</strong> statt <s>9.999,99 €</s> – <strong class="text-red-600">1.000 € sparen</strong>!'
+omtech.ad.cta: 'Jetzt Spitzenleistung sichern'
+
+# Hot Folder Warnungen
+laser.hotfolder.duplicate_warning: 'Dieser Hot Folder wird von mehreren Geräten verwendet'
+laser.hotfolder.duplicate_tooltip: 'Achtung: Der Hot Folder "%folder%" wird von mehreren Geräten verwendet.'
+
+# Validierung
+laser.validation.invalid_ip_address: 'Ungültiges IP-Adressenformat. Bitte geben Sie eine gültige IPv4 oder IPv6 Adresse ein.'

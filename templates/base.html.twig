@@ -1,0 +1,76 @@
+{% trans_default_domain 'base' %}
+
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}" data-unit-system="{{ app.user.unitSystem|default('metric') }}">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<meta name="description" content="SHOP2LASER automatisiert Laseraufträge – bis zu 80 % weniger Aufwand! Bündelt Bestellungen aus Etsy, Shopify & Co. Jetzt 30-Tage-Demo kostenlos testen." />
+	<title>SHOP2LASER | {% block title %}{% endblock %}</title>
+	<meta property="og:image" content="{{ asset('img/Sharepic.jpg') }}">
+
+	{% block stylesheets %}
+		<link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+        {% if customer_css() %}
+            <link rel="stylesheet" href="{{ asset(customer_css()) }}">
+        {% endif %}
+	{% endblock %}
+
+	<link rel="icon" type="image/png" href="{{ asset('img/favicon-96x96.png') }}" sizes="96x96" />
+	<link rel="icon" type="image/svg+xml" href="{{ asset('img/favicon.svg') }}" />
+	<link rel="shortcut icon" href="{{ asset('img/favicon.ico') }}" />
+	<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('img/apple-touch-icon.png') }}" />
+	<meta name="apple-mobile-web-app-title" content="S2L" />
+	<link rel="manifest" href="{{ asset('img/site.webmanifest') }}" />
+
+</head>
+<body class="min-h-screen bg-dots mx-auto {{ customer_name()|lower }}">
+	
+	{% block base_body %}
+		{% block main_content %}
+		{% endblock %}
+	{% endblock %}
+
+	{% block logout_modal %}
+		<div
+			id="logoutModal"
+			tabindex="-1"
+			role="dialog"
+			aria-labelledby="logoutModalLabel"
+			aria-hidden="true"
+			class="hidden"
+		>
+			<div role="document">
+			<div>
+				<div>
+				<h5>{{ 'base.modal.logout.title'|trans }}</h5>
+				<button data-bs-dismiss="modal" aria-label="Close">X</button>
+				</div>
+				<div>
+				{{ 'base.modal.logout.message'|trans }}
+				</div>
+				<div>
+				<button type="button" data-bs-dismiss="modal">
+					{{ 'base.modal.logout.cancel'|trans }}
+				</button>
+				<form method="post" action="{{ path('app_logout') }}" class="inline">
+					<button type="submit" class="text-blue-500 hover:text-blue-700">
+						{{ 'base.modal.logout.confirm'|trans }}
+					</button>
+				</form>
+				</div>
+			</div>
+			</div>
+		</div>
+	{% endblock %}
+
+	{% block javascripts %}
+		{# Include JavaScript translations #}
+		{% include '_partials/javascript_translations.html.twig' %}
+		
+		{% block importmap %}
+			{{ importmap('app') }}
+		{% endblock %}
+	{% endblock %}
+</body>
+</html>

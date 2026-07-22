@@ -1,0 +1,420 @@
+security:
+  landing:
+    title: 'Automatiza pedidos individualizados para láseres'
+    nav:
+      login: 'Iniciar sesión'
+      register: 'Registrarse'
+    demonstrator:
+      headline: 'Demostrador de automatización SVG'
+      text: 'Con nuestro demostrador SVG puedes ver qué automatiza SHOP2LASER una vez configurado.<br><br>1. Defines tus <strong>láseres</strong> y así el ancho y alto del espacio de trabajo.<br><br>2. Luego creas tus <strong>productos</strong>. Sobre esto, te sugerimos una <strong>rejilla</strong> que puedes reajustar.<br><br>3. Después defines los <strong>elementos (texto e imagen)</strong> que se colocarán en el producto.<br><br>4. Los datos de los <strong>pedidos</strong> rellenan los espacios de los elementos con contenido real.<br><br>5. Enviamos los archivos SVG resultantes y las hojas de ruta a una <strong>hotfolder</strong> en tu servidor o puedes <strong>descargar</strong> cada archivo en el backend de SHOP2LASER y enviarlo a tu láser.'
+    announcement:
+      fespa: "Presentamos nuestra última herramienta de automatización en FESPA GLOBAL PRINT EXPO 2026 en Barcelona | 19 – 22 de mayo de 2026."
+    features:
+      heading: 'Funciones para automatizar tus trabajos individuales de láser. #NoAI'
+    kickoff:
+      headline: '¿Produces productos grabados individualmente con láser, pero cada pedido te cuesta tiempo y esfuerzo valiosos?'
+      teaser1: 'SHOP2LASER automatiza tu flujo de trabajo y ahorra hasta un 80% de tu tiempo de trabajo!'
+      teaser2: 'Ya sea Etsy, TikTok Shop, Shopify o tu ERP – SHOP2LASER recopila todos los pedidos de tus canales de venta.'
+      teaser3: 'Creamos automáticamente los datos de láser apropiados a partir de los datos del pedido.'
+      teaser4: 'Sin colocación manual. Sin errores tipográficos. Sin caos. Sin pérdida de tiempo.'
+      teaser5: 'Y funciona incluso para hasta 20 máquinas láser simultáneamente – y para un número muy grande de pedidos.'
+      teaser6: 'Aumenta tus ganancias con menos esfuerzo. Empieza ahora – con la demo gratuita de 30 días.'
+    demo_section:
+      heading: 'Produce productos grabados individualizados más rápido, sin errores y con más rentabilidad.'
+      description: 'Optimiza tu flujo de trabajo de comercio electrónico y automatiza el procesamiento de tus pedidos - sin errores y eficiente. Mantén el control y aumenta tu productividad sin intervención manual.'
+    grid_section:
+      article1:
+        title: 'Pedidos ordenados por fecha'
+        description: 'Obtén una vista clara de todos los pedidos entrantes - agrupados automáticamente por fecha para un procesamiento eficiente.'
+      article2:
+        title: 'Visualización del estado del proceso de láser'
+        description: 'Ve de un vistazo qué pedidos ya han sido grabados con láser y cuáles siguen abiertos - transparente y en tiempo real.'
+      article3:
+        title: 'Gestiona todas las tiendas centralmente'
+        description: 'Gestiona tus pedidos a través de canales - mantén Etsy, Shopify, WooCommerce & Co. siempre visibles.'
+    etsy_amazon_section:
+      heading: 'Aumenta ventas con productos individuales en Etsy y Amazon - automatizado y eficiente'
+      description: 'Con SHOP2LASER, automatizas toda tu cadena de proceso desde la recepción del pedido hasta el envío. Ahorra tiempo, reduce errores y mantén siempre el control de tus pedidos - para más ventas y clientes satisfechos.'
+      feature1: 'Importación automática de pedidos de tiendas'
+      feature2: 'Seguimiento del estado desde la creación de datos de láser'
+      feature3: 'Interfaz intuitiva para la operación más sencilla'
+    bigimage_section:
+      article1:
+        title: 'Utiliza al máximo la máquina láser'
+        description: 'Usa tu máquina láser de manera óptima: el procesamiento automatizado de pedidos reduce tiempos muertos y aumenta la productividad de tus máquinas de grabado y corte láser CO₂.'
+      article2:
+        title: 'Transferencia de datos segura y mínima'
+        description: 'Solo transmite la información necesaria para la producción láser. Cumple con GDPR y es eficiente - para máximo control y seguridad.'
+      article3:
+        title: 'Transparencia mediante reportes'
+        description: 'Mantente siempre informado de los pedidos grabados, ventas logradas y tiempo ganado.'
+      heading: 'Trabaja con todos tus productos personalizables con nosotros utilizando estos Tres Tipos de Producto'
+      description: 'Trabaja con todos tus productos personalizables con nosotros.'
+      product-type1:
+        title: 'Solo Texto'
+        description: 'Por ejemplo, un bolígrafo grabado con un nombre. Simple y básico.'
+      product-type2:
+        title: 'Imágenes y Texto'
+        description: 'Por ejemplo, una tabla de parrilla redonda con una imagen de fondo personalizada y nombre.'
+      product-type3:
+        title: 'Código SVG'
+        description: 'El estándar de oro. Código SVG puro, por ejemplo de https://cuttle.xyz'
+    privacy_section:
+      heading: 'Protección de datos. Hecho en Alemania.'
+      description: 'La protección de tus datos es nuestra máxima prioridad. SHOP2LASER procesa tu información exclusivamente conforme al GDPR. Solo se recogen los datos necesarios para el funcionamiento de nuestra plataforma - seguros, cifrados y transparentes.'
+      more_info: 'Para más información, por favor consulta nuestra'
+      privacy_policy: 'Política de Privacidad'
+    images:
+      orders_sorted_by_date: 'img/Orders-sorted-by-date.png'
+      orders_sorted_by_date_alt: 'Pedidos ordenados por fecha en la vista general'
+      status_of_order: 'img/Status-of-order.png'
+      status_of_order_alt: 'Estado del pedido de un vistazo'
+      channel_manager: 'img/Channel-Manager.png'
+      channel_manager_alt: 'Conector de tiendas con todas las tiendas'
+      optimize_business: 'img/optimize-business-with-indivual-products.png'
+      optimize_business_alt: 'Mujer con portátil junto a máquina láser CO₂ - Fabricación automatizada de productos'
+    demo:
+      heading: 'Piensa en grande. Programa una demo de 15 minutos.'
+      description: 'Mira cómo SHOP2LASER automatiza tus trabajos de láser – en vivo.'
+      button: 'Agendar demo'
+    compatibility:
+      heading: 'Optimizado para Lightburn & OMTech'
+      description: 'También funciona con xTool, Trotec, Aura Lasers y mucho más'
+    channels:
+      heading: 'Amplia selección de canales'
+      description: 'ETSY, Amazon, Shopware, Shopify, JSON, tu tienda online o un CRM'
+    pricing:
+      standard_label: 'Estándar'
+    screenshots:
+      heading: 'Todo lo que necesitas para escalar tu negocio'
+      subheading: 'Simplifica las tareas diarias de negocio con la automatización que necesites'
+      tabs:
+        orders:
+          title: 'Pedidos'
+          description: 'Mostrar, editar o crear manualmente pedidos de todos los canales externos'
+          image: 'img/screenshot-bestellungen.png'
+        laser_jobs:
+          title: 'Trabajos de Láser'
+          description: 'Gestiona, revisa o elimina trabajos por lotes creados.'
+          image: 'img/screenshot-auftraege.png'
+        advanced_designs:
+          title: 'Diseños Avanzados'
+          description: 'Añade imágenes a texto personalizado si quieres y guárdalos centralmente en S2L.'
+          image: 'img/screenshot-bilder.png'
+        laser:
+          title: 'Láser'
+          description: 'Crea uno o más láseres CO₂ o de fibra en la interfaz de gestión de láseres.'
+          image: 'img/screenshot-laser.png'
+        bilder:
+          title: 'Imágenes'
+          description: 'Añade imágenes a texto personalizado si quieres y guárdalos centralmente en S2L.'
+        schriften:
+          title: 'Fuentes'
+          description: 'Añade imágenes a texto personalizado si quieres y guárdalos centralmente en S2L.'
+          image: 'bilder.png'
+        shops:
+          title: 'Tiendas'
+          description: 'Añade imágenes a texto personalizado si quieres y guárdalos centralmente en S2L.'
+          image: 'bilder.png'
+        products-set:
+          title: 'Conjuntos'
+          description: 'Añade imágenes a texto personalizado si quieres y guárdalos centralmente en S2L.'
+          image: 'bilder.png'
+
+  register:
+    title: 'Registro'
+    heading: 'Activa una cuenta demo de 30 días'
+    subheading: 'Comienza con una cuenta demo de 30 días y descubre cómo funciona SHOP2LASER. 100% gratis.'
+    email_label: 'Correo electrónico'
+    email_placeholder: 'info@example.com'
+    company_name_label: 'Nombre de la empresa'
+    company_name_placeholder: 'Tu Empresa S.A.'
+    billing_country_label: 'País'
+    billing_country_placeholder: 'Alemania'
+    country_germany: 'Alemania'
+    country_groups:
+      europe: 'Europa'
+      north_america: 'Norteamérica'
+      south_america: 'Sudamérica'
+      asia: 'Asia'
+      africa: 'África'
+      oceania: 'Oceanía'
+    billing_address_heading: 'Dirección de facturación'
+    password_label: 'Contraseña'
+    password_placeholder: '••••••••'
+    coupon_code_label: 'Código de cupón (opcional)'
+    coupon_code_placeholder: 'Introduce tu código de cupón'
+    terms_acceptance: 'Acepto los %agb_link_start%Términos y Condiciones%agb_link_end% y la %privacy_link_start%Política de Privacidad%privacy_link_end%, los Términos de Uso y el Acuerdo de Procesamiento de Datos de Pedidos'
+    submit_button: 'Registrarse'
+    login_link: '¿Ya estás registrado?'
+    login_link_text: 'Inicia sesión ahora'
+    error_message: 'Error en el registro'
+    success: 'Registrado con éxito. Ahora puedes iniciar sesión.'
+    success_verify: 'Registrado con éxito. Por favor, revisa tu correo y confirma tu email para activar tu cuenta.'
+    email:
+      subject: 'Cuenta registrada con éxito'
+      sender_name: 'Atención al cliente SHOP2LASER'
+      tagline: 'Automatiza pedidos individualizados para láseres'
+      greeting: 'Hola %name%,'
+      thank_you: 'Gracias por registrarte en SHOP2LASER.'
+      account_created: 'Tu cuenta fue creada con éxito el %date%.'
+      customer_number: 'Tu número de cliente:'
+      customer_number_note: 'Por favor guarda este número para solicitudes de soporte. También puedes iniciar sesión con este número.'
+      verification_required: 'Para activar tu cuenta, por favor confirma tu email haciendo clic en el botón a continuación:'
+      verify_button: 'Verificar Email'
+      verification_link_text: 'O copia este enlace en tu navegador:'
+      questions: 'Si tienes alguna pregunta, simplemente responde a este email.'
+      signature: 'Saludos cordiales,'
+      team: 'El equipo de SHOP2LASER'
+
+    welcome:
+      subject: 'Bienvenido a SHOP2LASER'
+      sender_name: 'Atención al cliente SHOP2LASER'
+
+    admin_notification:
+      subject: 'Nuevo registro de usuario'
+      heading: 'Nuevo registro de usuario en SHOP2LASER'
+      tagline: 'Automatiza pedidos individualizados para láseres'
+      message: 'Un nuevo usuario se ha registrado en SHOP2LASER. Aquí están los detalles:'
+      email: 'Correo electrónico'
+      name: 'Nombre'
+      company: 'Empresa'
+      address: 'Dirección'
+      vat_id: 'NIF / IVA'
+      registration_date: 'Fecha de registro'
+      footer: 'Este correo se generó automáticamente.'
+    error:
+      terms_not_accepted: 'Debes aceptar los Términos y Condiciones y la Política de Privacidad para registrarte.'
+      invalid_email: 'Correo electrónico inválido.'
+      email_exists: 'Esta dirección de correo electrónico no se puede utilizar.'
+      invalid_coupon: 'El código de cupón ingresado es inválido o ha expirado.'
+      coupon_applied: 'Código de cupón aplicado con éxito.'
+
+  login:
+    title: 'Automatiza pedidos individualizados para láseres'
+    heading: 'Iniciar sesión'
+    subheading: 'Inicia sesión para continuar'
+    email_label: 'Correo electrónico'
+    email_or_customer_number_label: 'Correo electrónico o número de cliente'
+    email_or_customer_number_placeholder: 'info@example.com o SL-2025-A3K7M-2'
+    password_label: 'Contraseña'
+    remember_me: 'Mantener sesión iniciada'
+    forgot_password: '¿Olvidaste tu contraseña?'
+    submit_button: 'Iniciar sesión'
+    register_link: '¿No tienes cuenta?'
+    register_link_text: 'Regístrate ahora'
+    just_registered:
+      heading: '¡Registro exitoso!'
+      message: 'Te has registrado con éxito. Por favor, revisa tu correo y confirma tu email.'
+      resend_button: 'Reenviar enlace de activación'
+      support_button: 'Contactar soporte'
+    unverified_account:
+      heading: 'Email no verificado'
+      message: 'Tu email aún no ha sido verificado. Por favor, revisa tu correo o solicita un nuevo enlace de activación.'
+      resend_button: 'Solicitar nuevo enlace de activación'
+      support_button: 'Contactar soporte'
+    error:
+      email_not_verified: 'Tu email aún no ha sido verificado.'
+
+  password_reset:
+    request_title: 'Restablecer contraseña'
+    request_heading: 'Restablecer contraseña'
+    request_subheading: 'Introduce tu correo para recibir un enlace de restablecimiento'
+    request_submit: 'Solicitar enlace'
+    request_login_link: 'Volver al inicio de sesión'
+
+    confirm_title: 'Establecer nueva contraseña'
+    confirm_heading: 'Establecer nueva contraseña'
+    confirm_subheading: 'Por favor, introduce tu nueva contraseña'
+    new_password_label: 'Nueva contraseña'
+    new_password_placeholder: 'Tu nueva contraseña'
+    confirm_submit: 'Actualizar contraseña'
+
+    email:
+      subject: 'Restablece tu contraseña'
+      sender_name: 'Atención al cliente SHOP2LASER'
+      tagline: 'Automatiza pedidos individualizados para láseres'
+      greeting: 'Hola %email%,'
+      message: 'Recientemente solicitaste restablecer tu contraseña. Haz clic en el botón a continuación para establecer una nueva contraseña:'
+      reset_button: 'Restablecer contraseña'
+      link_text: 'O copia este enlace en tu navegador:'
+      ignore: 'Si no solicitaste restablecer tu contraseña, ignora este correo.'
+      signature: 'Gracias,'
+      team: 'El equipo de SHOP2LASER'
+      autogenerated: '**Este es un correo automático. Para ayuda con preguntas sobre tu cuenta, organización(es) y suscripción(es), contáctanos en info@example.com.**'
+
+  email_verification:
+    success: 'Tu email ha sido verificado con éxito. Ahora puedes iniciar sesión.'
+    error:
+      token_not_found: 'Enlace de confirmación inválido. <a href="/resend-verification" class="text-blue-300 hover:text-blue-200 underline">Solicitar nuevo enlace de confirmación</a>.'
+      token_expired: 'El enlace de confirmación ha expirado. <a href="/resend-verification" class="text-blue-300 hover:text-blue-200 underline">Solicitar nuevo enlace de confirmación</a>.'
+    resend:
+      title: 'Reenviar enlace de confirmación'
+      heading: 'Reenviar enlace de confirmación'
+      subheading: 'Introduce tu correo para recibir un nuevo enlace de confirmación'
+      email_label: 'Correo electrónico'
+      email_placeholder: 'tu@correo.com'
+      submit_button: 'Enviar enlace de confirmación'
+      back_to_login: 'Volver al inicio de sesión'
+      success: 'Se ha enviado un nuevo enlace de confirmación a tu correo.'
+      error:
+        invalid_email: 'Correo electrónico inválido.'
+        user_not_found: 'No se encontró usuario con este correo.'
+        already_verified: 'Tu cuenta ya está verificada. Puedes iniciar sesión.'
+
+  error:
+    invalid_credentials: 'Credenciales de inicio de sesión inválidas'
+    account_locked: 'Cuenta bloqueada'
+    password_mismatch: 'Las contraseñas no coinciden'
+    email_not_found: 'Correo no encontrado'
+    token_expired: 'El enlace ha expirado'
+
+  flash:
+    password_reset_email_sent: '¡Por favor revisa tu correo!'
+    password_reset_email_sent_secure: 'Si el correo está registrado en nuestro sistema, te hemos enviado un enlace para restablecer la contraseña. Por favor revisa tu bandeja de entrada.'
+    password_reset_rate_limited: 'Demasiadas solicitudes de restablecimiento de contraseña. Por favor espera unos minutos antes de intentarlo de nuevo.'
+    invalid_email_format: 'Por favor ingresa un correo válido.'
+    invalid_token: 'Token de restablecimiento inválido o expirado. Por favor solicita un nuevo enlace.'
+    password_updated: '¡Contraseña actualizada! Ahora puedes iniciar sesión.'
+    user_not_found: 'No se encontró usuario con este correo.'
+
+  password:
+    validation:
+      min_length: 'La contraseña debe tener al menos 8 caracteres.'
+      uppercase: 'La contraseña debe contener al menos una letra mayúscula.'
+      lowercase: 'La contraseña debe contener al menos una letra minúscula.'
+      number: 'La contraseña debe contener al menos un número.'
+      special_char: 'La contraseña debe contener al menos un carácter especial (!@#$%^&*(),.?":{}|<>).'
+      invalid: 'La contraseña no cumple con todos los requisitos.'
+    requirements:
+      min_length: 'Al menos 8 caracteres'
+      uppercase: 'Al menos una letra mayúscula (A-Z)'
+      lowercase: 'Al menos una letra minúscula (a-z)'
+      number: 'Al menos un número (0-9)'
+      special_char: 'Al menos un carácter especial (!@#$%^&*(),.?":{}|<>)'
+      title: 'Requisitos de la contraseña:'
+    change:
+      title: 'Cambiar contraseña'
+      heading: 'Cambiar contraseña'
+      current_password_label: 'Contraseña actual'
+      current_password_placeholder: 'Tu contraseña actual'
+      new_password_label: 'Nueva contraseña'
+      new_password_placeholder: 'Tu nueva contraseña'
+      confirm_password_label: 'Confirmar nueva contraseña'
+      confirm_password_placeholder: 'Repite la nueva contraseña'
+      submit_button: 'Cambiar contraseña'
+      success: 'Contraseña cambiada con éxito.'
+      error:
+        current_password_invalid: 'La contraseña actual es incorrecta.'
+        passwords_not_match: 'Las nuevas contraseñas no coinciden.'
+
+  2fa:
+    already_enabled: 'La autenticación de dos factores ya está habilitada.'
+    not_enabled: 'La autenticación de dos factores no está habilitada.'
+    code_required: 'Por favor introduce un código de verificación.'
+    invalid_code: 'Código de verificación inválido.'
+    enabled_successfully: 'Autenticación de dos factores habilitada con éxito.'
+    disabled_successfully: 'Autenticación de dos factores deshabilitada con éxito.'
+    disable_credentials_required: 'Se requieren contraseña y código de verificación.'
+    login:
+      title: 'Autenticación de dos factores'
+      heading: 'Introduce el código de seguridad'
+      subheading: 'Elige tu método de autenticación preferido'
+      code_label: 'Código del autenticador'
+      code_help: 'Código de 6 dígitos de tu app autenticadora'
+      backup_code_label: 'Código de respaldo'
+      backup_code_help: 'Código de respaldo de 8 dígitos'
+      use_backup_code: 'Usar código de respaldo'
+      submit_button: 'Iniciar sesión'
+      cancel_button: 'Cancelar y cerrar sesión'
+      help_text: '¿Problemas para iniciar sesión? Contacta soporte.'
+      error_invalid_code: 'Código de seguridad inválido.'
+      error_invalid_code_help: 'Por favor verifica tu app autenticadora e intenta nuevamente.'
+      error_generic: 'Ocurrió un error. Por favor intenta nuevamente.'
+      method_app: 'App Autenticadora'
+      method_app_desc: 'Usa el código de tu app autenticadora'
+      method_hardware: 'Llave de hardware'
+      method_hardware_desc: 'Usa YubiKey u otra llave de seguridad'
+      method_backup: 'Código de respaldo'
+      method_backup_desc: 'Usa uno de tus códigos de respaldo guardados'
+      hardware_ready: 'Llave de hardware lista'
+      hardware_instruction: 'Toca tu llave de hardware cuando parpadee'
+      use_hardware_key: 'Usar llave de hardware'
+      back_to_methods: 'Volver a selección de método'
+      trust_device: 'Confiar en este dispositivo por 30 días'
+      temporarily_disabled: 'Temporalmente deshabilitado'
+      hardware_security_update: 'Las llaves de hardware están siendo actualizadas por razones de seguridad'
+    disable:
+      title: 'Deshabilitar 2FA'
+      heading: 'Deshabilitar autenticación de dos factores'
+      subheading: 'Confirma la desactivación con tu contraseña y un código 2FA'
+      warning_title: 'Advertencia de seguridad'
+      warning_text: 'Deshabilitar la autenticación de dos factores reduce significativamente la seguridad de tu cuenta.'
+      current_password_label: 'Contraseña actual'
+      current_password_help: 'Introduce tu contraseña actual para confirmar'
+      verification_code_label: 'Código de verificación'
+      verification_code_help: 'Código de 6 dígitos de tu app autenticadora'
+      submit_button: 'Deshabilitar 2FA'
+      cancel_button: 'Cancelar'
+      help_text: '¿Necesitas ayuda? Contacta soporte.'
+      choose_method: 'Elige tu método de autenticación'
+      method_app_desc: 'Deshabilita usando el código de tu app autenticadora'
+      method_hardware_desc: 'Deshabilita usando llave de hardware'
+      method_backup_desc: 'Deshabilita usando código de respaldo'
+      hardware_instruction: 'Toca tu llave de hardware para confirmar'
+      verify_hardware: 'Verificar llave de hardware'
+    setup:
+      title: 'Configurar 2FA'
+      step1: 'Paso 1: Instalar app autenticadora'
+      step1_desc: 'Instala una app autenticadora en tu smartphone.'
+      recommended_apps: 'Apps recomendadas:'
+      step2: 'Paso 2: Escanear código QR'
+      step2_desc: 'Escanea el código QR con tu app autenticadora o introduce el código manualmente.'
+      manual_entry: 'Entrada manual'
+      manual_entry_desc: 'Si no puedes escanear el código QR:'
+      step3: 'Paso 3: Introducir código'
+      step3_desc: 'Introduce el código de 6 dígitos de tu app autenticadora.'
+      verification_code: 'Código de verificación'
+      code_format: 'Código de 6 dígitos de tu app autenticadora'
+      enable_button: 'Habilitar 2FA'
+      qr_loading: 'Cargando código QR...'
+      scan_qr: 'Escanea este código QR con tu app autenticadora'
+      qr_fallback: 'Abrir código QR en app'
+    backup_codes:
+      title: 'Códigos de respaldo'
+      success: '¡Autenticación de dos factores habilitada con éxito!'
+      important: 'Importante'
+      warning: 'Guarda estos códigos de respaldo en un lugar seguro. Cada código solo puede usarse una vez.'
+      instruction1: 'Mantén estos códigos seguros'
+      instruction2: 'Cada código solo puede usarse una vez'
+      instruction3: 'Úsalos cuando no tengas acceso a tu app autenticadora'
+      instruction4: 'Puedes generar nuevos códigos cuando se terminen estos'
+      your_codes: 'Tus códigos de respaldo:'
+      print: 'Imprimir'
+      copy: 'Copiar'
+      copied: '¡Códigos copiados al portapapeles!'
+      regenerate: 'Generar nuevos códigos'
+      continue: 'Continuar al perfil'
+      generated: 'Generado el'
+      regenerated: 'Nuevos códigos de respaldo generados con éxito.'
+
+  level:
+    invalid: 'Nivel de seguridad inválido.'
+    changed: 'Nivel de seguridad cambiado.'
+
+  trusted_device:
+    removed: 'Dispositivo confiable eliminado.'
+
+  webauthn:
+    error:
+      registration_options: 'Error al crear opciones de registro'
+      verification: 'Error al verificar el registro'
+      not_found: 'Llave de seguridad no encontrada'
+      remove: 'Error al eliminar llave de seguridad'
+      no_credentials: 'No hay llaves de seguridad registradas'
+      authentication_options: 'Error al crear opciones de autenticación'
+      authentication_verification: 'Error al verificar autenticación'
+    success:
+      registered: 'Llave de seguridad registrada con éxito'
+      removed: 'Llave de seguridad eliminada con éxito'
+      authenticated: 'Autenticación exitosa'

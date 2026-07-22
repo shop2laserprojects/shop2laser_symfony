@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ 'help.title'|trans({}, 'help')|default('Help Center') }}</title>
+  
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+  
+  <!-- JavaScript -->
+  {% block javascripts %}
+    {{ importmap('app') }}
+  {% endblock %}
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+  <header class="bg-white dark:bg-gray-800 shadow">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center">
+        <a href="{{ path('app_home') }}" class="flex items-center">
+            <img src="{{ asset(customer_logo()) }}" alt="{{ customer_name() }} Logo" class="h-8 dark:invert">
+          <span class="ml-3 text-xl font-semibold">{{ 'help.title'|trans({}, 'help')|default('Help Center') }}</span>
+        </a>
+      </div>
+      <div class="flex items-center space-x-4">
+        {% include '_partials/language_selector.html.twig' %}
+        <a href="{{ path('app_login') }}" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">{{ 'security.landing.nav.login'|trans({}, 'security') }}</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subscription Alert Banner (only for logged in users) -->
+  {% if app.user %}
+    {% include '_partials/subscription_alert_banner.html.twig' %}
+  {% endif %}
+
+  <div class="mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col md:flex-row gap-6">
+      <!-- Help Navigation Sidebar -->
+      <div class="">
+        <h3 class="text-xl font-medium text-gray-900 dark:text-gray-100 mb-4">
+          {{ 'help.navigation.shop_integrations'|trans({}, 'help') }}
+        </h3>
+        <nav class="space-y-1">
+          <a href="{{ path('app_help_index') }}" class="block px-3 py-2 rounded-md text-sm font-medium {% if app.request.get('_route') == 'app_help_index' %}bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700{% endif %}">
+            {{ 'help.navigation.overview'|trans({}, 'help')|default('Overview') }}
+          </a>
+          <a href="{{ path('app_help_getting_started') }}" class="block px-3 py-2 rounded-md text-sm font-medium {% if app.request.get('_route') == 'app_help_getting_started' %}bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700{% endif %}">
+            {{ 'help.navigation.getting_started'|trans({}, 'help')|default('Getting Started') }}
+          </a>
+          <a href="{{ path('app_help_etsy_integration') }}" class="block px-3 py-2 rounded-md text-sm font-medium {% if app.request.get('_route') == 'app_help_etsy_integration' %}bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700{% endif %}">
+            {{ 'help.navigation.etsy_integration'|trans({}, 'help')|default('Etsy Integration') }}
+          </a>
+          <a href="{{ path('app_help_laser_setup') }}" class="block px-3 py-2 rounded-md text-sm font-medium {% if app.request.get('_route') == 'app_help_laser_setup' %}bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700{% endif %}">
+            {{ 'help.navigation.laser_setup'|trans({}, 'help')|default('Laser Setup') }}
+          </a>
+        </nav>
+      </div>
+      
+      <!-- Main Content -->
+      <div class="flex-1 w-full md:w-7/8 lg:w-9/10 bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+        {% block help_content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+
+  {% include '_partials/footer.html.twig' %}
+</body>
+</html>

@@ -1,0 +1,41 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(resolve:APP_SECRET)%'
+    
+    # Locale configuration
+    default_locale: 'en'
+    set_locale_from_accept_language: false
+    set_content_language_from_locale: true
+    
+    # Enable locale from session
+    enabled_locales: [ 'en', 'de', 'es' ]
+
+    # Note that the session will be started ONLY if you read or write from it.
+    session:
+        cookie_secure: '%env(bool:HTTPS_ONLY)%'
+        cookie_httponly: true
+        cookie_samesite: 'lax'
+        gc_maxlifetime: 3600
+        name: 'SHOP2LASER_SESSION'
+    
+    # CSRF Protection
+    csrf_protection: 
+        enabled: true
+        check_header: true
+
+  # SECURITY HEADERS - CRITICAL for Production Security
+    http_method_override: false
+    ide: null
+    php_errors:
+      log: true
+
+  # Additional security configuration will be handled via EventListener
+
+  #esi: true
+    #fragments: true
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

@@ -1,0 +1,173 @@
+order:
+  list:
+    title: 'Bestellungen'
+    header: 'Bestellungen'
+    header_info: 'Dies ist eine Liste aller externen Bestellungen die aus deinen Shops kommen.'
+    table_header: 'Übersicht'
+    table_header_action: 'Aktionen'
+    table_header_id: 'Bestellnummer'
+    table_header_external_reference: 'Externe Referenz'
+    table_header_firstname: 'Name'
+    table_header_lastname: 'Nachname'
+    table_header_status: 'Status'
+    table_header_shop: 'Verkaufskanal'
+    table_header_date: 'Datum'
+    create_new: 'Manuell anlegen'
+    no_results: 'Keine Bestellungen gefunden'
+    action:
+      show: 'Anzeigen'
+      edit: 'Bearbeiten'
+      delete: 'Löschen'
+    search_placeholder: 'Bestellnummer suchen...'
+    aria_label_order_number: 'Bestellnummer'
+    aria_label_status: 'Status'
+    aria_label_channel: 'Kanal'
+    filter_all_statuses: 'Alle Status'
+    filter_all_channels: 'Alle Verkaufskanäle'
+    filter_button: 'Filtern'
+    date_from: 'Von Datum'
+    date_to: 'Bis Datum'
+    date_range_label: 'Zeitraum'
+    date_last_7_days: 'Letzte 7 Tage'
+    date_last_30_days: 'Letzte 30 Tage'
+    date_this_month: 'Dieser Monat'
+    date_last_month: 'Letzter Monat'
+    date_custom: 'Benutzerdefiniert'
+    pagination_previous: 'Vorherige'
+    pagination_next: 'Nächste'
+    pagination_page: 'Seite'
+    pagination_of: 'von'
+    pagination_total: 'Gesamt'
+    pagination_first: 'Erste'
+    pagination_last: 'Letzte'
+    pagination_goto: 'Gehe zu Seite'
+    pagination_goto_button: 'Gehen'
+    pagination_showing: 'Zeige'
+    pagination_to: 'bis'
+    pagination_entries: 'Einträge'
+    pagination_entries_per_page: 'pro Seite'
+
+  edit:
+    title: 'Bestellung bearbeiten'
+    header: 'Bestellung bearbeiten'
+    refresh_button: 'Speichern und schließen'
+    back_to_overview: 'Zurück'
+    positions: 'Individualisierte Produkte'
+    customer: 'Kundendaten'
+    status: 'Status ändern'
+    nodata: '(Für die Position wurden noch keine Laserdaten erstellt)'
+
+  new:
+    title: 'Neue Bestellung'
+    header: 'Bestellung erstellen'
+    back_to_overview: 'Zurück'
+
+  show:
+    title: 'Bestellung'
+    header: 'Bestellung'
+    order_id: 'Bestellnummer'
+    external_reference: 'Externe Referenz'
+    firstname: 'Vorname'
+    lastname: 'Nachname'
+    status: 'Status'
+    shop: 'Verkaufskanal'
+    channel_name: 'Verkaufskanal Name'
+    back_to_list: 'Zurück'
+    edit: 'Bearbeiten'
+    edit_position: 'Bearbeiten'
+    positions: "Bestellpositionen"
+    product: "Produkt"
+    text: "Text"
+    details: "Details"
+    color: "Farbe"
+    font: "Schriftart"
+    size: "Größe"
+    actions: "Aktionen"
+    add_position: "Position hinzufügen"
+    icon: "Bild"
+    no_positions: "Keine Bestellpositionen vorhanden"
+    main_text: "Haupttext"
+    side_engraving_text: "Seite %side%: Gravurtext"
+    font_info: "Schriftart"
+    task_number: "Task-Nr."
+    task_date: "Task-Datum"
+
+
+  delete:
+    confirm_message: 'Sind Sie sicher, dass Sie diese Bestellung löschen möchten?'
+    button: 'Löschen'
+
+  form:
+    order_id: 'Bestellnummer'
+    external_reference: 'Externe Referenz'
+    channel_name: 'Verkaufskanal Name'
+    firstname: 'Vorname'
+    lastname: 'Nachname'
+    status: 'Status ändern'
+    shop: 'Verkaufskanal'
+    save_button: 'Speichern und schließen'
+    ignore_order: 'Bestellung ignorieren'
+    current_status: 'Aktueller Status'
+
+  flash:
+    order_saved_successfully: 'Die Bestellung wurde erfolgreich gespeichert.'
+
+  order_position:
+    form:
+      product: 'Produkt'
+      text: 'Text'
+      color: 'Farbe'
+      font: 'Schriftart'
+      size: 'Größe'
+      icon: 'Bild'
+      save_button: 'Speichern und schließen'
+      product_info: 'Hinweis zur Produktauswahl'
+      product_elements_info: 'Die Texte, Farben und andere Elemente werden direkt aus dem ausgewählten Produkt übernommen und für die Lasergravur verwendet.'
+    new:
+      element_edit: 'Element bearbeiten'
+      element_type: 'Typ'
+      element_alignment: 'Ausrichtung'
+      element_alignment_left: 'Links'
+      element_alignment_center: 'Mitte'
+      element_alignment_right: 'Rechts'
+      element_border_distance: 'Randabstand (mm)'
+      element_placeholder: 'Platzhalter Text'
+      element_max_chars: 'Maximale Zeichenanzahl'
+      element_number: 'Element #'
+      title: 'Neue Bestellposition'
+      header: 'Neue Bestellposition für Bestellung'
+      back_to_order: 'Zurück zur Bestellung'
+    edit:
+      title: 'Bestellpositionen'
+      header: 'Bestellpositionen'
+      back_to_order: 'Zurück zur Bestellung'
+    delete:
+      button: 'Löschen'
+      confirm: 'Sind Sie sicher, dass Sie diese Bestellposition löschen möchten?'
+
+  status:
+    toProcess: 'Warten auf Bearbeitung'
+    partiallyProcessed: 'Teilweise bearbeitet'
+    processed: 'Abgeschlossen'
+    skipped: 'Ignoriert'
+
+  channels:
+    # Bestehende Verkaufskanäle
+    'amazon': 'Amazon'
+    'ebay': 'eBay'
+    'shopify': 'Shopify'
+    'etsy': 'Etsy'
+    'shopware': 'Shopware'
+    'json_import': 'JSON Import'
+
+    # Neue Demo-Verkaufskanäle
+    'amazon_demo': 'Amazon (Demo)'
+    'ebay_demo': 'eBay (Demo)'
+    'shopify_demo': 'Shopify (Demo)'
+    'etsy_demo': 'Etsy (Demo)'
+    'jtl_demo': 'JTL (Demo)'
+    'sap_demo': 'SAP (Demo)'
+    'billbee_demo': 'Billbee (Demo)'
+    'shopware_demo': 'Shopware (Demo)'
+    'woocommerce_demo': 'WooCommerce (Demo)'
+    'test': 'Test'

@@ -1,0 +1,74 @@
+font:
+  list:
+    title: 'Fonts'
+    header: 'Fonts'
+    table_header: 'Overview'
+    search_placeholder: 'Search font name...'
+    filter_button: 'Apply filter'
+    pagination_previous: 'Previous'
+    pagination_next: 'Next'
+    pagination_first: 'First'
+    pagination_last: 'Last'
+    pagination_page: 'Page'
+    pagination_of: 'of'
+    pagination_total: 'Total'
+    pagination_showing: 'Showing'
+    pagination_to: 'to'
+    pagination_entries: 'Entries'
+    table_header_id: 'ID'
+    table_header_name: 'Name / Assignment in order'
+    table_header_filename: 'Filename'
+    table_header_preview: 'Preview'
+    table_header_mtime: 'Modified'
+    table_header_ctime: 'Created'
+    create_new: 'Add font'
+    no_results: 'No fonts found'
+    action:
+      show: 'View'
+      edit: 'Edit'
+      delete: 'Delete'
+
+  edit:
+    title: 'Edit font'
+    header: 'Edit font'
+    update_button: 'Save'
+    back_to_list: 'Cancel'
+    current_image: 'Current font'
+
+  new:
+    title: 'New font'
+    header: 'Add font'
+    back_to_list: 'Cancel'
+
+  delete:
+    confirm_message: 'Are you sure you want to delete this font?'
+    button: 'Delete'
+
+  form:
+    name: 'Name / Assignment in order'
+    name_explanation: 'The name will be linked to the data from your order and should match the name in the operating system. For example, only "Arial" and not "Arial-Font-Regular"'
+    file: 'Upload or replace font'
+    file_invalid: 'Please upload a valid font file (.ttf, TTF, TrueTypeFont)'
+    file_invalid_svg_only: 'Please upload a valid font file (max. 2MB)'
+    save_button: 'Save'
+    requirements_title: 'Requirements'
+    requirement_svg_format: 'TTF format'
+    requirement_max_size: 'Maximum file size: 10MB'
+    requirement_no_animation: 'No animations allowed (no <animate>, CSS animations, or JavaScript)'
+    requirement_no_linked_fonts: 'No linked fonts possible.'
+    validation_error: 'Please ensure your file meets all requirements.'
+    preview_alt: 'Font preview'
+    preserve_original_color: 'Keep original color'
+    preserve_original_color_hint: 'If disabled, the color can be overridden in product elements with a cut color for Lightburn'
+    download_existing_file: 'Download file'
+    preserve_original_color_check: 'Yes'
+    preserve_original_color_check_no: 'No, override'
+
+  validation:
+    name_already_exists: 'A font with this name already exists. Please choose another name.'
+    no_animations: 'The TTF file must not contain any animations (<animate> elements, CSS animations, or JavaScript).'
+    requirements_error: 'Please ensure your file meets all requirements.'
+
+flash:
+  image_saved_successfully: 'The font was saved successfully.'
+  image_name_changed: 'The font name was changed from "%original%" to "%new%" because a font with this name already exists.'

@@ -1,0 +1,322 @@
+{% trans_default_domain 'grid' %}
+{{ form_start(form, {'attr': {'data-grid-target': 'form'}}) }}
+
+<!-- Name field (full width) -->
+<div class="mb-4">
+    {{ form_label(form.name, 'grid.form.name'|trans, {
+        'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+    }) }}
+    {{ form_widget(form.name, {
+        'attr': {
+            'class': 'w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+            'maxlength': '33'
+        }
+    }) }}
+</div>
+
+<!-- Laser field (full width) -->
+<div class="mb-4">
+    {{ form_label(form.laser_id, 'grid.form.laser_id'|trans, {
+        'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+    }) }}
+    {{ form_widget(form.laser_id, {
+        'attr': {
+            'class': 'w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+            'data-grid-target': 'laserSelect'
+        }
+    }) }}
+</div>
+
+<!-- Two-column layout for work surface dimensions -->
+<div class="grid grid-cols-2 gap-4 hidden" data-controller="unit-converter" data-unit-converter-imperial-value="{{ app.user.unitSystem == 'imperial' ? 'true' : 'false' }}">
+    <!-- Work surface dimensions -->
+    <div class="mb-4 opacity-50">
+        {{ form_label(form.work_surface_width, 'grid.form.work_surface_width'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+        <div class="relative rounded-md shadow-sm">
+            {{ form_widget(form.work_surface_width, {
+            'attr': {
+            'class': 'pr-10 w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+            'step': 'any',
+            'data-grid-target': 'workSurfaceWidth',
+            'data-unit-converter-target': 'input'
+            }
+            }) }}
+            <div class="absolute inset-y-0 right-0 flex items-center">
+                <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4 opacity-50">
+        {{ form_label(form.work_surface_height, 'grid.form.work_surface_height'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+        <div class="relative rounded-md shadow-sm">
+            {{ form_widget(form.work_surface_height, {
+                'attr': {
+                    'class': 'pr-10 w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    'data-grid-target': 'workSurfaceHeight',
+                    'data-unit-converter-target': 'input'
+                }
+            }) }}
+            <div class="absolute inset-y-0 right-0 flex items-center">
+                <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product fields (full width) -->
+<div class="mb-4"
+     data-controller="product-selector"
+     data-unit-system="{{ app.user.unitSystem }}"
+        {% if grid.uuid %}
+            data-product-selector-url-value="{{ path('app_grid_products', {'id': grid.uuid}) }}"
+            data-product-selector-selected-ids-value="{{ grid.productId|map(p => p.uuid)|json_encode }}"
+        {% else %}
+            data-product-selector-url-value="{{ path('app_products_select') }}"
+            data-product-selector-selected-ids-value="[]"
+        {% endif %}
+>
+    {{ form_label(form.product_id, 'grid.form.product_id'|trans, {
+        'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+    }) }}
+
+    <!-- Hidden original select field -->
+    <div class="hidden">
+        {{ form_widget(form.product_id, {
+            'attr': {
+                'data-grid-target': 'productSelect',
+                'data-product-selector-target': 'hiddenInput'
+            }
+        }) }}
+    </div>
+
+    <!-- Custom product selector UI -->
+    <button
+            type="button"
+            data-product-selector-target="selectButton"
+            data-action="product-selector#openModal"
+            class="w-full flex justify-between items-center p-3 border-2 border-gray-300 rounded-md shadow-sm bg-white text-left focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+    >
+        <span>{{ 'grid.form.select_products'|trans }}</span>
+        <svg class="h-5 w-5 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"></path>
+        </svg>
+    </button>
+
+    <!-- Selected products display -->
+    <div class="mt-2" data-product-selector-target="selectedProducts">
+        <!-- Selected products will be displayed here -->
+        <div class="text-gray-500 italic">{{ 'grid.product_selector.no_products_selected_display'|trans }}</div>
+    </div>
+
+    <!-- Include the modal template -->
+    {% include 'grid/_product_selector_modal.html.twig' %}
+</div>
+
+<!-- Two-column layout for remaining fields -->
+<div class="grid grid-cols-2 gap-4" data-controller="unit-converter" data-unit-converter-imperial-value="{{ app.user.unitSystem == 'imperial' ? 'true' : 'false' }}">
+
+
+        <!-- Max columns & rows -->
+        <div class="mb-4">
+            {{ form_label(form.columns_max, 'grid.form.columns_max'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            <div class="relative rounded-md shadow-sm">
+                {{ form_widget(form.columns_max, {
+                    'attr': {
+                        'class': 'w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                        'data-grid-target': 'columnsMax'
+                    }
+                }) }}
+            </div>
+            <div class="mt-1 text-xs text-gray-500">
+                {{ 'grid.form.max_columns_hint'|trans }}: <span data-grid-target="maxColumnsDisplay" class="font-medium">-</span>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            {{ form_label(form.rows_max, 'grid.form.rows_max'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            <div class="relative rounded-md shadow-sm">
+                {{ form_widget(form.rows_max, {
+                    'attr': {
+                        'class': 'w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                        'data-grid-target': 'rowsMax'
+                    }
+                }) }}
+            </div>
+            <div class="mt-1 text-xs text-gray-500">
+                {{ 'grid.form.max_rows_hint'|trans }}: <span data-grid-target="maxRowsDisplay" class="font-medium">-</span>
+            </div>
+        </div>
+
+
+</div>
+
+    <!-- Product count display -->
+    <div class="mb-4 p-4 bg-blue-50 border-2 border-blue-200 rounded-md w-full">
+        <div class="flex items-center justify-between">
+            <div>
+                <h4 class="text-sm font-medium text-blue-900">{{ 'grid.form.product_count_title'|trans }}</h4>
+                <p class="text-xs text-blue-700 mt-1">{{ 'grid.form.product_count_description'|trans }}</p>
+            </div>
+            <div class="text-right">
+                <div class="text-2xl font-bold text-blue-900" data-grid-target="productCount">0</div>
+                <div class="text-xs text-blue-700">{{ 'grid.form.products'|trans }}</div>
+            </div>
+        </div>
+    </div>
+
+
+<div class="grid grid-cols-2 gap-4" data-controller="unit-converter" data-unit-converter-imperial-value="{{ app.user.unitSystem == 'imperial' ? 'true' : 'false' }}">
+
+    <!-- Start margins -->
+    <div>
+        {{ form_label(form.start_margin_top, 'grid.form.start_margin_top'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+        <div class="relative rounded-md shadow-sm">
+            {{ form_widget(form.start_margin_top, {
+                'attr': {
+                    'class': 'pr-10 w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    'data-grid-target': 'startMarginTop',
+                    'type': 'number',
+                    'step': 'any',
+                    'min': '2',
+                    'max': '3000',
+                    'data-unit-converter-target': 'input'
+                }
+            }) }}
+            <div class="absolute inset-y-0 right-0 flex items-center">
+                <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}</span>
+            </div>
+        </div>
+        <div class="mt-1 text-xs text-gray-500">
+            {{ 'grid.form.max_start_margin_top_hint'|trans }}: <span data-grid-target="maxStartMarginTopDisplay" class="font-medium">-</span>{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}
+        </div>
+    </div>
+
+    <div>
+        {{ form_label(form.start_margin_left, 'grid.form.start_margin_left'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+        <div class="relative rounded-md shadow-sm">
+            {{ form_widget(form.start_margin_left, {
+                'attr': {
+                    'class': 'pr-10 w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    'data-grid-target': 'startMarginLeft',
+                    'type': 'number',
+                    'step': 'any',
+                    'min': '2',
+                    'max': '3000',
+                    'data-unit-converter-target': 'input'
+                }
+            }) }}
+            <div class="absolute inset-y-0 right-0 flex items-center">
+                <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}</span>
+            </div>
+        </div>
+        <div class="mt-1 text-xs text-gray-500">
+            {{ 'grid.form.max_start_margin_left_hint'|trans }}: <span data-grid-target="maxStartMarginLeftDisplay" class="font-medium">-</span>{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}
+        </div>
+    </div>
+
+        <!-- Margins between columns/rows -->
+        <div>
+            {{ form_label(form.column_margin, 'grid.form.column_margin'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            <div class="relative rounded-md shadow-sm">
+                {{ form_widget(form.column_margin, {
+                    'attr': {
+                        'class': 'pr-10 w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                        'data-grid-target': 'columnMargin',
+                        'type': 'number',
+                        'step': 'any',
+                        'min': '2',
+                        'max': '3000',
+                        'data-unit-converter-target': 'input',
+                    }
+                }) }}
+                <div class="absolute inset-y-0 right-0 flex items-center">
+                    <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            {{ form_label(form.row_margin, 'grid.form.row_margin'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            <div class="relative rounded-md shadow-sm">
+                {{ form_widget(form.row_margin, {
+                    'attr': {
+                        'class': 'pr-10 w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                        'data-grid-target': 'rowMargin',
+                        'type': 'number',
+                        'step': 'any',
+                        'min': '2',
+                        'max': '3000',
+                        'data-unit-converter-target': 'input'
+                    }
+                }) }}
+                <div class="absolute inset-y-0 right-0 flex items-center">
+                    <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}</span>
+                </div>
+            </div>
+        </div>
+</div>
+
+
+<div class="mb-4 hidden">
+    {{ form_label(form.product_orientation, 'grid.form.product_orientation'|trans, {
+        'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+    }) }}
+    {{ form_widget(form.product_orientation, {
+        'attr': {
+            'class': 'w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+            'data-grid-target': 'orientationSelect'
+        }
+    }) }}
+</div>
+
+
+
+
+<!-- Notes field (full width) -->
+<div class="mt-4">
+    {{ form_label(form.notes, 'grid.form.notes'|trans, {
+        'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+    }) }}
+    {{ form_widget(form.notes, {
+        'attr': {
+            'class': 'resize-vertical w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+            'placeholder': 'grid.form.notes_placeholder'|trans
+        }
+    }) }}
+</div>
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-6">
+    <button type="submit" class="md:col-span-2 xl:col-span-3 text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+        {{ 'grid.form.save_button'|trans }}
+    </button>
+
+    <a class="md:col-span-2 xl:col-span-1 text-center text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 rounded-md px-5 py-2.5"
+       href="{{ path('app_grid_index') }}">
+        {{ 'grid.edit.back_to_list'|trans }}
+    </a>
+</div>
+
+
+
+
+{{ form_rest(form) }}
+{{ form_end(form) }}

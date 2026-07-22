@@ -1,0 +1,20 @@
+<turbo-stream action="append" target="body">
+    <template>
+        <script>
+            console.log('=== TURBO STREAM DIMENSIONS UPDATE ===');
+            console.log('Dispatching custom event with dimensions:', {{ dimensions.width }}, {{ dimensions.height }});
+            
+            // Dispatch custom event that Stimulus controller will listen to
+            const event = new CustomEvent('laser:updateDimensions', {
+                detail: {
+                    width: {{ dimensions.width }},
+                    height: {{ dimensions.height }}
+                },
+                bubbles: true
+            });
+            
+            document.dispatchEvent(event);
+            console.log('Custom event dispatched');
+        </script>
+    </template>
+</turbo-stream>

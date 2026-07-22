@@ -1,0 +1,68 @@
+explanations:
+  support: '¿Necesitas ayuda? Por favor escríbenos.'
+  jig:
+    title: 'Crear un archivo Jig SVG para el láser'
+    text: 'En este generador de plantillas, primero seleccionas una <b>rejilla</b>, luego un <b>producto</b> que encaje. A continuación, elige los <b>colores de corte</b> que Lightburn debe usar — estos se incluirán en la exportación. Al hacer clic en “Descargar Jig”, se generará el archivo jig correspondiente en formato .svg vectorial.'
+  grids:
+    title: 'Crear una rejilla para productos'
+    text: 'Una rejilla te ayuda a organizar múltiples productos en el área de trabajo de tu láser. Configura dimensiones, márgenes y cómo se posicionan los productos en la rejilla.'
+  grids_edit:
+    title: 'Editar una rejilla para productos'
+    text: 'Cambia la configuración de la rejilla como tamaño, número de filas/columnas, márgenes o productos vinculados. Esto te permite optimizar tu flujo de trabajo láser.'
+  grids_add:
+    title: 'Crear una rejilla para productos'
+    text: 'Empieza una nueva rejilla definiendo el diseño y la configuración para la colocación de productos. Puedes agregar uno o varios productos para usar con esta rejilla.'
+  products:
+    title: 'Crear un producto'
+    text: 'Define el tamaño, nombre, áreas de grabado y otras configuraciones de tu producto para que pueda ser colocado en una rejilla y grabado automáticamente.'
+  products_edit:
+    title: 'Editar un producto'
+    text: 'Actualiza información del producto como dimensiones, áreas de grabado u otras propiedades. Los cambios se usarán en futuros trabajos láser.'
+  products_add:
+    title: 'Crear un producto'
+    text: 'Agrega un nuevo producto con todas las configuraciones necesarias, incluyendo dimensiones y campos de grabado.'
+  images:
+    title: 'Cómo se usan las imágenes'
+    text: 'Las imágenes (como archivos SVG) pueden agregarse a tus productos y trabajos láser para grabado o corte. Solo se pueden usar formatos de imagen compatibles.'
+  images_edit:
+    title: 'Editar una imagen'
+    text: 'Reemplaza o actualiza la imagen, cambia su nombre o actualiza su asignación para pedidos y productos.'
+  images_add:
+    title: 'Crear una imagen'
+    text: 'Sube una nueva imagen (SVG, PNG o JPG) para usarla en tus productos o trabajos láser.'
+  laser:
+    title: 'Cómo se usan los láseres'
+    text: 'Define tus dispositivos láser, incluyendo área de trabajo y configuraciones. Esto permite que Shop2Laser genere archivos compatibles con tu hardware.'
+  laser_edit:
+    title: 'Editar un láser'
+    text: 'Actualiza detalles del láser como nombre, modelo o tamaño de la superficie de trabajo para que coincidan con tu configuración actual.'
+  laser_add:
+    title: 'Crear un láser'
+    text: 'Agrega un nuevo dispositivo láser especificando sus propiedades principales y área de trabajo.'
+  channel_manager:
+    title: 'Cómo vincular tus datos'
+    text: 'Conecta tus tiendas online o sistemas ERP introduciendo credenciales API. Esto permite la importación y sincronización automática de pedidos.'
+  task:
+    title: 'Cómo se usan los trabajos láser'
+    text: 'Los trabajos láser se crean a partir de tus pedidos y se envían a tu máquina láser para su procesamiento. Aquí puedes seguir el progreso y estado.'
+  task_add:
+    title: 'Crear un trabajo láser'
+    text: 'Crea manualmente un nuevo trabajo láser seleccionando productos, rejillas y configuraciones para una tarea específica de grabado o corte.'
+  order:
+    title: 'Cómo se usan los pedidos'
+    text: 'Los pedidos se importan de tus canales de venta o se crean manualmente. Cada pedido puede tener una o más posiciones para grabado.'
+  order_edit:
+    title: 'Editar un pedido'
+    text: 'Cambia detalles de un pedido existente, como productos, información del cliente o configuraciones de grabado.'
+  font:
+    title: 'Fuentes'
+    text: 'Agrega tus propias fuentes como archivos .ttf para usarlas en el grabado láser.'
+  font_add:
+    title: 'Agregar fuente'
+    text: 'Agrega tus propias fuentes como archivos .ttf para usarlas durante el grabado láser. El nombre se vinculará con los datos de tu pedido y debe coincidir con el nombre del sistema operativo. Por ejemplo, solo "Arial" y no "Arial-Font-Regular".'
+  font_edit:
+    title: 'Editar fuente'
+    text: 'Reemplaza tus propias fuentes como archivos .ttf para usarlas durante el grabado láser. El nombre se vinculará con los datos de tu pedido y debe coincidir con el nombre del sistema operativo. Por ejemplo, solo "Arial" y no "Arial-Font-Regular".'
+  color:
+    title: 'Colores'
+    text: 'Defina y gestione aquí de forma centralizada la configuración de colores de su láser. Para los láseres EPILOG, estos datos se envían directamente al láser. Para Lightburn, esta configuración sobrescribirá la definida en Lightburn. Utilice el campo "Nombre" para indicar detalles como el material, el grosor o el tipo de producto. Por ejemplo: "Acrílico, 3 mm, Llavero".'

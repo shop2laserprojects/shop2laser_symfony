@@ -1,0 +1,378 @@
+{% extends 'product/_layout.html.twig' %}
+{% trans_default_domain 'product' %}
+
+{% block title %}{{ 'product.list.title'|trans }}{% endblock %}
+
+{% block product_content %}
+<div data-controller="product-import" 
+     data-product-import-auto-refresh-value="{{ has_running_import ? 'true' : 'false' }}"
+     data-product-import-translations-value="{{ {
+         'imported': 'product.import.imported_label'|trans({}, 'product'),
+         'existing': 'product.import.existing_label'|trans({}, 'product'),
+         'errors': 'product.import.errors_label'|trans({}, 'product')
+     }|json_encode|e('html_attr') }}">
+    <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        {{ 'product.list.header'|trans }}
+    </h1>
+
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="mb-4">
+        <div class="flex justify-between">
+
+            {% if can_manage_products() %}
+            <a class="inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+               href="{{ path('app_product_new') }}">
+                <span class="block">
+                <svg id="Ebene_1" data-name="Ebene 1" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+                <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                <g>
+                <rect x="4.61" y="2.6" width="0.13" height="4.15"></rect>
+                <rect x="4.61" y="2.6" width="0.13" height="4.15" transform="translate(9.35 0) rotate(90)"></rect>
+                </g>
+                </svg>
+                </span>
+                {{ 'product.list.create_new'|trans }}
+            </a>
+            {% else %}
+                <div class="inline-flex gap-2 px-5 py-2.5 rounded-md bg-red-600 text-white cursor-not-allowed opacity-50">
+                {{ 'product.list.create_new'|trans }} ({{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }})
+            </div>
+            {% endif %}
+
+
+            <div class="flex gap-2">
+
+                {% if has_running_import or latest_import %}
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-2.5">
+                        {% if has_running_import %}
+                            <div class="flex items-center">
+                                <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600 mr-3"></div>
+                                <div class="flex gap-2">
+                                    <h3 class="text-sm font-medium text-blue-800">{{ 'product.import.running_title'|trans }}</h3>
+                                    <p class="text-sm text-blue-600">{{ 'product.import.running_message'|trans }}</p>
+                                </div>
+                            </div>
+                        {% elseif latest_import %}
+                            <div class="flex items-center justify-between">
+                                <div class="flex">
+                                    <p class="text-sm text-blue-600 me-3">
+                                        {% if latest_import.isCompleted %}
+                                            {{ 'product.import.total_imported'|trans }}: {{ latest_import.totalImported }}
+                                            ({{ latest_import.completedAt|date('d.m.Y H:i') }})
+                                        {% elseif latest_import.isFailed %}
+                                            {{ 'product.import.failed_title'|trans }}: {{ latest_import.errorMessage }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                {% if latest_import.isCompleted and latest_import.importDetails %}
+                                    <button class="text-black hover:text-blue-800 text-sm font-medium"
+                                            data-action="click->product-import#showDetails"
+                                            data-details="{{ latest_import.importDetails|json_encode|e('html_attr') }}">
+                                        {{ 'product.import.view_details'|trans }}
+                                    </button>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            
+            {% if can_manage_products() %}
+                {% if available_channels is not empty %}
+                    <button id="import-products-btn" 
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black {{ has_running_import ? 'opacity-50 cursor-not-allowed' : '' }}"
+                            {{ has_running_import ? 'disabled' : '' }}
+                            data-action="click->product-import#openModal">
+                        <svg id="Ebene_1" data-name="Ebene 1"
+                             class="h-4 w-4"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 9.35 9.35"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-miterlimit="10"
+                             stroke-width="0.8">
+                            <path d="M8.02,4.72l.48.48v2.5l-.48.48H1.33l-.48-.48v-2.5l.48-.48"/>
+                            <line x1="4.68" y1=".93" x2="4.68" y2="5.86"/>
+                            <path d="M6.69,4.4l-1.73,1.73h-.63l-1.79-1.79"/>
+                        </svg>
+                        {{ has_running_import ? 'Import läuft...' : ('product.list.import_products'|trans({}, 'product')) }}
+                    </button>
+                {% else %}
+                    <button class="inline-flex items-center px-4 py-2 bg-gray-400 text-white font-medium rounded-md cursor-not-allowed opacity-50"
+                            disabled
+                            title="{{ 'product.import.no_channels_message'|trans }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+                        </svg>
+                        {{ 'product.list.import_products'|trans({}, 'product') }}
+                    </button>
+                {% endif %}
+            {% else %}
+                <button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-red-600 text-white cursor-not-allowed opacity-50"
+                        disabled
+                        title="{{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+                    </svg>
+                    {{ 'product.list.import_products'|trans({}, 'product') }} ({{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }})
+                </button>
+            {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="bg-white shop2laserclass rounded-lg shadow overflow-x-auto">
+        <table class="table-auto min-w-full text-sm" data-controller="product-table">
+            <thead class="border-b bg-gray-100 transition-colors p-2">
+            <tr>
+                <th class="w-16 h-12 px-4 text-left align-middle font-bold text-gray-500"></th>
+                <th data-sort-direction="asc" data-action="click->product-table#sort" class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer">
+                    {{ 'product.list.table_header_name'|trans }}
+                    <span class="sort-indicator ml-1">↑</span>
+                </th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">SKU/EAN</th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">{{ 'product.list.table_header_channel_data'|trans }}</th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">{{ 'product.list.table_header_width'|trans }}</th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">{{ 'product.list.table_header_height'|trans }}</th>
+                <th class="w-16 h-12 px-4 text-left align-middle font-bold text-gray-500"></th>
+            </tr>
+            </thead>
+            <tbody class="p-2">
+            {% for product in products %}
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="p-4">
+                        {% if can_manage_products() %}
+                        <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-800 hover:bg-gray-100 h-9 rounded-md px-3 shadow-sm"
+                                       href="{{ path('app_product_edit', {'id': product.uuid}) }}" title="{{ 'product.list.action.edit'|trans }}">
+                            <svg id="Ebene_1" data-name="Ebene 1"
+                                 class="h-5 w-5"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 viewBox="0 0 9.35 9.35"
+                                 fill="none"
+                                 stroke="#000"
+                                 stroke-miterlimit="10"
+                                 stroke-width="0.8">
+                                <path d="M8.5,4.82v3.2l-.48.48H1.33l-.48-.48V1.33l.48-.48h3.34"/>
+                                <path d="M8.23,2.67l-3.51,3.51h-1.54s0,0,0,0v-1.54s3.51-3.51,3.51-3.51h.65s.88.88.88.88v.65Z"/>
+                            </svg>
+                        </a>
+                        {% else %}
+                        <div class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium opacity-50 border border-gray-300 bg-white text-gray-400 h-9 rounded-md px-3 shadow-sm cursor-not-allowed"
+                             title="{{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-pen-icon lucide-square-pen"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a .5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td class="p-4 wrap-anywhere">{{ product.name }}</td>
+                    <td class="p-4 wrap-anywhere">{{ product.sku ?? '' }}</td>
+                    <td class="p-4 wrap-anywhere">
+                        {% set channelData = [] %}
+                        {% for productChannel in product.productChannels %}
+                            {% set channelInfo = [] %}
+                            {% if productChannel.externalId %}
+                                {% set channelInfo = channelInfo|merge([productChannel.externalId]) %}
+                            {% endif %}
+                            {% if productChannel.externalArticleNumber %}
+                                {% set channelInfo = channelInfo|merge([productChannel.externalArticleNumber]) %}
+                            {% endif %}
+                            {% if channelInfo is not empty %}
+                                {% set channelName = ('order.channels.' ~ productChannel.channel)|trans({}, 'order') %}
+                                {% set channelData = channelData|merge([channelName ~ ': ' ~ channelInfo|join(', ')]) %}
+                            {% endif %}
+                        {% endfor %}
+                        {{ channelData|join(' | ') }}
+                    </td>
+                    <td class="p-4">
+                        {% if app.user.unitSystem == 'imperial' %}
+                            {{ (product.width / 25.4)|number_format(4, '.', ',')}} in
+                        {% else %}
+                            {{ product.width }} mm
+                        {% endif %}
+                    </td>
+                    <td class="p-4">
+                        {% if app.user.unitSystem == 'imperial' %}
+                            {{ (product.height / 25.4)|number_format(4, '.', ',')}} in
+                        {% else %}
+                            {{ product.height }} mm
+                        {% endif %}
+                    </td>
+                    <td>{{ include('product/_delete_form.html.twig') }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7" class="p-2 text-center">{{ 'product.list.no_results'|trans }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Enhanced Pagination -->
+    <div class="mt-6 space-y-4 flex justify-between items-center">
+
+        <form method="get" action="{{ path('app_product_index') }}" class="flex gap-4">
+            <!-- Preserve other filters -->
+            {% if app.request.query.get('search') %}
+                <input type="hidden" name="search" value="{{ app.request.query.get('search') }}">
+            {% endif %}
+            {% if app.request.query.get('sort_by') %}
+                <input type="hidden" name="sort_by" value="{{ app.request.query.get('sort_by') }}">
+            {% endif %}
+            {% if app.request.query.get('sort_direction') %}
+                <input type="hidden" name="sort_direction" value="{{ app.request.query.get('sort_direction') }}">
+            {% endif %}
+            
+            <select onchange="this.form.submit()" name="limit" class="bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                {% for allowed_limit in allowed_limits %}
+                    <option value="{{ allowed_limit }}" {% if limit == allowed_limit %}selected{% endif %}>{{ allowed_limit }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <!-- Pagination Info -->
+        <div class="text-sm text-gray-700 text-center mt-0">
+            {{ 'product.list.pagination_showing'|trans }} {{ start_item }} {{ 'product.list.pagination_to'|trans }} {{ end_item }} {{ 'product.list.pagination_of'|trans }} {{ total_items }} {{ 'product.list.pagination_entries'|trans }}
+        </div>
+
+        {% if total_pages > 1 %}
+            <!-- Main Pagination Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-0">
+                <!-- First Page -->
+                {% if current_page > 1 %}
+                    <a href="{{ path('app_product_index', app.request.query.all|merge({page: 1})) }}"
+                       class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        &laquo; {{ 'product.list.pagination_first'|trans }}
+                    </a>
+                {% endif %}
+
+                <!-- Previous Page -->
+                {% if current_page > 1 %}
+                    <a href="{{ path('app_product_index', app.request.query.all|merge({page: current_page - 1})) }}"
+                       class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        &larr; {{ 'product.list.pagination_previous'|trans }}
+                    </a>
+                {% endif %}
+
+                <!-- Page Numbers -->
+                {% for page_num in pagination_range %}
+                    {% if page_num == '...' %}
+                        <span class="px-3 py-2 text-sm text-gray-500">...</span>
+                    {% elseif page_num == current_page %}
+                        <span class="px-3 py-2 text-sm bg-black text-white border border-black rounded-md">
+                            {{ page_num }}
+                        </span>
+                    {% else %}
+                        <a href="{{ path('app_product_index', app.request.query.all|merge({page: page_num})) }}"
+                           class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {{ page_num }}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+
+                <!-- Next Page -->
+                {% if current_page < total_pages %}
+                    <a href="{{ path('app_product_index', app.request.query.all|merge({page: current_page + 1})) }}"
+                       class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        {{ 'product.list.pagination_next'|trans }} &rarr;
+                    </a>
+                {% endif %}
+
+                <!-- Last Page -->
+                {% if current_page < total_pages %}
+                    <a href="{{ path('app_product_index', app.request.query.all|merge({page: total_pages})) }}"
+                       class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        {{ 'product.list.pagination_last'|trans }} &raquo;
+                    </a>
+                {% endif %}
+            </div>
+
+        {% endif %}
+    </div>
+
+
+
+    <div id="import-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-scroll h-full w-full hidden z-50" data-product-import-target="modal">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">{{ 'product.import.modal_title'|trans }}</h3>
+                
+                {% if available_channels is not empty %}
+                    <p class="text-sm text-gray-600 mb-4">{{ 'product.import.modal_description'|trans }}</p>
+                    
+                    <form data-product-import-target="form" data-action="submit->product-import#submitImport">
+                        <div class="space-y-3 mb-6">
+                            {% for channel_key, channel_name in available_channels %}
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="channels[]" value="{{ channel_key }}" 
+                                           class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <span class="ml-2 text-sm text-gray-700">{{ channel_name }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" 
+                                    class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400"
+                                    data-action="click->product-import#closeModal">
+                                {{ 'product.import.cancel'|trans }}
+                            </button>
+                            <button type="submit" 
+                                    class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                                    data-product-import-target="submitButton">
+                                {{ 'product.import.start_import'|trans }}
+                            </button>
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="text-center">
+                        <p class="text-sm text-gray-600 mb-4">{{ 'product.import.no_channels_message'|trans }}</p>
+                        <a href="{{ path('app_api_credentials') }}" 
+                           class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                            {{ 'product.import.configure_channels'|trans }}
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div id="details-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-scroll h-full w-full hidden z-50" data-product-import-target="detailsModal">
+        <div class="relative top-20 mx-auto p-5 w-2/3 max-w-4xl shadow-sm rounded-md bg-white">
+            <div>
+                <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ 'product.import.channel_results'|trans }}</h2>
+                <div data-product-import-target="detailsContent"></div>
+                <div class="flex justify-end mt-6">
+                    <button type="button" 
+                            class="w-full flex text-center justify-center gap-2 px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+                            data-action="click->product-import#closeDetailsModal">
+                        <span>{{ 'product.import.close'|trans }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    {% include '_partials/explanation_toggle.html.twig' with {
+        title: 'explanations.products.title',
+        text: 'explanations.products.text'
+    } %}
+
+</div>
+{% endblock %}

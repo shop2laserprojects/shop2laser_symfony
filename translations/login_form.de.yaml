@@ -1,0 +1,10 @@
+login_form:
+  welcome_back: 'Anmelden bei SHOP2LASER'
+  sign_in_to_continue: 'Melden Sie sich an, um fortzufahren'
+  email: 'E-Mail'
+  password: 'Passwort'
+  remember_me: 'Angemeldet bleiben'
+  forgot_password: 'Passwort vergessen?'
+  sign_in: 'Anmelden'
+  no_account: 'Noch kein Konto?'
+  register_now: 'Jetzt registrieren'

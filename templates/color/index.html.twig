@@ -1,0 +1,231 @@
+{% extends 'color/_layout.html.twig' %}
+{% trans_default_domain 'color' %}
+
+{% block title %}{{ 'color.list.title'|trans }}{% endblock %}
+
+{% block color_content %}
+    <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        {{ 'color.list.header'|trans }}
+    </h1>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {% if can_manage_colors() %}
+        <a href="{{ path('app_color_new') }}"
+           class="mb-6 inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+        <span class="block">
+            <svg id="Ebene_1" data-name="Ebene 1" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+                <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                <g>
+                <rect x="4.61" y="2.6" width="0.13" height="4.15"></rect>
+                <rect x="4.61" y="2.6" width="0.13" height="4.15" transform="translate(9.35 0) rotate(90)"></rect>
+                </g>
+            </svg>
+        </span>
+            {{ 'color.list.create_new'|trans }}
+        </a>
+    {% else %}
+        <div class="mb-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-red-600 text-white cursor-not-allowed opacity-50">
+            {{ 'color.list.create_new'|trans }} ({{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }})
+        </div>
+    {% endif %}
+
+    <div class="bg-white shop2laserclass rounded-lg shadow overflow-x-auto">
+        <table class="table-auto min-w-full text-sm" data-controller="color-table">
+            <thead class="border-b bg-gray-100 transition-colors p-2">
+            <tr>
+                <th class="w-16 h-12 px-4 text-left align-middle font-bold text-gray-500"></th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">
+                    {{ 'color.list.table_header_name'|trans }}
+                </th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">
+                    {{ 'color.list.table_header_type'|trans }}
+                </th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">
+                    {{ 'color.list.table_header_color'|trans }}
+                </th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">
+                    {{ 'color.list.table_header_laser_speed'|trans }}
+                </th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">
+                    {{ 'color.list.table_header_laser_power'|trans }}
+                </th>
+                <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">
+                    {{ 'color.list.table_header_code'|trans }}
+                </th>
+                <th class="w-16 h-12 px-4 text-left align-middle font-bold text-gray-500"></th>
+            </tr>
+            </thead>
+            <tbody class="p-2">
+            {% for color in colors %}
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="p-4">
+                        <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-800 hover:bg-gray-100 h-9 rounded-md px-3 shadow-sm"
+                           href="{{ path('app_color_edit', {'id': color.uuid}) }}"
+                           title="{{ 'color.list.action.edit'|trans }}">
+                            <svg id="Ebene_1" data-name="Ebene 1"
+                                 class="h-5 w-5"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 viewBox="0 0 9.35 9.35"
+                                 fill="none"
+                                 stroke="#000"
+                                 stroke-miterlimit="10"
+                                 stroke-width="0.8">
+                                <path d="M8.5,4.82v3.2l-.48.48H1.33l-.48-.48V1.33l.48-.48h3.34"/>
+                                <path d="M8.23,2.67l-3.51,3.51h-1.54s0,0,0,0v-1.54s3.51-3.51,3.51-3.51h.65s.88.88.88.88v.65Z"/>
+                            </svg>
+                        </a>
+                    </td>
+                    <td class="p-4">{{ color.name }}</td>
+                    <td class="p-4">
+                        {% if color.isVector %}
+                            <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-800">
+                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                </svg>
+                                {{ 'color.type.vector'|trans }}
+                            </span>
+                                                {% else %}
+                                                    <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800">
+                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                </svg>
+                                {{ 'color.type.engrave'|trans }}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="p-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 rounded border-6 border-gray-300 shadow-sm"
+                                 style="background-color: {{ color.hexValue }}"></div>
+                            <span>{{ color.hexValue }}</span>
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        {% if color.speed %}
+                            <div class="space-y-1">
+                                {% if color.speed %}
+                                    <div>{{ color.speed }}%</div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <span class="text-gray-400">-</span>
+                        {% endif %}
+                    </td>
+                    <td class="p-4">
+                        {% if color.power %}
+                            <div class="space-y-1">
+                                {% if color.power %}
+                                    <div>{{ color.power }}%</div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <span class="text-gray-400">-</span>
+                        {% endif %}
+                    </td>
+                    <td class="p-4">
+                        <span>{{ color.code }}</span>
+                    </td>
+                    <td class="p-4">{{ include('color/_delete_form.html.twig') }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" class="p-2 text-center">{{ 'color.list.no_results'|trans }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if total_items > 25 %}
+        <!-- Pagination -->
+        <div class="mt-6 space-y-4 flex justify-between items-center">
+
+            <form method="get" action="{{ path('app_color_index') }}" class="flex gap-4">
+                <!-- Preserve other filters -->
+                {% if app.request.query.get('search') %}
+                    <input type="hidden" name="search" value="{{ app.request.query.get('search') }}">
+                {% endif %}
+
+                <select onchange="this.form.submit()" name="limit"
+                        class="bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    {% for allowed_limit in allowed_limits %}
+                        <option value="{{ allowed_limit }}"
+                                {% if limit == allowed_limit %}selected{% endif %}>{{ allowed_limit }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            <!-- Pagination Info -->
+            <div class="text-sm text-gray-700 text-center mt-0">
+                {{ 'color.list.pagination_showing'|trans }} {{ start_item }} {{ 'color.list.pagination_to'|trans }} {{ end_item }} {{ 'color.list.pagination_of'|trans }} {{ total_items }} {{ 'color.list.pagination_entries'|trans }}
+            </div>
+
+            {% if total_pages > 1 %}
+                <!-- Main Pagination Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-0">
+                    <!-- First Page -->
+                    {% if current_page > 1 %}
+                        <a href="{{ path('app_color_index', app.request.query.all|merge({page: 1})) }}"
+                           class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            &laquo; {{ 'color.list.pagination_first'|trans }}
+                        </a>
+                    {% endif %}
+
+                    <!-- Previous Page -->
+                    {% if current_page > 1 %}
+                        <a href="{{ path('app_color_index', app.request.query.all|merge({page: current_page - 1})) }}"
+                           class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            &larr; {{ 'color.list.pagination_previous'|trans }}
+                        </a>
+                    {% endif %}
+
+                    <!-- Page Numbers -->
+                    {% for page_num in pagination_range %}
+                        {% if page_num == '...' %}
+                            <span class="px-3 py-2 text-sm text-gray-500">...</span>
+                        {% elseif page_num == current_page %}
+                            <span class="px-3 py-2 text-sm bg-black text-white border border-black rounded-md">
+                            {{ page_num }}
+                        </span>
+                        {% else %}
+                            <a href="{{ path('app_color_index', app.request.query.all|merge({page: page_num})) }}"
+                               class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                {{ page_num }}
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+
+                    <!-- Next Page -->
+                    {% if current_page < total_pages %}
+                        <a href="{{ path('app_color_index', app.request.query.all|merge({page: current_page + 1})) }}"
+                           class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {{ 'color.list.pagination_next'|trans }} &rarr;
+                        </a>
+                    {% endif %}
+
+                    <!-- Last Page -->
+                    {% if current_page < total_pages %}
+                        <a href="{{ path('app_color_index', app.request.query.all|merge({page: total_pages})) }}"
+                           class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {{ 'color.list.pagination_last'|trans }} &raquo;
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% include '_partials/explanation_toggle.html.twig' with {
+        title: 'explanations.color.title',
+        text: 'explanations.color.text'
+    } %}
+
+{% endblock %}

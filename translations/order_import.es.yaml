@@ -1,0 +1,91 @@
+order_import:
+  title: "Importar Pedidos"
+  nav_button: "Importar JSON"
+  page_header: "Importación JSON para Pedidos"
+  description: "Carga un archivo JSON para importar múltiples pedidos y posiciones de pedidos simultáneamente."
+  
+  upload_section:
+    title: "Cargar Archivo JSON"
+    drag_drop: "Arrastra el archivo aquí o haz clic para seleccionar"
+    file_requirements: "Solo se permiten archivos JSON (máx. 10 MB)"
+    selected_file: "Archivo seleccionado:"
+
+  import_strategy:
+    title: "Estrategia de Importación"
+    label: "¿Qué debe suceder con los pedidos existentes?"
+    replace: "Reemplazar - Los pedidos existentes con el mismo número serán sobrescritos"
+    skip: "Omitir - Los pedidos existentes no se cambiarán"
+
+  template_download:
+    format_info_label: "Información del formato:"
+    title: "Descargar Plantilla JSON"
+    description: "Descarga un archivo JSON de ejemplo para ver el formato correcto."
+    download_german: "Descargar Plantilla Alemana"
+    download_english: "Descargar Plantilla Inglesa"
+    format_info: "El formato JSON contiene datos de pedidos estructurados con posiciones y elementos."
+
+  common:
+    error: "Error"
+
+  buttons:
+    start_import: "Importar pedidos desde JSON"
+    cancel: "Cancelar"
+    close: "Cerrar"
+    back_to_orders: "Volver a la Vista de Pedidos"
+    processing: "Procesando..."
+    import_started: "Importación iniciada"
+
+  status:
+    no_changes: "Nada que importar"
+    uploading: "Subiendo archivo..."
+    processing: "Procesando importación..."
+    completed: "Importación completada"
+    failed: "Importación fallida"
+    running: "Importación en curso..."
+    processing_message: "El archivo JSON se está procesando."
+    background_processing: "El archivo JSON se está procesando en segundo plano. Esto puede tomar algunos minutos."
+    completed_success_message: "El archivo JSON ha sido procesado exitosamente."
+
+  results:
+    total_processed: "Elementos procesados"
+    orders_created: "Nuevos pedidos creados"
+    orders_updated: "Pedidos actualizados"
+    orders_skipped: "Pedidos omitidos"
+    positions_created: "Posiciones de pedidos creadas"
+    errors: "Errores"
+    error_details_title: "Detalles del error"
+    error_line: "Línea"
+    error_order_number: "Número de pedido"
+    error_sku: "SKU/EAN/ID/ASIN Producto"
+    details_title: "Resultados de Importación"
+
+  view_details: "Ver Detalles"
+
+  errors:
+    file_required: "Por favor selecciona un archivo JSON"
+    invalid_format: "Formato JSON inválido"
+    file_too_large: "El archivo es demasiado grande (máx. 10 MB)"
+    upload_failed: "Subida fallida"
+    processing_failed: "Procesamiento fallido"
+    unknown: "Ocurrió un error desconocido."
+    could_not_retrieve_status: "No se pudo recuperar el estado de importación."
+
+  explanation:
+    title: "¿Cómo funciona la importación JSON?"
+    content: |
+      <p><strong>Formato JSON:</strong><br>
+      El archivo JSON debe contener datos de pedidos estructurados con un array de orders, donde cada pedido incluye positions y elements.</p>
+      
+      <p><strong>Estructura de Pedidos:</strong><br>
+      Cada pedido contiene: order_number, channel, customer (firstname, lastname, email), y array de positions con las posiciones de pedidos.</p>
+      
+      <p><strong>Posiciones y Elementos:</strong><br>
+      Cada posición tiene un sku, title, price y array de elements con elementos de diseño (text, image, etc.).</p>
+      
+      <p><strong>Estrategias de Importación:</strong><br>
+      - <em>Reemplazar:</em> Los pedidos existentes con el mismo número serán completamente reemplazados<br>
+      - <em>Omitir:</em> Los pedidos existentes permanecen sin cambios</p>
+
+error:
+  import_already_running: "Ya hay una importación activa. Por favor espera hasta que se complete."
+  job_not_found: "Trabajo no encontrado"

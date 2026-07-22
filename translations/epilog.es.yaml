@@ -1,0 +1,13 @@
+epilog:
+  error:
+    no_grid_assigned: 'La tarea no tiene rejilla asignada'
+    no_laser_assigned: 'La rejilla no tiene láser asignado'
+    no_user_assigned: 'La rejilla no tiene usuario asignado'
+    color_not_found: 'Color no encontrado en la tabla de colores'
+    prn_generation_error: 'Error durante la generación de PRN de Epilog'
+    service_unreachable: 'Servicio Epilog Runner no accesible: %error%'
+    service_error: 'Error del servicio Epilog Runner (HTTP %status%): %response%'
+    empty_response: 'El servicio Epilog Runner devolvió una respuesta vacía'
+    unknown_error: 'Error desconocido'
+  job:
+    name_with_side: 'Tarea %task% Página %side%'

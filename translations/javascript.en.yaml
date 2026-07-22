@@ -1,0 +1,73 @@
+javascript:
+  order_positions:
+    select_at_least_one: 'Please select at least one order position!'
+  
+  grid:
+    select_valid_product: 'Please select a product with valid dimensions.'
+    enter_valid_columns_rows: 'Please enter valid values for columns and rows.'
+    too_many_cells: 'An error occurred. Please try a smaller number.'
+    creating_test_orders: 'Creating test orders...'
+    create_test_orders:
+      confirm: 'Do you want to create 10 test orders for this grid? They will be saved automatically.'
+      error: 'An error occurred. Please try again.'
+
+  product_elements:
+    default_text: 'Your text here'
+    success_created: 'Element successfully created!'
+    success_updated: 'Element successfully updated!'
+    success_deleted: 'Element successfully deleted!'
+    error_general: 'An error occurred.'
+    error_request_failed: 'The request failed.'
+    edit_element: 'Edit element (Page %page%)'
+    no_element_id: 'No element ID provided for deletion'
+    position_info: 'Alignment: %alignment%, Distance: %distance%%unit%, Top: %top%%unit%'
+    element_height_limited: 'Element height limited to %value%%unit%'
+    element_width_limited: 'Element width limited to %value%%unit%'
+    margin_top_limited: 'Margin top limited to %value%%unit%'
+    margin_left_limited: 'Margin left limited to %value%%unit%'
+
+  shopify_order_lookup:
+    enter_order_number: 'Please enter an order number.'
+    order_found: 'Order found:'
+    customer: 'Customer:'
+    date: 'Date:'
+    not_available: 'Not available'
+    line_items: 'Order items with custom properties:'
+    no_custom_properties: 'No custom properties found.'
+    no_line_items: 'No order items found.'
+    tip: '💡 Tip: Use the names of the custom properties (e.g., "Engraving", "Font") in the field mappings below.'
+    order_not_found: 'Order not found.'
+    search_error: 'Error searching for order. Please try again.'
+    searching: 'Searching...'
+    search: 'Search'
+    debug_info: 'Debug information:'
+    input: 'Input:'
+    cleaned: 'Cleaned:'
+    attempts: 'Attempts:'
+    final_error: 'Final error:'
+  
+  font_upload_validator:
+    requirements_error: 'Please ensure your file meets all requirements.'
+  
+  order_import_results:
+    error_details_title: 'Error Details'
+    order_label: 'Order'
+    unknown_order: 'unknown'
+  
+  shop2laser:
+    opening_app: 'Opening SHOP2LASER application...'
+    data_sent: 'Laser data sent to SHOP2LASER'
+    error_opening: 'Error opening SHOP2LASER application'
+    app_not_installed_title: 'SHOP2LASER not installed'
+    app_not_installed: 'The SHOP2LASER desktop application is not installed or not correctly configured on this computer.'
+    please_install: 'Please install the SHOP2LASER application to send laser data directly to your Epilog laser.'
+    installation_required: 'Installation required:'
+    contact_admin: 'Contact your system administrator or download the SHOP2LASER application from the official source.'
+    close: 'Close'
+    download_loading: 'Downloading...'
+    download_success: 'Download started successfully'
+    download_error: 'Download error'
+    client_error: 'Client error'
+    server_error: 'Server error'
+    unknown_error: 'Unknown error'
+    status_processed: 'Processed'

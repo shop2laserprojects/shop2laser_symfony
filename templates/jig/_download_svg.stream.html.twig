@@ -1,0 +1,16 @@
+<turbo-stream action="replace" target="download-container">
+    <template>
+        <div id="download-container">
+            <script>
+                // Create and trigger download
+                const link = document.createElement('a');
+                link.href = 'data:image/svg+xml;base64,{{ svg }}';
+                link.download = '{{ filename }}';
+                link.style.display = 'none';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            </script>
+        </div>
+    </template>
+</turbo-stream>

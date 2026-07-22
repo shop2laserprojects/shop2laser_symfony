@@ -1,0 +1,24 @@
+SHOP2LASER - Account erfolgreich registriert
+
+Hallo,
+
+Vielen Dank für Ihre Registrierung bei SHOP2LASER.
+
+Ihr Account wurde am {{ registrationDate|format_datetime_intl }} erfolgreich erstellt.
+
+{% if user.customerNumber %}
+Ihre Kundennummer: {{ user.customerNumber }}
+Bitte notieren Sie sich diese Nummer für Support-Anfragen. Sie können sich auch mit dieser Nummer anmelden.
+
+{% endif %}
+Um Ihren Account zu aktivieren, bestätigen Sie bitte Ihre E-Mail-Adresse, indem Sie auf den folgenden Link klicken:
+
+{{ verificationUrl }}
+
+Falls Sie Fragen haben, antworten Sie einfach auf diese E-Mail.
+
+Beste Grüße,
+Das SHOP2LASER Team
+
+---
+Dies ist eine automatisch generierte E-Mail. Bei Fragen zu Ihrem Konto, Ihren Organisationen und Ihrem Abonnement wenden Sie sich bitte an uns über info@example.com.

@@ -1,0 +1,131 @@
+{% trans_default_domain 'order' %}
+{{ form_start(form) }}
+
+<div class="mb-4">
+    {{ form_label(form.product_id, 'order.order_position.form.product'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+    {{ form_widget(form.product_id, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+</div>
+
+{% if form.icon is defined %}
+<div class="mb-4">
+    {{ form_label(form.icon, 'order.order_position.form.icon'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+    {{ form_widget(form.icon, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+</div>
+{% endif %}
+
+{% if form.element_0_text is defined %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        {# Check for element_0_text to determine if we have elements to edit #}
+        {% if form.element_0_text is defined %}
+            {# Element 0 #}
+                
+                <div>
+                    {{ form_label(form.element_0_text, 'product_element.type'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    <div class="mb-2 text-sm font-medium">Text</div>
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_0_text, 'product_element.type'|trans({}, 'product'), {'label_attr': {'class': 'hidden'}}) }}
+                    {{ form_widget(form.element_0_text, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_0_color, 'product_element.color'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.element_0_color, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_0_alignment, 'order.order_position.new.element_alignment'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.element_0_alignment, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_0_border_distance, 'order.order_position.new.element_border_distance'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.element_0_border_distance, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_0_top, 'product_element.margin_top'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    <div class="flex items-center">
+                        {{ form_widget(form.element_0_top, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                        <span class="ml-2">mm</span>
+                    </div>
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_0_font_size, 'product_element.font_size'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    <div class="flex items-center">
+                        {{ form_widget(form.element_0_font_size, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                    </div>
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_0_font, 'product_element.font'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.element_0_font, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+        {% endif %}
+        
+        {# Element 1 - Check if it exists #}
+        {% if form.element_1_text is defined %}
+                
+                <div>
+                    {{ form_label(form.element_1_text, 'product_element.type'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    <div class="mb-2 text-sm font-medium">Text</div>
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_1_text, 'product_element.type'|trans({}, 'product'), {'label_attr': {'class': 'hidden'}}) }}
+                    {{ form_widget(form.element_1_text, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_1_color, 'product_element.color'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.element_1_color, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_1_alignment, 'order.order_position.new.element_alignment'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.element_1_alignment, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_1_border_distance, 'order.order_position.new.element_border_distance'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.element_1_border_distance, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_1_top, 'product_element.margin_top'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    <div class="flex items-center">
+                        {{ form_widget(form.element_1_top, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                        <span class="ml-2">mm</span>
+                    </div>
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_1_font_size, 'product_element.font_size'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    <div class="flex items-center">
+                        {{ form_widget(form.element_1_font_size, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                    </div>
+                </div>
+                
+                <div>
+                    {{ form_label(form.element_1_font, 'product_element.font'|trans({}, 'product'), {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.element_1_font, {'attr': {'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                </div>
+        {% endif %}
+
+        </div>
+{% else %}
+    <div class="p-4 bg-gray-100 rounded-md mb-4 text-sm text-gray-700">
+        <p class="font-medium mb-2">{{ 'order.order_position.form.product_info'|trans }}</p>
+        <p>{{ 'order.order_position.form.product_elements_info'|trans }}</p>
+    </div>
+{% endif %}
+
+<button class="mt-6 w-full text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+    {{ button_label|default('order.order_position.form.save_button'|trans) }}
+</button>
+
+{{ form_end(form) }}

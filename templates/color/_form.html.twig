@@ -1,0 +1,138 @@
+{% trans_default_domain 'color' %}
+
+{{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
+    {{ form_errors(form) }}
+
+<div class="space-y-4" data-controller="color-form">
+    <!-- Basic Information -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <!-- Name -->
+        <div class="md:col-span-2">
+            {{ form_label(form.name, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.name, {'attr': {'class': 'w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+            {{ form_help(form.name, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.name) }}
+        </div>
+
+        <!-- Code -->
+        <div>
+            {{ form_label(form.code, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {% if form.code.vars.disabled %}
+                {{ form_widget(form.code, {'attr': {'class': 'w-full p-2 rounded-lg border border-gray-300 bg-gray-100 text-gray-500 shadow-sm cursor-not-allowed'}}) }}
+            {% else %}
+                {{ form_widget(form.code, {'attr': {'class': 'w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+            {% endif %}
+            {{ form_help(form.code, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.code) }}
+        </div>
+
+        <!-- Farbe -->
+        <div>
+            {{ form_label(form.hexValue, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {% if form.hexValue.vars.disabled %}
+                {{ form_widget(form.hexValue, {'attr': {'class': 'w-full p-2 rounded-lg border border-gray-300 bg-gray-100 text-gray-500 shadow-sm cursor-not-allowed'}}) }}
+            {% else %}
+                {{ form_widget(form.hexValue, {'attr': {'class': 'w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+            {% endif %}
+            {{ form_help(form.hexValue, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.hexValue) }}
+        </div>
+    </div>
+
+    <!-- Laser Settings -->
+    <h3 class="text-2xl font-semibold text-black pt-6">{{ 'color.form.section.laser_settings'|trans }}</h3>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <!-- Typ -->
+        <div class="md:col-span-2">
+            {{ form_label(form.isVector, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.isVector, {'attr': {'class': 'w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+            {{ form_help(form.isVector, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.isVector) }}
+        </div>
+
+        <!-- Geschwindigkeit -->
+        <div>
+            {{ form_label(form.speed, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            <div class="relative rounded-md shadow-sm">
+                {{ form_widget(form.speed, {'attr': {'class': 'w-full p-2 pr-10 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'data-color-form-target': 'speedInput', 'data-action': 'input->color-form#validateSpeedInput blur->color-form#validateSpeedInput', 'type': 'number', 'min': '0', 'max': '100', 'step': '0.1'}}) }}
+                <div class="absolute inset-y-0 right-0 flex items-center">
+                    <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">%</span>
+                </div>
+            </div>
+            {{ form_help(form.speed, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.speed) }}
+        </div>
+
+        <!-- Leistung -->
+        <div>
+            {{ form_label(form.power, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            <div class="relative rounded-md shadow-sm">
+                {{ form_widget(form.power, {'attr': {'class': 'w-full p-2 pr-10 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'data-color-form-target': 'powerInput', 'data-action': 'input->color-form#validatePowerInput blur->color-form#validatePowerInput', 'type': 'number', 'min': '0', 'max': '100', 'step': '0.1'}}) }}
+                <div class="absolute inset-y-0 right-0 flex items-center">
+                    <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">%</span>
+                </div>
+            </div>
+            {{ form_help(form.power, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.power) }}
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Frequenz -->
+        <div>
+            {{ form_label(form.frequency, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            <div class="relative rounded-md shadow-sm">
+                {{ form_widget(form.frequency, {'attr': {'class': 'w-full p-2 pr-10 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                <div class="absolute inset-y-0 right-0 flex items-center">
+                    <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">Hz</span>
+                </div>
+            </div>
+            {{ form_help(form.frequency, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.frequency) }}
+        </div>
+
+        <!-- Auflösung -->
+        <div>
+            {{ form_label(form.resolution, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            <div class="relative rounded-md shadow-sm">
+                {{ form_widget(form.resolution, {'attr': {'class': 'w-full p-2 pr-10 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+                <div class="absolute inset-y-0 right-0 flex items-center">
+                    <span class="text-gray-500 sm:text-sm border-l border-gray-300 ml-1 pl-2 pr-2">DPI</span>
+                </div>
+            </div>
+            {{ form_help(form.resolution, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.resolution) }}
+        </div>
+
+        <!-- Zyklen -->
+        <div>
+            {{ form_label(form.cycles, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.cycles, {'attr': {'class': 'w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500'}}) }}
+            {{ form_help(form.cycles, {'help_attr': {'class': 'text-xs text-gray-500 mt-1'}}) }}
+            {{ form_errors(form.cycles) }}
+        </div>
+
+        <!-- Luftunterstützung -->
+        <div>
+            <div class="flex items-center mt-5">
+                {{ form_widget(form.airAssist, {'attr': {'class': 'mr-2 rounded border-gray-300 text-blue-600 focus:ring-blue-500'}}) }}
+                {{ form_label(form.airAssist, null, {'label_attr': {'class': 'text-sm font-medium text-gray-700'}}) }}
+            </div>
+            {{ form_help(form.airAssist, {'help_attr': {'class': 'text-xs text-gray-500 mt-1 ml-6'}}) }}
+            {{ form_errors(form.airAssist) }}
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-6">
+    <button type="submit"
+            class="md:col-span-2 xl:col-span-3 text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+        {{ 'color.form.save'|trans }}
+    </button>
+
+    <a class="md:col-span-2 xl:col-span-1 text-center text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 rounded-md px-5 py-2.5"
+       href="{{ path('app_color_index') }}">
+        {{ 'color.form.cancel'|trans }}
+    </a>
+</div>
+{{ form_end(form) }}

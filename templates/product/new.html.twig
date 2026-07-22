@@ -1,0 +1,138 @@
+{% extends 'product/_layout.html.twig' %}
+{% trans_default_domain 'product' %}
+
+{% block title %}{{ 'product.new.title'|trans }}{% endblock %}
+
+{% block product_content %}
+    <!-- Hidden translation spans for JavaScript -->
+    <span class="hidden" data-translation-key="product_element.alignment_text_left">{{ 'product_element.alignment_text_left'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.alignment_text_center">{{ 'product_element.alignment_text_center'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.alignment_text_right">{{ 'product_element.alignment_text_right'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.no_elements_for_page">{{ 'product_element.no_elements_for_page'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.add_new_element">{{ 'product_element.add_new_element'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.delete_confirm">{{ 'product_element.delete_confirm'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.button_edit">{{ 'product_element.button_edit'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.button_delete">{{ 'product_element.button_delete'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.warning_image_outside_workarea">{{ 'product_element.warning_image_outside_workarea'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.warning_text_with_image_outside_workarea">{{ 'product_element.warning_text_with_image_outside_workarea'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element.warning_svg_outside_workarea">{{ 'product_element.warning_svg_outside_workarea'|trans }}</span>
+    
+    <!-- Hidden translation spans for element types -->
+    <span class="hidden" data-translation-key="product_element_type.text">{{ 'product_element_type.text'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element_type.image">{{ 'product_element_type.image'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element_type.text_with_image">{{ 'product_element_type.text_with_image'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element_type.amazon_svg">{{ 'product_element_type.amazon_svg'|trans }}</span>
+    <span class="hidden" data-translation-key="product_element_type.svg_code">{{ 'product_element_type.svg_code'|trans }}</span>
+    
+    <div class="w-full" data-controller="product-elements unit-converter"
+         data-product-elements-base-url-value="{{ path('app_product_index')|replace({'/':''}) }}"
+         data-product-elements-product-id-value=""
+         data-product-elements-product-width-value="300"
+         data-product-elements-product-height-value="200"
+         data-product-elements-initial-elements-value="[]"
+         data-product-elements-color-map-value="{{ colorMap|json_encode|e('html_attr') }}"
+         data-product-elements-sides-value="1"
+         data-product-elements-work-area-width-value="null"
+         data-product-elements-work-area-height-value="null"
+         data-product-elements-work-area-offset-top-value="null"
+         data-product-elements-work-area-offset-border-value="null"
+         data-unit-converter-imperial-value="{{ app.user.unitSystem == 'imperial' ? 'true' : 'false' }}">
+
+        <div class="grid gap-8 grid-cols-1 md:grid-cols-2 items-start">
+
+            <!-- LEFT COLUMN: Form -->
+            <div class="md:col-span-1 space-y-6">
+
+                <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
+                    {{ 'product.new.header'|trans }}
+                </h1>
+
+                <!-- Flash Messages -->
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                <div class="bg-white shop2laserclass rounded-lg shadow p-4">
+
+                    {{ include('product/_form.html.twig') }}
+
+
+                    <!-- Info für neue Produkte -->
+                    <div class="w-full mt-4 p-4 inline-flex items-center flex-wrap gap-2 bg-amber-50 border border-amber-200 rounded-lg text-amber-600">
+                        <span>
+                            <svg id="Ebene_1" data-name="Ebene 1" class="h-4 w-4 text-amber-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+                                <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                                <g>
+                                    <rect x="4.61" y="2.7" width="0.13" height="2.34"></rect>
+                                    <rect x="4.61" y="6.42" width="0.13" height="0.24"></rect>
+                                </g>
+                            </svg>
+                        </span>
+                        {{ 'product.new.preview_info_filled'|trans }}
+                    </div>
+
+
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Preview -->
+            <div class="md:col-span-1">
+
+                <div class="mb-4">
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-6 mt-2">
+                        {{ 'product_element.preview'|trans }}
+                    </h2>
+                </div>
+
+
+                <!-- Produktvorschau -->
+                <div class="relative border border-gray-300 bg-white">
+                    <div data-product-elements-target="previewContainer" id="elementPreviewCanvas" style="border: 1px solid #ccc;"></div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <!-- Hidden dummy targets for product-elements controller (needed for preview functionality) -->
+        <div style="display: none;">
+            <input data-product-elements-target="textField" type="text">
+            <input data-product-elements-target="elementIdField" type="text">
+            <input data-product-elements-target="typeField" type="text">
+            <input data-product-elements-target="colorField" type="text">
+            <input data-product-elements-target="widthField" type="text">
+            <input data-product-elements-target="heightField" type="text">
+            <input data-product-elements-target="distanceField" type="text">
+            <input data-product-elements-target="alignmentField" type="text">
+            <input data-product-elements-target="topField" type="text">
+            <input data-product-elements-target="fontSizeField" type="text">
+            <input data-product-elements-target="fontField" type="text">
+            <input data-product-elements-target="maxCharsField" type="text">
+            <input data-product-elements-target="customFontField" type="text">
+            <input data-product-elements-target="imagePositionField" type="text">
+            <input data-product-elements-target="paddingPercentField" type="text">
+            <div data-product-elements-target="tableBody"></div>
+            <div data-product-elements-target="sideTabs"></div>
+            <div data-product-elements-target="modalContainer"></div>
+            <div data-product-elements-target="modalTitle"></div>
+            <div data-product-elements-target="form"></div>
+            <div data-product-elements-target="colorPickerDropdown"></div>
+            <div data-product-elements-target="colorPickerPreview"></div>
+            <div data-product-elements-target="colorPickerLabel"></div>
+            <div data-product-elements-target="alignmentMarginLabel"></div>
+        </div>
+    </div>
+
+    {% include '_partials/explanation_toggle.html.twig' with {
+        title: 'explanations.products_add.title',
+        text: 'explanations.products_add.text'
+    } %}
+
+{% endblock %}

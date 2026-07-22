@@ -1,0 +1,20 @@
+{% trans_default_domain 'base' %}
+
+{% set current_locale = app.request.locale %}
+{% set available_locales = {
+    'de': 'Deutsch',
+    'en': 'English',
+    'es': 'español'
+} %}
+
+<div class="relative">
+    {% for locale, label in available_locales %}
+        {% if locale != current_locale %}
+            <a href="{{ path('app_language_switch', {'locale': locale}) }}"
+               class="text-sm text-gray-700 hover:underline {% if not loop.last %}mb-2{% endif %}">
+                {{ label }}
+            </a>
+            {% if not loop.last %} | {% endif %}
+        {% endif %}
+    {% endfor %}
+</div>

@@ -1,0 +1,181 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    images_directory: '%kernel.project_dir%/var/uploads/images'
+    fonts_directory: '%kernel.project_dir%/var/uploads/fonts'
+    stripe_secret_key: '%env(resolve:STRIPE_SECRET_KEY)%'
+    stripe_publishable_key: '%env(resolve:STRIPE_PUBLISHABLE_KEY)%'
+    stripe_webhook_secret: '%env(resolve:STRIPE_WEBHOOK_SECRET)%'
+    encryption_key: '%env(resolve:ENCRYPTION_KEY)%'
+    etsy_client_id: '%env(resolve:ETSY_CLIENT_ID)%'
+    etsy_client_secret: '%env(resolve:ETSY_CLIENT_SECRET)%'
+    amazon_client_id: '%env(resolve:AMAZON_CLIENT_ID)%'
+    amazon_client_secret: '%env(resolve:AMAZON_CLIENT_SECRET)%'
+    mailer_from: 'noreply@example.com'
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    App\Service\ProductService: ~
+
+    App\Service\FontService:
+        arguments:
+            $fontLogger: '@monolog.logger.font'
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+
+    # Element Renderer Registry und Renderer
+    App\Service\ElementRenderer\ElementRendererRegistry:
+        # Automatisch alle Renderer-Services injizieren
+        calls:
+            - [addRenderer, ['@App\Service\ElementRenderer\TextElementRenderer']]
+            - [addRenderer, ['@App\Service\ElementRenderer\ImageElementRenderer']]
+            - [addRenderer, ['@App\Service\ElementRenderer\TextWithImageElementRenderer']]
+            - [ addRenderer, [ '@App\Service\ElementRenderer\SlotElementRenderer' ] ]
+            - [ addRenderer, [ '@App\Service\ElementRenderer\AmazonSvgElementRenderer' ] ]
+    
+    # Tag Element Renderers for auto-discovery
+    App\Service\ElementRenderer\TextElementRenderer:
+        tags:
+            - { name: 'app.element_renderer' }
+    
+    App\Service\ElementRenderer\ImageElementRenderer:
+        tags:
+            - { name: 'app.element_renderer' }
+    
+    App\Service\ElementRenderer\TextWithImageElementRenderer:
+        tags:
+            - { name: 'app.element_renderer' }
+    
+    App\Service\ElementRenderer\SvgCodeElementRenderer:
+        tags:
+            - { name: 'app.element_renderer' }
+    
+    App\Service\ElementRenderer\SlotElementRenderer:
+        tags:
+            - { name: 'app.element_renderer' }
+    
+    # Amazon SVG Services - nutzen Standard Logger
+    App\Service\AmazonSvgConverterService: ~
+
+    App\Service\ElementRenderer\AmazonSvgElementRenderer:
+        tags:
+            - { name: 'app.element_renderer' }
+
+  # Encryption Service
+    App\Service\EncryptionService:
+        arguments:
+            $encryptionKey: '%encryption_key%'
+            
+    # UUID Converter
+    App\Request\ParamConverter\UuidConverter:
+        tags:
+            - { name: 'request.param_converter', converter: 'uuid_converter', priority: 1 }
+            
+    # Locale Subscriber
+    App\EventSubscriber\LocaleSubscriber:
+        arguments:
+            $defaultLocale: 'en'  # Default locale for example.com
+        tags:
+            - { name: kernel.event_subscriber }
+            
+    # Authentication Success Handler
+    App\Security\AuthenticationSuccessHandler:
+        tags:
+            - { name: 'monolog.logger', channel: 'security' }
+        
+    # Shop2Laser Authenticator
+    App\Security\Shop2LaserAuthenticator:
+        arguments:
+            $successHandler: '@App\Security\AuthenticationSuccessHandler'
+    
+    # Etsy Integration Services
+    App\Controller\EtsyAuthController:
+        arguments:
+            $etsyClientId: '%etsy_client_id%'
+            $etsyClientSecret: '%etsy_client_secret%'
+    
+    App\Service\ApiServices\EtsyApiService:
+        arguments:
+            $etsyClientId: '%etsy_client_id%'
+            
+    # Amazon Integration Services
+    App\Controller\AmazonAuthController:
+        arguments:
+            $amazonClientId: '%amazon_client_id%'
+            $amazonClientSecret: '%amazon_client_secret%'
+    
+    App\Service\ApiServices\AmazonApiService:
+        arguments:
+            $amazonClientId: '%amazon_client_id%'
+            $amazonClientSecret: '%amazon_client_secret%'
+            
+    App\Command\TestAmazonApiCommand:
+        arguments:
+            $amazonClientId: '%amazon_client_id%'
+            $amazonClientSecret: '%amazon_client_secret%'
+            
+    # File Transfer Services
+    App\Service\WebDavExportService:
+        arguments:
+            $fileTransferLogger: '@monolog.logger.file_transfer'
+            
+    App\Service\FtpsExportService:
+        arguments:
+            $fileTransferLogger: '@monolog.logger.file_transfer'
+            
+    # WebAuthn Trusted Device Listener
+    App\EventListener\WebAuthnTrustedDeviceListener:
+        arguments:
+            $trustedDeviceManager: '@scheb_two_factor.default_trusted_device_manager'
+            
+    # Product Import Services
+    App\Service\ProductImport\AmazonProductImporter:
+        arguments:
+            $logger: '@monolog.logger.product_import'
+    App\Service\ProductImport\ShopifyProductImporter:
+        arguments:
+            $logger: '@monolog.logger.product_import'
+    App\Service\ProductImport\EtsyProductImporter:
+        arguments:
+            $logger: '@monolog.logger.product_import'
+
+    App\Service\ProductImportService:
+        arguments:
+            $logger: '@logger'
+            $productImportLogger: '@monolog.logger.product_import'
+            
+    App\MessageHandler\ProcessProductImportHandler:
+        arguments:
+            $logger: '@logger'
+            $productImportLogger: '@monolog.logger.product_import'
+            
+    # SVG Processing Services
+    App\Service\SvgoOptimizerService:
+        arguments:
+            $projectDir: '%kernel.project_dir%'
+            
+    App\Service\SvgSanitizerService: ~
+    
+    App\Service\SvgFileService: ~
+
+  # Text to SVG Service
+    App\Service\TextToSvgService:
+      arguments:
+        $projectDir: '%kernel.project_dir%'

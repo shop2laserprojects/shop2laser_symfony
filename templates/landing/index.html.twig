@@ -1,0 +1,284 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'security' %}
+
+{% block title %}{{ 'security.landing.title'|trans }}{% endblock %}
+
+{% block base_body %}
+
+    <div class="bg-dots overflow-x-hidden">
+
+        <!--NAVIGATION-->
+        {% include '_partials/header.html.twig' %}
+
+        <!--INTRO-->
+        <main class="px-4 py-8 max-w-7xl md:max-w-[90%] mx-auto flex flex-wrap items-center">
+			<div class="rounded-lg bg-white shadow-sm flex flex-col justify-between lg:w-[40%]">
+				{% include '_partials/features.html.twig' %}
+			</div>
+            <div class="flex justify-center lg:w-[60%]">
+                <iframe
+                        class="w-full rounded-lg aspect-video"
+                        src="https://www.youtube-nocookie.com/embed/x8rF2OE-TQc"
+                        title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                </iframe>
+            </div>
+
+        </main>
+
+        <!--Features-->
+        <section class="pt-16 max-w-7xl mx-auto px-4">
+                <h2 class="mb-12 text-3xl sm:text-4xl md:text-5xl xl:text-6xl max-w-5xl font-bold text-black">{{ 'security.landing.kickoff.headline'|trans }}</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 tailwindbg border border-gray-200">
+                    <div class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 hover:transform flex flex-col justify-between">
+                        <div class="mb-4 pb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                 fill="none" stroke="rgb(0, 0, 0)" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="lucide lucide-clock-fading-icon lucide-clock-fading">
+                                <path d="M12 2a10 10 0 0 1 7.38 16.75"/>
+                                <path d="M12 6v6l4 2"/>
+                                <path d="M2.5 8.875a10 10 0 0 0-.5 3"/>
+                                <path d="M2.83 16a10 10 0 0 0 2.43 3.4"/>
+                                <path d="M4.636 5.235a10 10 0 0 1 .891-.857"/>
+                                <path d="M8.644 21.42a10 10 0 0 0 7.631-.38"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl mb-0">{{ 'security.landing.kickoff.teaser1'|trans }}</span>
+                    </div>
+                    <div class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 hover:transform flex flex-col justify-between">
+                        <div class="mb-4 pb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                 fill="none" stroke="rgb(0, 0, 0)" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="lucide lucide-combine-icon lucide-combine">
+                                <path d="M10 18H5a3 3 0 0 1-3-3v-1"/>
+                                <path d="M14 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"/>
+                                <path d="M20 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"/>
+                                <path d="m7 21 3-3-3-3"/>
+                                <rect x="14" y="14" width="8" height="8" rx="2"/>
+                                <rect x="2" y="2" width="8" height="8" rx="2"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl mb-0">{{ 'security.landing.kickoff.teaser2'|trans }}</span>
+                    </div>
+                    <div class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 hover:transform flex flex-col justify-between">
+                        <div class="mb-4 pb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                 fill="none" stroke="rgb(0, 0, 0)" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="lucide lucide-grid2x2-check-icon lucide-grid-2x2-check">
+                                <path d="M12 3v17a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1H3"/>
+                                <path d="m16 19 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl mb-0">{{ 'security.landing.kickoff.teaser3'|trans }}</span>
+                    </div>
+                    <div class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 hover:transform flex flex-col justify-between">
+                        <div class="mb-4 pb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                 fill="none" stroke="rgb(0, 0, 0)" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="lucide lucide-spell-check2-icon lucide-spell-check-2">
+                                <path d="m6 16 6-12 6 12"/>
+                                <path d="M8 12h8"/>
+                                <path d="M4 21c1.1 0 1.1-1 2.3-1s1.1 1 2.3 1c1.1 0 1.1-1 2.3-1 1.1 0 1.1 1 2.3 1 1.1 0 1.1-1 2.3-1 1.1 0 1.1 1 2.3 1 1.1 0 1.1-1 2.3-1"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl mb-0">{{ 'security.landing.kickoff.teaser4'|trans }}</span>
+                    </div>
+                    <div class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 hover:transform flex flex-col justify-between">
+                        <div class="mb-4 pb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                 fill="none" stroke="rgb(0, 0, 0)" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="lucide lucide-expand-icon lucide-expand">
+                                <path d="m15 15 6 6"/>
+                                <path d="m15 9 6-6"/>
+                                <path d="M21 16v5h-5"/>
+                                <path d="M21 8V3h-5"/>
+                                <path d="M3 16v5h5"/>
+                                <path d="m3 21 6-6"/>
+                                <path d="M3 8V3h5"/>
+                                <path d="M9 9 3 3"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl mb-0">{{ 'security.landing.kickoff.teaser5'|trans }}</span>
+                    </div>
+                    <div class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 flex flex-col justify-between">
+                        <div class="mb-4 pb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                 fill="none" stroke="rgb(0, 0, 0)" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="lucide lucide-hand-coins-icon lucide-hand-coins">
+                                <path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/>
+                                <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/>
+                                <path d="m2 16 6 6"/>
+                                <circle cx="16" cy="9" r="2.9"/>
+                                <circle cx="6" cy="5" r="3"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl mb-0">{{ 'security.landing.kickoff.teaser6'|trans }}</span>
+                    </div>
+
+
+                </div>
+        </section>
+
+        <!--LASER SAMPLE DEKO-->
+        <div class="relative">
+            <img src="{{ asset('img/laser-samples/laser-7.webp') }}"
+                 alt="Laser Sample"
+                 class="absolute -left-[23px] -bottom-[20px] w-[80px] md:w-[110px] lg:w-[150px] object-contain  "
+                 style="transform: rotate(-20deg);"/>
+        </div>
+
+		<!--Videos-->
+        <script src="{{ asset('js/alpine.js') }}" defer></script>
+        <div class="pt-16 max-w-7xl mx-auto px-4" id="screenshots"
+             x-data="{
+				tab: 0,
+				tabs: [
+				    {
+                    title: '{{ 'security.landing.screenshots.tabs.products-set.title'|trans }}',
+                    youtubeId: 'ZmcKfWg-84c',
+                    video: '{{ asset("video/products-sets.mp4") }}',
+                    vtt: '{{ asset("video/products-set.vtt") }}',
+                    poster: '{{ asset("video/products-set.jpg") }}',
+                    description: '{{ 'security.landing.screenshots.tabs.products-set.description'|trans }}' },
+                    {
+                    title: '{{ 'security.landing.screenshots.tabs.laser.title'|trans }}',
+                    youtubeId: 'i_DJnZu-1yA',
+                    video: '{{ asset("video/laser.mp4") }}',
+                    vtt: '{{ asset("video/laser.vtt") }}',
+                    poster: '{{ asset("video/laser.jpg") }}',
+                    description: '{{ 'security.landing.screenshots.tabs.laser.description'|trans }}' },
+                    {
+                    title: '{{ 'security.landing.screenshots.tabs.bilder.title'|trans }}',
+                    youtubeId: '7Z9i4rnaLh4',
+                    video: '{{ asset("video/bilder.mp4") }}',
+                    vtt: '{{ asset("video/bilder.vtt") }}',
+                    poster: '{{ asset("video/bilder.jpg") }}',
+                    description: '{{ 'security.landing.screenshots.tabs.bilder.description'|trans }}' },
+                    {
+                    title: '{{ 'security.landing.screenshots.tabs.schriften.title'|trans }}',
+                    youtubeId: 'Iat4ngPTdTg',
+                    video: '{{ asset("video/schriften.mp4") }}',
+                    vtt: '{{ asset("video/schriften.vtt") }}',
+                    poster: '{{ asset("video/schriften.jpg") }}',
+                    description: '{{ 'security.landing.screenshots.tabs.schriften.description'|trans }}' },
+                    {
+                    title: '{{ 'security.landing.screenshots.tabs.shops.title'|trans }}',
+                    youtubeId: 't9P98ykiHt0',
+                    video: '{{ asset("video/shops.mp4") }}',
+                    vtt: '{{ asset("video/shops.vtt") }}',
+                    poster: '{{ asset("video/shops.jpg") }}',
+                    description: '{{ 'security.landing.screenshots.tabs.shops.description'|trans }}' },
+				]
+			 }">
+            <div>
+
+                <h2 class="mb-12 text-3xl sm:text-4xl md:text-5xl xl:text-6xl max-w-5xl font-bold text-black">{{ 'security.landing.screenshots.subheading'|trans }}</h2>
+
+                <!-- Tab Buttons -->
+                <div class="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-4 mb-8 tailwindbg border border-gray-200">
+                    <template x-for="(item, index) in tabs" :key="index">
+                        <button
+                                :class="tab === index ? 'px-4 py-2.5 rounded-lg bg-black text-white' : 'px-4 py-2.5 rounded-lg bg-white text-black'"
+                                @click="tab = index"
+                                x-text="item.title">
+                        </button>
+                    </template>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="relative overflow-hidden rounded-xl shadow-md bg-white max-w-7xl mx-auto">
+                    <template x-for="(item, index) in tabs" :key="index">
+                        <div x-show="tab === index" class="p-0">
+                            <iframe
+                                    class="w-full rounded-md aspect-video"
+                                    :src="'https://www.youtube-nocookie.com/embed/' + item.youtubeId"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+        </div>
+
+        <!--LASER SAMPLE DEKO-->
+        <div class="relative">
+            <img src="{{ asset('img/laser-samples/laser-6.webp') }}"
+                 alt="Laser Sample"
+                 class="absolute -right-[25px] -bottom-[0px] w-[30px] md:w-[80px] lg:w-[100px] object-contain  "
+                 style="transform: rotate(10deg);"/>
+        </div>
+
+        <!--LASER SAMPLE DEKO-->
+        <div class="relative">
+            <img src="{{ asset('img/laser-samples/laser-5.webp') }}"
+                 alt="Laser Sample"
+                 class="absolute -left-[23px] -bottom-[20px] w-[80px] md:w-[110px] lg:w-[150px] object-contain  "
+                 style="transform: rotate(-20deg);"/>
+        </div>
+
+		<!--3 Product Types-->
+        <section id="bigimage" class="py-16 max-w-7xl mx-auto px-4" aria-labelledby="section-automation-benefits">
+            <div>
+
+                <h2 id="section-etsy-amazon"
+                    class="mb-12 text-3xl sm:text-4xl md:text-5xl xl:text-6xl max-w-5xl font-bold text-black">
+                    {{ 'security.landing.bigimage_section.heading'|trans }}
+                </h2>
+
+                <!-- 3 Columns -->
+                <div class="tailwindbg border border-gray-200 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+                    <article
+                            class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 flex flex-col justify-between">
+                        <img src="{{ asset('img/product-types/product-types-1.webp') }}" alt="SVG Code"
+                             class="w-[200px] mx-auto mb-4">
+                        <span><h3 class="text-xl font-semibold text-black mb-2">{{ 'security.landing.bigimage_section.product-type1.title'|trans }}</h3>
+	        <p class="text-black text-base">
+	          {{ 'security.landing.bigimage_section.product-type1.description'|trans }}
+	        </p></span>
+                    </article>
+
+                    <article
+                            class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 flex flex-col justify-between">
+                        <img src="{{ asset('img/product-types/product-types-2.webp') }}" alt="SVG Code"
+                             class="w-[200px] mx-auto mb-4">
+                        <span><h3 class="text-xl font-semibold text-black mb-2">{{ 'security.landing.bigimage_section.product-type2.title'|trans }}</h3>
+	        <p class="text-black text-base">
+	          {{ 'security.landing.bigimage_section.product-type2.description'|trans }}
+	        </p></span>
+                    </article>
+
+                    <article
+                            class="group min-h-40 rounded-lg bg-white shadow-sm p-8 ring-1 ring-white transition-all duration-300 flex flex-col justify-between">
+                        <img src="{{ asset('img/product-types/product-types-3.webp') }}" alt="SVG Code" class="mb-4">
+                        <span><h3 class="text-xl font-semibold text-black mb-2">{{ 'security.landing.bigimage_section.product-type3.title'|trans }}</h3>
+	        <p class="text-black text-base">
+	          {{ 'security.landing.bigimage_section.product-type3.description'|trans }}
+	        </p></span>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!--LASER SAMPLE DEKO-->
+        <div class="relative">
+            <img src="{{ asset('img/laser-samples/laser-10.webp') }}"
+                 alt="Laser Sample"
+                 class="absolute -right-[35px] -bottom-[25px] w-[90px] md:[130px] lg:w-[180px] object-contain  "
+                 style="transform: rotate(10deg);"/>
+        </div>
+
+        <!-- Footer -->
+        {% include '_partials/footer.html.twig' %}
+
+    </div>
+
+{% endblock %}

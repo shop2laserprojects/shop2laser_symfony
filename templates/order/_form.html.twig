@@ -1,0 +1,174 @@
+{% trans_default_domain 'order' %}
+
+
+{{ form_start(form) }}
+
+
+	<h2 class="text-2xl font-semibold text-black mb-4">
+		{{ 'order.edit.customer'|trans }}
+	</h2>
+
+
+	<div class="grid grid-cols-1 md:grid-cols-2 md:grid-cols-3 gap-3">
+
+		<div>
+			{{ form_label(form.orderId, 'order.form.order_id'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+			{{ form_widget(form.orderId, {'attr': {'class': 'opacity-50 w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'readonly': 'readonly', 'style': 'user-select: none; pointer-events: none;'}}) }}
+		</div>
+
+		<div>
+			{{ form_label(form.externalReference, 'order.form.external_reference'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+			{{ form_widget(form.externalReference, {'attr': {'class': 'opacity-50 w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'readonly': 'readonly', 'style': 'user-select: none; pointer-events: none;'}}) }}
+		</div>
+
+		<div>
+			{{ form_label(form.firstname, 'order.form.firstname'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+			{{ form_widget(form.firstname, {'attr': {'class': 'opacity-50 w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'readonly': 'readonly', 'style': 'user-select: none; pointer-events: none;'}}) }}
+		</div>
+
+		<div>
+			{{ form_label(form.lastname, 'order.form.lastname'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+			{{ form_widget(form.lastname, {'attr': {'class': 'opacity-50 w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'readonly': 'readonly', 'style': 'user-select: none; pointer-events: none;'}}) }}
+		</div>
+
+		<div>
+			{{ form_label(form.channel, 'order.form.shop'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+			{{ form_widget(form.channel, {'attr': {'class': 'opacity-50 w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'style': 'user-select: none; pointer-events: none;'}}) }}
+		</div>
+
+		<div>
+			{{ form_label(form.channelName, 'order.form.channel_name'|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+			{{ form_widget(form.channelName, {'attr': {'class': 'opacity-50 w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'style': 'user-select: none; pointer-events: none;'}}) }}
+		</div>
+
+
+	</div>
+
+
+
+
+	<h2 class="text-2xl font-semibold text-black mt-6 mb-4">
+		{{ 'order.edit.positions'|trans }}
+	</h2>
+
+	<div class="bg-yellow-50 bg-green-50 hidden"></div>
+
+	<div>
+		<table class="table-auto min-w-full text-sm">
+			<tbody>
+			{% for position in order.getOrderPositions() %}
+
+				<tr class="{% if position.taskId %}bg-green-50 border-green-600{% else %}bg-yellow-50 border-yellow-600{% endif %} border-b border-b-2">
+				<td class="p-2 flex items-center flex-wrap">
+					{% if position.taskId %}
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
+					{% else %}
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/></svg>
+		{% endif %}
+		{{ position.productId.name ?? '-' }}
+		{% if position.productId.sku %}
+			&nbsp;<small class="block text-gray-500">(SKU: {{ position.productId.sku }})</small>
+		{% endif %}
+		{% if position.taskId %}
+						<span class="w-full mt-2 bg-green-200 p-2 rounded-lg shadow">
+							<div class="text-sm font-medium">
+								{{ 'order.show.task_number'|trans }}: {{ position.taskId.taskNumber ?? '-' }}
+							</div>
+							<div class="text-sm">
+								{{ 'order.show.task_date'|trans }}: {{ position.taskId.processedAt ? position.taskId.processedAt|format_datetime_intl : '-' }}
+							</div>
+						</span>
+					{% else %}
+						<span class="w-full mt-2 bg-yellow-200 p-2 rounded-lg shadow">{{ 'order.edit.nodata'|trans }}</span>
+					{% endif %}
+				</td>
+					<td>
+						<div class="space-y-2">
+							{% if position.text is defined and position.text is not empty %}
+								<div class="p-2 rounded">
+									<div class="font-medium">{{ 'order.show.main_text'|trans }}:</div>
+									<div>{{ position.text }}</div>
+									{% if position.font is defined and position.font is not empty %}
+										<small class="block text-gray-500">
+											({{ position.font }}{% if position.color is defined and position.color is not empty %}, {{ 'order.show.color'|trans }}: {{ position.color }}{% endif %})
+										</small>
+									{% endif %}
+									{% if position.icon is defined and position.icon is not empty %}
+										<small class="block text-gray-500">
+											{{ 'order.show.icon'|trans }}: {{ position.icon }}
+										</small>
+									{% endif %}
+								</div>
+							{% endif %}
+
+							{% if position.elements is defined and position.elements is not empty %}
+								{% for element in position.elements %}
+									{% if element.side is defined and element.text is defined and element.text is not empty and (position.text is not defined or position.text != element.text or element.side > 1) %}
+										<div class="p-2 rounded {% if element.alignment is defined %}text-{{ element.alignment }}{% endif %}">
+											<div class="font-medium">{{ 'order.show.side_engraving_text'|trans({'%side%': element.side}) }}</div>
+											<div>{{ element.text }}</div>
+											{% if element.font is defined and element.font is not empty %}
+												<small class="block text-gray-500">
+													{{ 'order.show.font_info'|trans }}: {{ element.font }}{% if element.font_size is defined %}, {{ element.font_size }}{% endif %}{% if element.color is defined %}, {{ 'order.show.color'|trans }}: {{ element.color }}{% endif %}
+												</small>
+											{% endif %}
+											{% if element.icon is defined and element.icon is not empty %}
+												<small class="block text-gray-500">
+													{{ 'order.show.icon'|trans }}: {{ element.icon }}
+												</small>
+											{% endif %}
+										</div>
+									{% endif %}
+								{% endfor %}
+
+								{% if position.elements|length == 0 and position.text is not defined %}
+									-
+								{% endif %}
+							{% elseif position.text is not defined or position.text is empty %}
+								-
+							{% endif %}
+						</div>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="3" class="p-2 text-center">{{ 'order.show.no_positions'|trans }}</td>
+				</tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+
+
+
+<h2 class="text-2xl font-semibold text-black mt-6 mb-4">
+	{{ 'order.edit.status'|trans }}
+</h2>
+
+<div class="grid grid-cols-1 gap-3 my-4">
+	<div class="mb-4">
+		<label class="block text-sm font-medium text-gray-700 mb-2">{{ 'order.form.current_status'|trans }}</label>
+		<div class="px-4 py-2 bg-gray-100 rounded-md text-sm font-medium">
+			{{ ('order.status.' ~ order.status.value)|trans({}, 'order') }}
+		</div>
+	</div>
+
+	<div class="flex items-center">
+		{{ form_widget(form.ignoreOrder, {'attr': {'class': 'mr-2'}}) }}
+		{{ form_label(form.ignoreOrder, 'order.form.ignore_order'|trans, {'label_attr': {'class': 'text-sm font-medium text-gray-700'}}) }}
+	</div>
+</div>
+
+	<div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-6">
+
+		<button class="md:col-span-2 xl:col-span-3 w-full text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+			{{ 'order.form.save_button'|trans }}
+		</button>
+
+		<a class="md:col-span-2 xl:col-span-1 text-center text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 rounded-md px-5 py-2.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700" href="/order
+		">
+			{{ 'order.edit.back_to_overview'|trans }}
+		</a>
+	</div>
+
+{{ form_end(form) }}

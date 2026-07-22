@@ -1,0 +1,12 @@
+<svg id="Ebene_1" data-name="Ebene 1"
+     class="mr-3 h-5 w-5"
+     xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 9.35 9.35"
+     fill="none"
+     stroke="#000"
+     stroke-miterlimit="10"
+     stroke-width="0.8">
+  <path d="M8.02,8.47H1.33l-.48-.48V1.3l.48-.48h6.69l.48.48v6.69l-.48.48Z"/>
+  <path d="M3.82,4.43h-.8c-.25-.25-.38-.38-.63-.63v-.8c.25-.25.38-.38.63-.63h.8c.25.25.38.38.63.63v.8c-.25.25-.38.38-.63.63Z"/>
+  <polyline points="8.5 5.21 6.91 3.62 2 8.54"/>
+</svg>

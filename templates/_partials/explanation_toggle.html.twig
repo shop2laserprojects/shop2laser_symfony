@@ -1,0 +1,54 @@
+{% trans_default_domain 'explanations' %}
+
+<div
+        data-controller="toggle"
+        class="w-full bg-yellow-50 rounded-lg shadow mt-6 explanations"
+>
+    <button
+            type="button"
+            data-action="click->toggle#toggle"
+            class="flex items-center justify-between w-full px-6 py-4"
+    >
+        <h3 class="font-semibold text-black flex items-center">
+            <span class="block mr-2">
+                <svg id="Ebene_1" data-name="Ebene 1"
+                     class="h-5 w-5"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 9.35 9.35"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-miterlimit="10"
+                     stroke-width="0.8">
+                  <path d="M8.02,8.5H1.33l-.48-.48V1.33l.48-.48h6.69l.48.48v6.69l-.48.48Z"/>
+                  <g>
+                    <rect x="4.61" y="4.32" width="0.13" height="2.34"
+                          transform="translate(9.35 10.97) rotate(180)"/>
+                    <rect x="4.61" y="2.7"  width="0.13" height="0.24"
+                          transform="translate(9.35 5.64) rotate(180)"/>
+                  </g>
+                </svg>
+            </span>
+            {{ title|trans }}
+        </h3>
+        <svg xmlns="http://www.w3.org/2000/svg" data-toggle-target="icon" class="transition-transform"
+             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+        </svg>
+    </button>
+
+    <div data-toggle-target="content" hidden class="px-6 pb-6">
+        <div class="grid gap-8 grid-cols-1">
+            <div class="md:col-span-1">
+                <p>{{ text|trans|raw }}</p>
+                <div class="mt-4">
+                    <a href="mailto:support@example.com"
+                       class="inline-flex items-center rounded-md border border-gray-800 px-2 py-1 text-xs font-medium text-black"
+                       aria-label="Support kontaktieren">
+                        SUPPORT@example.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

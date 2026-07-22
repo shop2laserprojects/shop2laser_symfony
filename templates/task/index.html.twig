@@ -1,0 +1,512 @@
+{% extends 'task/_layout.html.twig' %}
+{% trans_default_domain 'task' %}
+
+{% block title %}{{ 'task.list.title'|trans }}{% endblock %}
+
+{% block task_content %}
+    <h1 class="text-3xl font-semibold text-gray-900 mb-4">{{ 'task.list.header'|trans }}</h1>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="mb-4 flex flex-wrap items-center justify-between">
+
+        {% if can_manage_tasks() %}
+        <div class="mr-auto">
+            {% if has_available_order_positions %}
+                <a class="inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+                   href="{{ path('app_task_new') }}">
+                                   <span class="block">
+                    <svg id="Ebene_1" data-name="Ebene 1" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10"
+                         stroke-width="0.8">
+                    <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                    <g>
+                    <rect x="4.61" y="2.6" width="0.13" height="4.15"></rect>
+                    <rect x="4.61" y="2.6" width="0.13" height="4.15" transform="translate(9.35 0) rotate(90)"></rect>
+                    </g>
+                    </svg>
+                    </span>
+                    {{ 'task.list.create_new'|trans }}
+                </a>
+            {% else %}
+                <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-gray-400 text-white cursor-not-allowed opacity-50"
+                     title="{{ 'task.list.no_available_orders'|trans }}">
+                                   <span class="block">
+                    <svg id="Ebene_1" data-name="Ebene 1" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10"
+                         stroke-width="0.8">
+                    <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                    <g>
+                    <rect x="4.61" y="2.6" width="0.13" height="4.15"></rect>
+                    <rect x="4.61" y="2.6" width="0.13" height="4.15" transform="translate(9.35 0) rotate(90)"></rect>
+                    </g>
+                    </svg>
+                    </span>
+                    {{ 'task.list.create_new'|trans }}
+                </div>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="mr-auto">
+            <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-red-600 text-white cursor-not-allowed opacity-50">
+                {{ 'task.list.create_new'|trans }} ({{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }})
+            </div>
+        </div>
+        {% endif %}
+
+        <form method="get" action="{{ path('app_task_index') }}" class="flex flex-col md:flex-row gap-4 mt-3 md:mt-0">
+            <!-- Laser Filter - only show if more than one laser -->
+            {% if lasers|length > 1 %}
+                <div class="flex-shrink-0">
+                    <select onchange="this.form.submit()" name="laser"
+                            class="p-2.5 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">{{ 'task.list.filter_all_lasers'|trans }}</option>
+                        {% for laser in lasers %}
+                            <option value="{{ laser.uuid }}"
+                                    {% if app.request.query.get('laser') == laser.uuid %}selected{% endif %}>
+                                {{ laser.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
+            
+            <div class="inline-flex rounded-md shadow-sm" role="group">
+                <input type="hidden" name="status" id="status-filter-input" value="{{ app.request.query.get('status') }}">
+                {% for status in statuses %}
+                    <button type="button"
+                            onclick="document.getElementById('status-filter-input').value='{{ status.value }}'; this.form.submit();"
+                            class="gap-2 px-5 py-2.5 border-t border-b border-gray-300 {% if loop.last %}rounded-e-md{% elseif loop.first %}border-l rounded-s-md{% else %}border-l border-r{% endif %} {% if app.request.query.get('status') == status.value %}bg-black text-white{% else %}bg-white text-gray-900 hover:bg-gray-100{% endif %}">
+                        {{ status|trans({}, 'task') }}
+                    </button>
+                {% endfor %}
+            </div>
+        </form>
+
+    </div>
+
+    <div class="bg-white shop2laserclass rounded-lg shadow overflow-x-auto" data-controller="task-table task-list">
+        <table class="min-w-full text-sm table-auto">
+            <thead class="border-b bg-gray-100 transition-colors p-2 {% if tasks|length == 0 %}hidden{% endif %}">
+                <tr>
+                    <th class="w-64 whitespace-nowrap h-12 px-4 text-left align-middle font-bold text-gray-500"></th>
+
+                    <th data-action="click->task-table#sort"
+                        {% if app.request.query.get('sort_by') == 'taskNumber' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                        class="w-20 h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                        {% else %}class="w-20 h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                        {{ 'task.list.table_header_number'|trans }}
+                        {% if app.request.query.get('sort_by') == 'taskNumber' %}
+                            <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                        {% endif %}
+                    </th>
+
+                    <th data-action="click->task-table#sort"
+                        {% if app.request.query.get('sort_by') == 'status' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                        class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                        {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                        {{ 'task.list.table_header_status'|trans }}
+                        {% if app.request.query.get('sort_by') == 'status' %}
+                            <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                        {% endif %}
+                    </th>
+
+                    <th data-action="click->task-table#sort"
+                        {% if app.request.query.get('sort_by') == 'laser' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                        class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                        {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                        {{ 'task.list.table_header_laser'|trans }}
+                        {% if app.request.query.get('sort_by') == 'laser' %}
+                            <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                        {% endif %}
+                    </th>
+
+                    <th data-action="click->task-table#sort"
+                        {% if app.request.query.get('sort_by') == 'grid' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                        class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                        {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                        {{ 'task.list.table_header_grid'|trans }}
+                        {% if app.request.query.get('sort_by') == 'grid' %}
+                            <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                        {% endif %}
+                    </th>
+
+                    <th data-action="click->task-table#sort"
+                        {% if app.request.query.get('sort_by') == 'product' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                        class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                        {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                        {{ 'task.list.table_header_product'|trans }}
+                        {% if app.request.query.get('sort_by') == 'product' %}
+                            <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                        {% endif %}
+                    </th>
+
+                    <th data-action="click->task-table#sort"
+                        {% if app.request.query.get('sort_by') == 'ctime' or app.request.query.get('sort_by') is empty %}data-sort-direction="{{ app.request.query.get('sort_direction', 'desc') }}"
+                        class="w-auto whitespace-nowrap h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                        {% else %}class="w-auto whitespace-nowrap h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                        {{ 'task.list.table_header_ctime'|trans }}
+                        {% if app.request.query.get('sort_by') == 'ctime' or app.request.query.get('sort_by') is empty %}
+                            <span class="ml-1">{{ app.request.query.get('sort_direction', 'desc') == 'asc' ? '↑' : '↓' }}</span>
+                        {% endif %}
+                    </th>
+                    <th class="w-16"></th>
+                </tr>
+            </thead>
+            <tbody class="p-2">
+            {% for task in tasks %}
+                <tr class="border-b hover:bg-gray-50 {% if not task_service.isTaskDeletable(task) %}bg-green-50{% endif %}"
+                    data-task-uuid="{{ task.uuid }}">
+                    <td class="p-2">
+                        <div class="w-full relative inline-block">
+                           <button class="{% if not task_service.isTaskDeletable(task) %}opacity-50{% endif %} w-full inline-flex items-center justify-between gap-1 whitespace-nowrap text-sm font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-black-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-800 hover:bg-gray-100 h-9 rounded-t-md px-3 shadow-sm"
+                                    type="button"
+                                    data-action="click->task-table#toggleDropdown"
+                                    data-task-id="{{ task.uuid }}">
+                               {% set taskIsPlotter = task.gridId.laserId and task.gridId.laserId.type.value == 'plotter' %}
+                               {{ taskIsPlotter ? 'task.list.action.download_print'|trans : 'task.list.action.download'|trans }}
+                               <svg id="Ebene_1" data-name="Ebene 1"
+                                    class="h-4 w-4"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 9.35 9.35"
+                                    fill="none"
+                                    stroke="#000"
+                                    stroke-miterlimit="10"
+                                    stroke-width="0.8">
+                                   <path d="M8.02,4.72l.48.48v2.5l-.48.48H1.33l-.48-.48v-2.5l.48-.48"/>
+                                   <line x1="4.68" y1=".93" x2="4.68" y2="5.86"/>
+                                   <path d="M6.69,4.4l-1.73,1.73h-.63l-1.79-1.79"/>
+                               </svg>
+                           </button>
+
+
+                            <div id="dropdown-{{ task.uuid }}"
+                                 data-task-id="{{ task.uuid }}"
+                                 data-task-table-target="dropdown"
+                                 class="hidden w-full right-0 bg-white border border-gray-300 rounded-b-md shadow-md">
+
+                                <a class="flex items-center px-3 py-2 gap-1 border-b text-sm text-gray-700 hover:bg-gray-100 bg-gray-50 opacity-65 hover:underline"
+                                   href="#"
+                                   data-action="click->task-list#downloadPreview"
+                                   data-task-uuid="{{ task.uuid }}">
+                                    <svg id="Ebene_1" data-name="Ebene 1"
+                                         class="h-4 w-4"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 9.35 9.35"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-miterlimit="10"
+                                         stroke-width="0.8">
+                                        <path d="M8.02,8.5H1.33l-.48-.48V1.33l.48-.48h6.69l.48.48v6.69l-.48.48Z"/>
+                                        <g>
+                                            <rect x="4.61" y="4.32" width="0.13" height="2.34"
+                                                  transform="translate(9.35 10.97) rotate(180)"/>
+                                            <rect x="4.61" y="2.7"  width="0.13" height="0.24"
+                                                  transform="translate(9.35 5.64) rotate(180)"/>
+                                        </g>
+                                    </svg>
+                                    {{ 'task.list.action.downloadPreview'|trans }}
+                                </a>
+
+                                <a class="flex items-center px-3 py-2 gap-1 border-b text-sm text-gray-700 hover:bg-gray-100 font-bold hover:underline"
+                                   href="#"
+                                   data-action="click->task-list#downloadAll"
+                                   data-task-uuid="{{ task.uuid }}">
+                                    <svg id="Ebene_1" data-name="Ebene 1"
+                                         class="h-4 w-4"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 9.35 9.35"
+                                         fill="none"
+                                         stroke="#000"
+                                         stroke-miterlimit="10"
+                                         stroke-width="0.8">
+                                        <path d="M8.02,4.72l.48.48v2.5l-.48.48H1.33l-.48-.48v-2.5l.48-.48"/>
+                                        <line x1="4.68" y1=".93" x2="4.68" y2="5.86"/>
+                                        <path d="M6.69,4.4l-1.73,1.73h-.63l-1.79-1.79"/>
+                                    </svg>
+                                    {{ taskIsPlotter ? 'task.list.action.download_all_pages_print'|trans : 'task.list.action.download_all_pages'|trans }}
+                                </a>
+
+                                <a class="flex items-center px-3 py-2 gap-1 text-sm text-gray-700 hover:bg-gray-100 hover:underline {% if task.gridId.laserId.manufacturer != 'epilog' %}border-b{% endif %}"
+                                   href="#"
+                                   data-action="click->task-list#downloadDocketPdf"
+                                   data-task-uuid="{{ task.uuid }}">
+                                    <svg id="Ebene_1" data-name="Ebene 1"
+                                         class="h-4 w-4"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 9.35 9.35"
+                                         fill="none"
+                                         stroke="#000"
+                                         stroke-miterlimit="10"
+                                         stroke-width="0.8">
+                                        <path d="M8.02,4.72l.48.48v2.5l-.48.48H1.33l-.48-.48v-2.5l.48-.48"/>
+                                        <line x1="4.68" y1=".93" x2="4.68" y2="5.86"/>
+                                        <path d="M6.69,4.4l-1.73,1.73h-.63l-1.79-1.79"/>
+                                    </svg>
+                                    {{ 'task.list.action.docketPdf'|trans }}
+                                </a>
+
+                                {# An Laser senden - nur für Epilog Laser #}
+                                {% if task.gridId.laserId.manufacturer == 'epilog' %}
+                                    {# Check if IP and model are configured #}
+                                    {% if task.gridId.laserId.ipAddress and task.gridId.laserId.model %}
+                                        {# Determine number of sides #}
+                                        {% set maxSides = 1 %}
+                                        {% for orderPosition in task.orderPositions %}
+                                            {% if orderPosition.productId and orderPosition.productId.sides > maxSides %}
+                                                {% set maxSides = orderPosition.productId.sides %}
+                                            {% endif %}
+                                        {% endfor %}
+
+                                        {# If only one side, show simple "Send to Laser" #}
+                                        {% if maxSides == 1 %}
+                                            <a class="flex items-center px-3 py-2 gap-1 text-sm text-orange-600 hover:bg-orange-50 hover:underline"
+                                               href="#"
+                                               data-action="click->task-list#sendToLaser"
+                                               data-task-uuid="{{ task.uuid }}"
+                                               data-side="1">
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor"
+                                                     viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                          stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                                </svg>
+                                                {{ 'task.show.send_to_laser'|trans({}, 'task') }}
+                                            </a>
+                                        {% else %}
+                                            {# Multiple sides - show individual side options #}
+                                            {% for side in 1..maxSides %}
+                                                <a class="flex items-center px-3 py-2 gap-1 text-sm text-orange-600 hover:bg-orange-50 hover:underline border-b"
+                                                   href="#"
+                                                   data-action="click->task-list#sendToLaser"
+                                                   data-task-uuid="{{ task.uuid }}"
+                                                   data-side="{{ side }}">
+                                                    <svg class="h-4 w-4" fill="none" stroke="currentColor"
+                                                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                              stroke-width="2"
+                                                              d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                                    </svg>
+                                                    {{ 'task.show.send_side_to_laser'|trans({'%side%': side}, 'task') }}
+                                                </a>
+                                            {% endfor %}
+
+                                            {# All sides option for multiple sides #}
+                                            <a class="flex items-center px-3 py-2 gap-1 text-sm text-orange-600 hover:bg-orange-50 hover:underline"
+                                               href="#"
+                                               data-action="click->task-list#sendToLaser"
+                                               data-task-uuid="{{ task.uuid }}"
+                                               data-side="all">
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor"
+                                                     viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                          stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                                </svg>
+                                                {{ 'task.show.send_all_sides_to_laser'|trans({}, 'task') }}
+                                            </a>
+                                        {% endif %}
+                                    {% else %}
+                                        <div class="px-3 py-2 text-sm text-yellow-600 bg-yellow-50 border-t border-yellow-200">
+                                            <p class="mb-1 font-medium">{{ 'task.show.laser_config_incomplete'|trans({}, 'task') }}</p>
+                                            <a href="{{ path('app_laser_edit', {uuid: task.gridId.laserId.uuid}) }}"
+                                               class="text-yellow-700 underline hover:text-yellow-800 text-xs">
+                                                {{ 'task.show.configure_laser'|trans({}, 'task') }}
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-4 py-2 align-middle">
+                        {% if task.taskNumber %}
+                            <span class="font-semibold text-gray-900">{{ task.taskNumber }}</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="px-4 py-2 align-middle">
+                        {% set status_class_map = {
+                            'transferred': 'inline-flex items-center rounded-md border border-green-600 bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset',
+                            'processed': 'inline-flex items-center rounded-md border border-green-600 bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset',
+                            'partiallyprocessed': 'inline-flex items-center rounded-md bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 ring-1 ring-yellow-600/20 ring-inset'
+                        } %}
+
+                        {% set status_key = task.status.value|lower %}
+                        {% set status_text = ('task.status.' ~ task.status.value)|trans({}, 'task') %}
+                        {% set status_class = status_class_map[status_key] ?? 'inline-flex items-center rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-gray-800 ring-1 ring-red-400/20 ring-inset' %}
+
+                        <span class="{{ status_class }} text-nowrap task-status">{{ status_text }}</span>
+                    </td>
+
+                    <td class="px-4 py-2 align-middle wrap-anywhere">
+                        {{ task.gridId.laserId.name }}
+                    </td>
+
+                    <td class="px-4 py-2 align-middle wrap-anywhere">
+                        {{ task.getGridId().name }}
+                    </td>
+
+                    <td class="px-4 py-2 align-middle wrap-anywhere">
+                        {% set displayedProducts = [] %}
+                        {% for orderPosition in task.getOrderPositions() %}
+                            {% set product = orderPosition.getProductId() %}
+                            {% if product and product.getName() not in displayedProducts %}
+                                {{ product.getName() }}
+                                {% set displayedProducts = displayedProducts|merge([product.getName()]) %}
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+
+                    <td class="w-auto whitespace-nowrap px-4 py-2 align-middle">
+                        <span
+                                data-controller="timezone-dates"
+                                data-timezone-dates-timezone-value="{{ app.user.effectiveTimezone }}"
+                                data-timezone-dates-country-value="{{ app.user.billingCountry }}"
+                                data-timezone-dates-locale-value="{{ app.request.locale }}"
+                                data-timezone-dates-timestamp-value="{{ task.ctime ? task.ctime|format_timestamp : '' }}">
+						</span>
+                    </td>
+                    <td class="px-4 py-2">
+                        {{ include('task/_delete_form.html.twig') }}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="p-4">
+                        <div class="flex items-center justify-center">
+                        <svg id="Ebene_1" data-name="Ebene 1" class="h-5 w-5 text-red-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+                            <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                            <g>
+                                <rect x="4.61" y="2.7" width="0.13" height="2.34"></rect>
+                                <rect x="4.61" y="6.42" width="0.13" height="0.24"></rect>
+                            </g>
+                        </svg>
+                        <h3 class="ms-1 text-xl font-semibold">{{ 'task.list.no_results'|trans }}</h3>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if total_items > 25 %}
+
+        <div class="mt-6 space-y-4 flex justify-between items-center">
+
+        <form method="get" action="{{ path('app_task_index') }}" class="flex gap-4">
+            <!-- Preserve other filters -->
+            {% if app.request.query.get('status') %}
+                <input type="hidden" name="status" value="{{ app.request.query.get('status') }}">
+            {% endif %}
+            {% if app.request.query.get('laser') %}
+                <input type="hidden" name="laser" value="{{ app.request.query.get('laser') }}">
+            {% endif %}
+            {% if app.request.query.get('search') %}
+                <input type="hidden" name="search" value="{{ app.request.query.get('search') }}">
+            {% endif %}
+            {% if app.request.query.get('sort_by') %}
+                <input type="hidden" name="sort_by" value="{{ app.request.query.get('sort_by') }}">
+            {% endif %}
+            {% if app.request.query.get('sort_direction') %}
+                <input type="hidden" name="sort_direction" value="{{ app.request.query.get('sort_direction') }}">
+            {% endif %}
+            
+            <select onchange="this.form.submit()" name="limit" class="bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                {% for allowed_limit in allowed_limits %}
+                    <option value="{{ allowed_limit }}" {% if limit == allowed_limit %}selected{% endif %}>{{ allowed_limit }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <!-- Pagination Info -->
+        <div class="text-sm text-gray-700 text-center mt-0">
+            {{ 'task.list.pagination_showing'|trans }} {{ start_item }} {{ 'task.list.pagination_to'|trans }} {{ end_item }} {{ 'task.list.pagination_of'|trans }} {{ total_items }} {{ 'task.list.pagination_entries'|trans }}
+        </div>
+
+        {% if total_pages > 1 %}
+            <!-- Main Pagination Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-0">
+
+
+                <!-- First Page -->
+                {% if current_page > 1 %}
+                    <a href="{{ path('app_task_index', app.request.query.all|merge({page: 1})) }}"
+                       class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        &laquo; {{ 'task.list.pagination_first'|trans }}
+                    </a>
+                {% endif %}
+
+                <!-- Previous Page -->
+                {% if current_page > 1 %}
+                    <a href="{{ path('app_task_index', app.request.query.all|merge({page: current_page - 1})) }}"
+                       class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        &larr; {{ 'task.list.pagination_previous'|trans }}
+                    </a>
+                {% endif %}
+
+                <!-- Page Numbers -->
+                {% for page_num in pagination_range %}
+                    {% if page_num == '...' %}
+                        <span class="px-3 py-2 text-sm text-gray-500">...</span>
+                    {% elseif page_num == current_page %}
+                        <span class="px-3 py-2 text-sm bg-black text-white border border-black rounded-md">
+							{{ page_num }}
+						</span>
+                    {% else %}
+                        <a href="{{ path('app_task_index', app.request.query.all|merge({page: page_num})) }}"
+                           class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {{ page_num }}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+
+                <!-- Next Page -->
+                {% if current_page < total_pages %}
+                    <a href="{{ path('app_task_index', app.request.query.all|merge({page: current_page + 1})) }}"
+                       class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        {{ 'task.list.pagination_next'|trans }} &rarr;
+                    </a>
+                {% endif %}
+
+                <!-- Last Page -->
+                {% if current_page < total_pages %}
+                    <a href="{{ path('app_task_index', app.request.query.all|merge({page: total_pages})) }}"
+                       class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        {{ 'task.list.pagination_last'|trans }} &raquo;
+                    </a>
+                {% endif %}
+            </div>
+
+        {% endif %}
+
+
+
+
+
+    </div>
+
+    {% endif %}
+
+
+
+
+
+
+
+    {% include '_partials/explanation_toggle.html.twig' with {
+        title: 'explanations.task.title',
+        text: 'explanations.task.text'
+    } %}
+
+
+
+
+
+{% endblock %}

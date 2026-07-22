@@ -1,0 +1,60 @@
+onboarding:
+  heading: "¿Cansado de la demo? Conecte sus propias tiendas o CRM a SHOP2LASER."
+  integration_notice: "Actualmente, las integraciones con <strong>Amazon, Shopware, Shopify, Etsy y otros canales</strong> no pueden configurarse directamente."
+  contact_us: "Contáctenos mediante el formulario tan pronto como desee conectar una de estas plataformas u otro sistema — comenzaremos juntos con una <strong>Sesión de Inicio Rápido</strong>."
+  connection_fee: "La <strong>tarifa única de conexión</strong> para sus tiendas o sistemas se determina individualmente. Normalmente oscila entre 50 € y 500 €, dependiendo de:"
+  connection_fee_point_1: "cuántos canales desea conectar en paralelo, y"
+  connection_fee_point_2: "qué desafíos y requisitos técnicos existen de su parte."
+  ready_prompt: "¿Listo para comenzar? Utilice el formulario de incorporación a continuación para proporcionarnos la información necesaria:"
+  connected_success: "Conectado con éxito."
+  notsure: "¿No está seguro si SHOP2LASER es adecuado para usted?"
+  book_demo: "Agendar demo"
+  book_demo_url: "https://example.com/en/book-a-demo"
+
+  form:
+    heading: "Cuéntenos más sobre la configuración de su sistema"
+    manage_connection: "Configuración"
+    channels:
+      label: "¿Qué canales de tienda desea conectar? *"
+      none:
+        label: "No, no tenemos ninguno."
+      other:
+        label: "Otro"
+        placeholder: "Por favor especifique"
+    crms:
+      label: "¿Qué sistemas ERP utiliza? *"
+      none:
+        label: "No, no tenemos ninguno."
+      other:
+        label: "Otro"
+        placeholder: "Por favor especifique"
+    monthly_products:
+      label: "¿Cuántos productos graba con láser al mes?"
+      checkbox_label: "Grabamos más de 500 productos al mes"
+    email:
+      label: "Su correo electrónico"
+    submit: "Enviar solicitud y comenzar incorporación"
+    success: "Su solicitud ha sido enviada con éxito. Nos pondremos en contacto con usted en breve."
+    error:
+      invalid_token: "Token de seguridad inválido. Por favor intente de nuevo."
+      not_demo_account: "Esta función solo está disponible para cuentas demo."
+      invalid_email: "Por favor ingrese un correo electrónico válido."
+      send_failed: "Ocurrió un error al enviar el correo. Por favor, inténtelo de nuevo más tarde."
+      channels_required: "Por favor seleccione al menos un canal de tienda."
+      crms_required: "Por favor seleccione al menos un sistema ERP."
+
+  email:
+    subject: "Nueva solicitud de incorporación"
+    tagline: "Automatización profesional de grabado láser"
+    heading: "Nueva solicitud de incorporación"
+    intro: "Se ha enviado una nueva solicitud de incorporación para integración de tienda/CRM."
+    user_info: "Información del usuario"
+    email: "Correo electrónico"
+    company: "Empresa"
+    contact_email: "Correo electrónico de contacto"
+    channels: "Canales de tienda deseados"
+    crms: "Sistemas ERP utilizados"
+    monthly_products: "Cantidad mensual de productos"
+    other: "Otro"
+    next_steps: "Próximos pasos"
+    next_steps_text: "Por favor contacte al cliente para una Sesión de Inicio Rápido y discuta los detalles de la integración."

@@ -1,0 +1,25 @@
+{% trans_default_domain 'security' %}
+
+<!--NAVIGATION Twig-Block-->
+<nav>
+	<div class="w-full max-w-7xl mx-auto flex flex-wrap content-center items-center justify-center md:justify-between mx-auto px-4 py-8">
+        <a href="{{ path('app_landing') }}">
+            <img src="{{ asset(customer_logo()) }}" alt="{{ customer_name() }}" class="h-6 md:h-8">
+		</a>
+		<div id="navbar-default" class="flex justify-center mt-5 md:mt-0">
+			<ul class="flex flex-wrap flex-row items-center justify-center space-x-4 lg:space-x-6">
+				<li>
+					<a href="{{ path('app_login') }}" class="my-3 px-3 py-2 inline-block border border-black rounded-full font-medium hover:bg-blue-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all">
+						{{ 'security.landing.nav.login'|trans|raw }}
+					</a>
+				</li>
+				<li>
+                    <a href="{{ path('app_register') }}"
+					   class="btn-bg my-3 inline-block px-4 py-2 bg-blue-700 text-white rounded-full font-medium hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all">
+                        {{ 'security.landing.nav.register'|trans|raw }}
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</nav>

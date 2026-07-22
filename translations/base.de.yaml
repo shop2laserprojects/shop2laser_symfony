@@ -1,0 +1,31 @@
+base:
+  delete:
+    confirm_message: 'Sind Sie sicher, dass Sie die Laserdaten löschen möchten?'
+    button: 'Löschen'
+    disabled_tooltip: 'Wird nach Ablauf der festgelegten Zeit automatisch gelöscht.'
+  language:
+    english: Englisch
+    german: Deutsch
+  modal:
+    logout:
+      title: Abmelden
+      message: Sind Sie sicher, dass Sie sich abmelden möchten?
+      cancel: Abbrechen
+      confirm: Abmelden
+  button:
+    back: 'Zurück'
+    save: 'Speichern und schließen'
+    cancel: 'Abbrechen'
+  table:
+    actions: 'Aktionen'
+    no_results: 'Keine Ergebnisse gefunden'
+  form:
+    submit: 'Absenden'
+    reset: 'Zurücksetzen'
+  error:
+    required: 'Dieses Feld ist erforderlich'
+    invalid: 'Ungültige Eingabe'
+    404:
+      title: 'Seite nicht gefunden'
+      message: 'Die gesuchte Seite existiert nicht oder wurde verschoben.'
+      back_home: 'Zurück zur Startseite'

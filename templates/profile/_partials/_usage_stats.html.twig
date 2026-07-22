@@ -1,0 +1,27 @@
+{% trans_default_domain 'pricing' %}
+
+<!-- Usage Stats Section -->
+{% if subscription) %}
+    <div class="bg-white shadow rounded-lg mb-6 p-6">
+        <h2 class="text-xl font-semibold mb-4">
+            {{ 'subscription.engravings_usage_current_period'|trans }}
+        </h2>
+
+        <div class="mb-6">
+            {% set engravingsLimit = subscription.plan.getEngravingsLimit() %}
+            {% if engravingsLimit == -1 %}
+                <p class="font-medium">{{ currentPeriodUsage|default(0) }} {{ 'subscription.engravings_used'|trans }}</p>
+                <div class="w-full bg-gray-200 rounded-full h-5 mt-2">
+                    <div class="bg-blue-600 h-5 rounded-full" style="width: 100%"></div>
+                </div>
+            {% else %}
+                {% set percentage = (currentPeriodUsage|default(0) / engravingsLimit * 100)|round %}
+                <p class="text-gray-600">{{ percentage }}% {{ 'subscription.engravings_used'|trans }}</p>
+                <p class="font-medium">{{ currentPeriodUsage|default(0) }} / {{ engravingsLimit }}</p>
+                <div class="w-full bg-gray-200 rounded-full h-5 mt-2">
+                    <div class="bg-blue-600 h-5 rounded-full" style="width: {{ percentage }}%"></div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}

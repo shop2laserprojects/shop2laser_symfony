@@ -1,0 +1,14 @@
+<svg id="Ebene_1" data-name="Ebene 1"
+     class="h-4 w-4"
+     xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 9.35 9.35"
+     fill="none"
+     stroke="currentColor"
+     stroke-miterlimit="10"
+     stroke-width="0.8">
+  <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"/>
+  <g>
+    <rect x="4.61" y="2.7" width="0.13" height="2.34"/>
+    <rect x="4.61" y="6.42" width="0.13" height="0.24"/>
+  </g>
+</svg>

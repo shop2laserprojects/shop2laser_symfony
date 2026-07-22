@@ -1,0 +1,31 @@
+base:
+  delete:
+    confirm_message: 'Are you sure you want to delete the Laser Job?'
+    button: 'Delete'
+    disabled_tooltip: 'Will be automatically deleted after the set time.'
+  language:
+    english: English
+    german: German
+  modal:
+    logout:
+      title: Logout
+      message: Are you sure you want to logout?
+      cancel: Cancel
+      confirm: Logout
+  button:
+    back: 'Back'
+    save: 'Save and Close'
+    cancel: 'Cancel'
+  table:
+    actions: 'Actions'
+    no_results: 'No results found'
+  form:
+    submit: 'Submit'
+    reset: 'Reset'
+  error:
+    required: 'This field is required'
+    invalid: 'Invalid input'
+    404:
+      title: 'Page Not Found'
+      message: 'The page you are looking for does not exist or has been moved.'
+      back_home: 'Back to Home'

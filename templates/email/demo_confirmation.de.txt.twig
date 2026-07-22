@@ -1,0 +1,28 @@
+Vielen Dank für Ihre Demo-Anfrage!
+
+Hallo {{ data.firstName }} {{ data.lastName }},
+
+vielen Dank für Ihr Interesse an SHOP2LASER. Wir haben Ihre Demo-Anfrage erhalten und werden uns innerhalb von 24 Stunden bei Ihnen melden.
+
+Ihre Angaben im Überblick:
+- Unternehmen: {{ data.company }}
+- E-Mail: {{ data.email }}
+{% if data.phone %}- Telefon: {{ data.phone }}{% endif %}
+
+Was passiert als Nächstes?
+Unser Team wird sich mit Ihnen in Verbindung setzen, um:
+- Einen passenden Termin für Ihre persönliche Demo zu vereinbaren
+- Ihre spezifischen Anforderungen zu besprechen
+- Alle Ihre Fragen zu beantworten
+
+Haben Sie Fragen?
+In der Zwischenzeit können Sie gerne unsere Website besuchen und mehr über SHOP2LASER erfahren: https://example.com
+
+Bei Fragen stehen wir Ihnen jederzeit zur Verfügung unter info@example.com.
+
+Mit freundlichen Grüßen
+Ihr SHOP2LASER Team
+
+---
+Diese E-Mail wurde automatisch generiert.
+© {{ "now"|date("Y") }} SHOP2LASER

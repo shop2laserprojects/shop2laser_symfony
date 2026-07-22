@@ -1,0 +1,28 @@
+¡Gracias por su solicitud de demostración!
+
+Hola {{ data.firstName }} {{ data.lastName }},
+
+Gracias por su interés en SHOP2LASER. Hemos recibido su solicitud de demostración y nos pondremos en contacto con usted en un plazo de 24 horas.
+
+Resumen de su información:
+- Empresa: {{ data.company }}
+- Correo electrónico: {{ data.email }}
+{% if data.phone %}- Teléfono: {{ data.phone }}{% endif %}
+
+¿Qué sigue?
+Nuestro equipo se pondrá en contacto para:
+- Programar un horario adecuado para su demo personalizada
+- Discutir sus requisitos específicos
+- Responder a todas sus preguntas
+
+¿Tiene preguntas?
+Mientras tanto, siéntase libre de visitar nuestro sitio web y conocer más sobre SHOP2LASER: https://example.com
+
+Si tiene alguna pregunta, siempre estamos disponibles en info@example.com.
+
+Saludos cordiales  
+Su equipo de SHOP2LASER
+
+---
+Este correo electrónico fue generado automáticamente.  
+© {{ "now"|date("Y") }} SHOP2LASER

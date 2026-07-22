@@ -1,0 +1,116 @@
+impress:
+  login_heading: "Inicio de sesión"
+  title: "Aviso Legal"
+  back: "Volver"
+  label_tmg: "Información según § 5 TMG:"
+  provider_heading: "Proveedor y responsable de contenido según § 55 párr. 2 RStV"
+  address_example: |
+    EXAMPLE
+    Directores Gerentes: Max Mustermann
+    Musterstraße 1
+    12345 Musterstadt
+    Alemania
+
+  contact_heading: "Contacto"
+  phone_label: "Teléfono:"
+  mail_label: "Correo electrónico:"
+  mailto_text: "&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;"
+  website_label: "Sitio web:"
+  website_link_text: "https://example.com"
+  vat_heading: "ID de IVA"
+  vat_paragraph: "Número de identificación IVA según § 27a de la Ley alemana de IVA: DE000000000"
+  responsible_heading: "Responsable de contenido según § 55 párr. 2 RStV"
+  concept_heading: "Concepto y diseño"
+  eu_dispute_heading: "Resolución de disputas en la UE"
+  eu_dispute_paragraph: "La Comisión Europea ofrece una plataforma para la resolución de disputas en línea (ODR): https://ec.europa.eu/consumers/odr. Nuestra dirección de correo electrónico está en la sección de contacto arriba."
+  disclaimer_heading: "Aviso legal"
+  liability_content_heading: "Responsabilidad por el contenido"
+  liability_content_text_1: "Como proveedor de servicios, somos responsables del contenido propio en estas páginas conforme a § 7 párr. 1 TMG y leyes generales. Según §§ 8 a 10 TMG, no estamos obligados a monitorear información transmitida o almacenada de terceros ni a investigar indicios de actividad ilegal."
+  liability_content_text_2: "Las obligaciones de eliminar o bloquear el uso de información bajo ley general permanecen sin cambio. Sin embargo, la responsabilidad solo es posible desde el momento en que tomamos conocimiento de una infracción concreta. Al tomar conocimiento, eliminaremos este contenido inmediatamente."
+  liability_links_heading: "Responsabilidad por enlaces"
+  liability_links_text_1: "Nuestro sitio contiene enlaces a sitios externos de terceros cuyos contenidos no podemos controlar. Por ello, no aceptamos responsabilidad por dichos contenidos externos. El proveedor u operador correspondiente es siempre responsable de su contenido. Los enlaces fueron revisados por posibles violaciones legales en el momento de enlazarlos. No se reconoció contenido ilegal en ese momento."
+  liability_links_text_2: "La supervisión permanente del contenido de los enlaces no es razonable sin indicios específicos de infracción. Si conocemos infracciones, eliminamos dichos enlaces inmediatamente."
+
+datenschutz:
+  login_heading: "Inicio de sesión"
+  title: "Política de privacidad"
+  back: "Volver"
+  teaser: "La protección de sus datos personales es especialmente importante para nosotros. Procesamos sus datos exclusivamente conforme a disposiciones legales."
+  heading_1: "1. Responsable"
+  text_1: "EXAMPLE<br>Max Mustermann<br>Musterstraße 1<br>12345 Musterstadt<br><a href=\"mailto:&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;\" class=\"text-black underline\">&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;</a>"
+  heading_2: "2. Datos que procesamos"
+  text_2: "Recopilamos y procesamos:<br><br>• Datos de registro (nombre, correo electrónico, contraseña)<br><br>• Datos de uso (horarios de inicio de sesión, conteos de grabados)<br><br>• Datos de pedidos de integraciones de terceros (p. ej., Etsy, Amazon)<br><br>• Información de dispositivos y conexión (IP, navegador)"
+  heading_3: "3. Finalidad del procesamiento"
+  text_3: "Los datos se procesan para:<br><br>• Proveer el servicio<br><br>• Cumplir obligaciones contractuales (Art. 6(1)(b) GDPR)<br><br>• Soporte técnico, mantenimiento y detección de abusos<br><br>• Integraciones API con sistemas externos (a solicitud del usuario)"
+  heading_4: "4. Terceros y transferencias"
+  text_4: "Accedemos a APIs de terceros (p. ej., Etsy, Amazon) solo si el usuario lo configura. Los datos personales recuperados pueden procesarse temporalmente. No compartimos sus datos salvo obligación contractual o legal."
+  heading_5: "5. Encargados del tratamiento"
+  text_5: "Utilizamos proveedores de servicios (p. ej., hosting, IT) como encargados del tratamiento conforme al Art. 28 GDPR. Todos están contractualmente obligados a confidencialidad."
+  heading_6: "6. Conservación de datos"
+  text_6: "Eliminamos datos cuando ya no son necesarios y no están sujetos a obligaciones legales de conservación."
+  heading_7: "7. Derechos de los usuarios"
+  text_7_part1: "Tiene derecho a:<br><br>• Acceso (Art. 15 GDPR)<br><br>• Rectificación (Art. 16 GDPR)<br><br>• Supresión (Art. 17 GDPR)<br><br>• Restricción (Art. 18 GDPR)<br><br>• Portabilidad (Art. 20 GDPR)<br><br>• Oposición (Art. 21 GDPR)"
+  text_7_part2: "Para ejercer estos derechos, contáctenos en <a href=\"mailto:&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;\" class=\"text-black underline\">&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;</a>"
+  heading_8: "8. Proveedor de pagos: Stripe"
+  text_8_part1: "Utilizamos Stripe para procesar pagos. Al realizar un pedido, los datos de pago (número de tarjeta, nombre, dirección de facturación) se transmiten directamente a Stripe. No almacenamos detalles completos de pago."
+  text_8_part2: "El procesamiento se basa en Art. 6(1)(b) GDPR (ejecución contractual) y Art. 6(1)(f) GDPR (interés legítimo en transacciones seguras). Para detalles de manejo de datos de Stripe, visite: <a href=\"https://stripe.com/privacy\" class=\"text-black underline\" target=\"_blank\">https://stripe.com/privacy</a>"
+
+agb:
+  title: "Términos y Condiciones"
+  heading: "Términos y Condiciones"
+  back: "Volver"
+  imprint: "Aviso Legal"
+  privacy_policy: "Política de Privacidad"
+  section_1_title: "Ámbito de aplicación"
+  section_1_content: "Estos Términos y Condiciones se aplican a todos los contratos entre el usuario (en adelante \"Cliente\") y SHOP2LASER (en adelante \"Proveedor\"). Al registrarse, el Cliente acepta estos términos como vinculantes legalmente."
+  section_2_title: "Objeto del contrato"
+  section_2_content: "SHOP2LASER es un servicio de software en la nube para generar archivos SVG para grabado láser, destinado a aplicaciones como Lightburn."
+  section_3_title: "Registro y cuenta de usuario"
+  section_3_content: "El uso del servicio requiere registro. El Cliente se compromete a proporcionar información veraz y a mantener seguras las credenciales de acceso."
+  section_4_title: "Servicios y precios"
+  section_4_content: |
+    <p class="font-semibold mt-4">Plan \"Freelancer\"</p>
+    <ul class="mt-4 space-y-3 text-md text-gray-700">
+    <li class="flex items-center">
+    <span>Una máquina láser (CO₂ o fibra, todos los fabricantes)</span>
+    </li>
+    <li class="flex items-center">
+    <span>100% costes de conexión</span>
+    </li>
+    <li class="flex items-center">
+    <span>Todas las funciones actuales y futuras de S2L</span>
+    </li>
+    <li class="flex items-center">
+    <span>Cada grabado adicional €0,10 netos</span>
+    </li>
+    </ul>
+
+    <p class="font-semibold mt-4">Plan \"Empresas\"</p>
+    <ul class="mt-4 space-y-3 text-md text-gray-700">
+    <li class="flex items-center">
+    <span>Hasta 10 máquinas láser (CO₂ o fibra, todos los fabricantes)</span>
+    </li>
+    <li class="flex items-center">
+    <span>50% de descuento en costes de conexión</span>
+    </li>
+    <li class="flex items-center">
+    <span>Todas las funciones actuales y futuras de S2L</span>
+    </li>
+    <li class="flex items-center">
+    <span>Cada grabado adicional €0,10 netos</span>
+    </li>
+    </ul>
+  section_5_title: "Disponibilidad y exención de responsabilidad"
+  section_5_content: "El Proveedor se esfuerza por garantizar alta disponibilidad de la plataforma pero no garantiza acceso ininterrumpido. No es responsable por daños derivados de interrupciones del servicio, especialmente en integraciones de procesos empresariales. El uso es bajo riesgo del Cliente."
+  section_6_title: "Obligaciones del Cliente"
+  section_6_content: "El Cliente se compromete a usar el servicio legalmente. Está prohibido subir o generar contenido que viole derechos de autor. Incumplimientos pueden resultar en suspensión de cuenta."
+  section_7_title: "Condiciones de pago"
+  section_7_content: "Todos los precios son netos más IVA. La facturación es mensual por adelantado. Uso por encima de límites del plan será cobrado según el nivel respectivo."
+  section_8_title: "Terminación"
+  section_8_content: "Los Clientes pueden cancelar mensualmente. No hay reembolsos por cancelaciones a mitad de mes."
+  section_9_title: "Disposiciones finales"
+  section_9_content: "Se aplica la ley alemana. Jurisdicción para clientes empresariales es la ubicación del Proveedor."
+  section_10_title: "Uso de interfaces / integraciones API"
+  section_10_content: "SHOP2LASER se conecta opcionalmente a sistemas externos como Etsy, Amazon o plataformas propias del Cliente (p. ej., webshop, ERP). El Cliente autoriza a SHOP2LASER a acceder y procesar estos datos (p. ej., información de pedidos) según sea necesario para el servicio.<br><br>El Cliente es responsable de asegurar la conformidad legal de esta transferencia de datos, especialmente respecto a protección de datos y términos de plataformas externas. SHOP2LASER no es responsable por problemas causados por fallos en APIs de terceros, datos incorrectos o pérdidas empresariales por procesamiento automatizado."
+  section_11_title: "Procesamiento de pagos vía Stripe"
+  section_11_content: "Los pagos se procesan a través del proveedor Stripe (Stripe Payments Europe Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublín, Irlanda). Se aplican también los términos y políticas de privacidad de Stripe. SHOP2LASER no almacena detalles completos de tarjetas o cuentas bancarias.<br><br>En caso de contracargos, problemas de pago o sospecha de fraude, nos reservamos el derecho de suspender cuentas hasta resolverlo."

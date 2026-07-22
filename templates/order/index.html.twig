@@ -1,0 +1,387 @@
+{% extends 'order/_layout.html.twig' %}
+{% trans_default_domain 'order' %}
+
+{% block title %}{{ 'order.list.title'|trans }}{% endblock %}
+
+{% block order_content %}
+    <div data-controller="order-import-results" data-order-import-results-translations-value="{{ {
+        'orders_created': 'order_import.results.orders_created'|trans({}, 'order_import'),
+        'orders_updated': 'order_import.results.orders_updated'|trans({}, 'order_import'),
+        'orders_skipped': 'order_import.results.orders_skipped'|trans({}, 'order_import'),
+        'errors': 'order_import.results.errors'|trans({}, 'order_import'),
+        'positions_created': 'order_import.results.positions_created'|trans({}, 'order_import'),
+        'total_processed': 'order_import.results.total_processed'|trans({}, 'order_import')
+    }|json_encode|e('html_attr') }}">
+
+	<div class="flex items-center justify-between mb-4">
+		<h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100">{{ 'order.list.header'|trans }}</h1>
+
+		<div class="flex gap-2">
+			{% if has_running_import or latest_import %}
+				<div class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-2.5">
+					{% if has_running_import %}
+						<div class="flex items-center">
+							<div class="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600 mr-3"></div>
+							<div class="flex gap-2">
+								<h3 class="text-sm font-medium text-blue-800">{{ 'order_import.status.processing'|trans({}, 'order_import') }}</h3>
+								<p class="text-sm text-blue-600">{{ 'order_import.buttons.start_import'|trans({}, 'order_import') }}
+									...</p>
+							</div>
+						</div>
+                    {% elseif latest_import %}
+                        <div class="flex items-center justify-between">
+                            <div class="flex">
+                                <p class="text-sm text-blue-600 me-3">
+                                    {% if latest_import.status == 'completed' %}
+                                        {{ 'order_import.status.completed'|trans({}, 'order_import') }}
+                                        {% if latest_import.completedAt %}
+                                            ({{ latest_import.completedAt|date('d.m.Y H:i') }})
+                                        {% endif %}
+                                        {% if import_details %}
+                                            <br>
+                                            <span class="text-xs text-blue-500">{{ import_details.summary_message }}</span>
+                                        {% endif %}
+                                    {% elseif latest_import.status == 'failed' %}
+                                        {{ 'order_import.status.failed'|trans({}, 'order_import') }}: {{ latest_import.errorMessage }}
+                                    {% endif %}
+                                </p>
+                            </div>
+                            {% if latest_import.status == 'completed' and import_details %}
+                                <button class="text-black hover:text-blue-800 text-sm font-medium"
+                                        data-action="click->order-import-results#showDetails"
+                                        data-details="{{ import_details|json_encode|e('html_attr') }}">
+                                    {{ 'order_import.view_details'|trans({}, 'order_import') }}
+                                </button>
+                            {% endif %}
+                        </div>
+					{% endif %}
+				</div>
+			{% endif %}
+
+			<a href="{{ path('app_order_import_index') }}"
+			   class="inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black {{ has_running_import ? 'opacity-50 cursor-not-allowed' : '' }}"
+					{{ has_running_import ? 'onclick="return false;"' : '' }}>
+			   <span class="block">
+                <svg id="Ebene_1" data-name="Ebene 1" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+                <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                <g>
+                <rect x="4.61" y="2.6" width="0.13" height="4.15"></rect>
+                <rect x="4.61" y="2.6" width="0.13" height="4.15" transform="translate(9.35 0) rotate(90)"></rect>
+                </g>
+                </svg>
+                </span>
+				{{ has_running_import ? ('order_import.status.processing'|trans({}, 'order_import') ~ '...') : ('order_import.nav_button'|trans({}, 'order_import')) }}
+			</a>
+		</div>
+	</div>
+
+	{% for label, messages in app.flashes %}
+		{% for message in messages %}
+			<div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+				{{ message }}
+			</div>
+		{% endfor %}
+	{% endfor %}
+
+	<!-- Main Filters Row -->
+
+	<form method="get" action="{{ path('app_order_index') }}" class="grid grid-cols-1 xl:grid-cols-4 gap-4 mb-4">
+		<div class="xl:col-span-2">
+
+			<input onchange="this.form.submit()" aria-label="{{ 'order.list.aria_label_order_number'|trans }}" type="text" name="search" value="{{ app.request.query.get('search') }}" placeholder="{{ 'order.list.search_placeholder'|trans }}" class="w-full px-3 py-2.5 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+
+		</div>
+
+		<div class="xl:col-span-1">
+
+			<select onchange="this.form.submit()" aria-label="{{ 'order.list.aria_label_status'|trans }}" name="status" class="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+				<option value="">{{ 'order.list.filter_all_statuses'|trans }}</option>
+				{% for status in statuses %}
+					{% set is_selected = (app.request.query.get('status') is not null and app.request.query.get('status') == status.value) or (app.request.query.get('status') is null and status.value == 'toProcess') %}
+					{% set count = status_counts[status.value] ?? 0 %}
+					<option value="{{ status.value }}"
+							{% if is_selected %}selected{% endif %}>{{ status|trans({}, 'order') }} ({{ count }})
+					</option>
+				{% endfor %}
+			</select>
+
+		</div>
+
+		<div class="xl:col-span-1">
+
+			<select onchange="this.form.submit()" aria-label="{{ 'order.list.aria_label_channel'|trans }}" name="channel" class="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+				<option value="">{{ 'order.list.filter_all_channels'|trans }}</option>
+				{% for channel in channels %}
+					<option value="{{ channel }}" {% if app.request.query.get('channel') == channel %}selected{% endif %}>{{ ('order.channels.' ~ channel)|trans }}</option>
+				{% endfor %}
+			</select>
+
+		</div>
+
+
+
+
+	</form>
+
+	<div class="bg-white shop2laserclass rounded-lg shadow overflow-x-auto" data-controller="order-table">
+		<table class="min-w-full table-auto text-sm sortedbydate">
+			<thead class="border-b bg-gray-100 transition-colors p-2">
+			<tr>
+				<th class="h-12 px-4 text-left align-middle font-bold text-gray-500"></th>
+				<th data-action="click->order-table#sort"
+                    {% if app.request.query.get('sort_by') == 'status' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                    class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                    {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                    {{ 'order.list.table_header_status'|trans }}
+                    {% if app.request.query.get('sort_by') == 'status' %}
+                        <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                    {% endif %}
+                </th>
+				<th data-action="click->order-table#sort"
+                    {% if app.request.query.get('sort_by') == 'orderId' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                    class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                    {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                    {{ 'order.list.table_header_id'|trans }}
+                    {% if app.request.query.get('sort_by') == 'orderId' %}
+                        <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                    {% endif %}
+                </th>
+				<!--<th data-action="click->order-table#sort"
+				class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer">{{ 'order.list.table_header_external_reference'|trans }}</th>
+			-->
+				<th data-action="click->order-table#sort"
+                    {% if app.request.query.get('sort_by') == 'firstname' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                    class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                    {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                    {{ 'order.list.table_header_firstname'|trans }}
+                    {% if app.request.query.get('sort_by') == 'firstname' %}
+                        <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                    {% endif %}
+                </th>
+				<th data-action="click->order-table#sort"
+                    {% if app.request.query.get('sort_by') == 'channel' %}data-sort-direction="{{ app.request.query.get('sort_direction', 'asc') }}"
+                    class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                    {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                    {{ 'order.list.table_header_shop'|trans }}
+                    {% if app.request.query.get('sort_by') == 'channel' %}
+                        <span class="ml-1">{{ app.request.query.get('sort_direction', 'asc') == 'asc' ? '↑' : '↓' }}</span>
+                    {% endif %}
+                </th>
+				<th data-action="click->order-table#sort"
+                    {% if app.request.query.get('sort_by') == 'ctime' or app.request.query.get('sort_by') is empty %}data-sort-direction="{{ app.request.query.get('sort_direction', 'desc') }}"
+                    class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer sortedby"
+                    {% else %}class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer"{% endif %}>
+                    {{ 'order.list.table_header_date'|trans }}
+                    {% if app.request.query.get('sort_by') == 'ctime' or app.request.query.get('sort_by') is empty %}
+                        <span class="ml-1">{{ app.request.query.get('sort_direction', 'desc') == 'asc' ? '↑' : '↓' }}</span>
+                    {% endif %}
+                </th>
+			</tr>
+			</thead>
+			<tbody class="p-2" data-controller="group-by-date" data-group-by-date-locale-value="{{ app.request.locale }}">
+			{% for order in orders %}
+				<tr class="border-b hover:bg-gray-50" data-date="{{ order.ctime|format_date_iso }}">
+					<td class="ps-4 py-2">
+						{% if can_manage_orders() %}
+						<a
+						   href="{{ path('app_order_edit', {'uuid': order.uuid}) }}" title="{{ 'order.list.action.edit'|trans }}">
+							<svg id="Ebene_1" data-name="Ebene 1"
+								 class="h-5 w-5"
+								 xmlns="http://www.w3.org/2000/svg"
+								 viewBox="0 0 9.35 9.35"
+								 fill="none"
+								 stroke="#000"
+								 stroke-miterlimit="10"
+								 stroke-width="0.8">
+								<path d="M8.5,4.82v3.2l-.48.48H1.33l-.48-.48V1.33l.48-.48h3.34"/>
+								<path d="M8.23,2.67l-3.51,3.51h-1.54s0,0,0,0v-1.54s3.51-3.51,3.51-3.51h.65s.88.88.88.88v.65Z"/>
+							</svg>
+						</a>
+						{% else %}
+						<div class="opacity-50 cursor-not-allowed" title="{{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }}">
+							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-pen-icon lucide-square-pen text-gray-400"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+						</div>
+						{% endif %}
+					</td>
+					<td class="px-4 py-2">
+						{% set status_class_map = {
+							'processed': 'inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset',
+							'partiallyProcessed': 'inline-flex items-center rounded-md bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 ring-1 ring-yellow-600/20 ring-inset',
+							'skipped': 'inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-800 ring-1 ring-gray/20 ring-inset'
+						} %}
+
+						{% set status_text = ('order.status.' ~ order.status.value)|trans({}, 'order') %}
+						{% set status_class = status_class_map[order.status.value] ?? 'inline-flex items-center rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-red-400/20 ring-inset' %}
+
+						<span class="{{ status_class }} text-nowrap">{{ status_text }}</span>
+					</td>
+					<td class="px-4 py-2 text-gray-500">{{ order.orderId }}</td>
+					<!--
+					<td class="px-4 py-2 text-gray-500">
+						{% if order.externalReference %}
+							{{ order.externalReference }}
+						{% endif %}
+					</td>
+					-->
+					<td class="px-4 py-2">{{ order.firstname }} {{ order.lastname }}</td>
+
+					<td class="px-4 py-2">
+						{% set channel_class_map = {
+							'amazon': 'channel amazon',
+							'amazon_demo': 'channel amazon',
+							'ebay': 'channel ebay',
+							'ebay_demo': 'channel ebay',
+							'shopify': 'channel shopify',
+							'shopify_demo': 'channel shopify',
+							'etsy': 'channel etsy',
+							'etsy_demo': 'channel etsy',
+							'jtl_demo':'channel jtl',
+							'sap_demo': 'channel sap',
+							'billbee_demo': 'channel bill',
+							'shopware_demo':'channel sw',
+							'woocommerce_demo': 'channel woo',
+						} %}
+						{% set channel_class = channel_class_map[order.channel] ?? 'inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-800 ring-1 ring-gray-400/20 ring-inset' %}
+						<span class="{{ channel_class }}">{{ ('order.channels.' ~ order.channel)|trans }}</span>
+					</td>
+					<td class="px-4 py-2">
+						<span
+								data-controller="timezone-dates"
+								data-timezone-dates-timezone-value="{{ app.user.effectiveTimezone }}"
+								data-timezone-dates-country-value="{{ app.user.billingCountry }}"
+								data-timezone-dates-locale-value="{{ app.request.locale }}"
+								data-timezone-dates-timestamp-value="{{ order.ctime|format_timestamp }}">
+						</span>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="8" class="p-2 text-center">{{ 'order.list.no_results'|trans }}</td>
+				</tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+
+
+	{% if total_items > 25 %}
+
+	<!-- Enhanced Pagination -->
+	<div class="mt-6 space-y-4 flex justify-between items-center">
+
+        <form method="get" action="{{ path('app_order_index') }}" class="flex gap-4">
+            <!-- Preserve all current query parameters -->
+            {% if app.request.query.get('search') %}
+                <input type="hidden" name="search" value="{{ app.request.query.get('search') }}">
+            {% endif %}
+            {% if app.request.query.get('status') %}
+                <input type="hidden" name="status" value="{{ app.request.query.get('status') }}">
+            {% endif %}
+            {% if app.request.query.get('channel') %}
+                <input type="hidden" name="channel" value="{{ app.request.query.get('channel') }}">
+            {% endif %}
+            {% if app.request.query.get('sort_by') %}
+                <input type="hidden" name="sort_by" value="{{ app.request.query.get('sort_by') }}">
+            {% endif %}
+            {% if app.request.query.get('sort_direction') %}
+                <input type="hidden" name="sort_direction" value="{{ app.request.query.get('sort_direction') }}">
+            {% endif %}
+
+            <select onchange="this.form.submit()" name="limit"
+                    class="bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                {% for allowed_limit in allowed_limits %}
+                    <option value="{{ allowed_limit }}"
+                            {% if limit == allowed_limit %}selected{% endif %}>{{ allowed_limit }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+		<!-- Pagination Info -->
+		<div class="text-sm text-gray-700 text-center mt-0">
+			{{ 'order.list.pagination_showing'|trans }} {{ start_item }} {{ 'order.list.pagination_to'|trans }} {{ end_item }} {{ 'order.list.pagination_of'|trans }} {{ total_items }} {{ 'order.list.pagination_entries'|trans }}
+		</div>
+
+		{% if total_pages > 1 %}
+			<!-- Main Pagination Controls -->
+			<div class="flex flex-wrap items-center justify-center gap-2 mt-0">
+				<!-- First Page -->
+				{% if current_page > 1 %}
+					<a href="{{ path('app_order_index', app.request.query.all|merge({page: 1})) }}"
+					   class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+						&laquo; {{ 'order.list.pagination_first'|trans }}
+					</a>
+				{% endif %}
+
+				<!-- Previous Page -->
+				{% if current_page > 1 %}
+					<a href="{{ path('app_order_index', app.request.query.all|merge({page: current_page - 1})) }}"
+					   class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+						&larr; {{ 'order.list.pagination_previous'|trans }}
+					</a>
+				{% endif %}
+
+				<!-- Page Numbers -->
+				{% for page_num in pagination_range %}
+					{% if page_num == '...' %}
+						<span class="px-3 py-2 text-sm text-gray-500">...</span>
+					{% elseif page_num == current_page %}
+						<span class="px-3 py-2 text-sm bg-black text-white border border-black rounded-md">
+							{{ page_num }}
+						</span>
+					{% else %}
+						<a href="{{ path('app_order_index', app.request.query.all|merge({page: page_num})) }}"
+						   class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+							{{ page_num }}
+						</a>
+					{% endif %}
+				{% endfor %}
+
+				<!-- Next Page -->
+				{% if current_page < total_pages %}
+					<a href="{{ path('app_order_index', app.request.query.all|merge({page: current_page + 1})) }}"
+					   class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+						{{ 'order.list.pagination_next'|trans }} &rarr;
+					</a>
+				{% endif %}
+
+				<!-- Last Page -->
+				{% if current_page < total_pages %}
+					<a href="{{ path('app_order_index', app.request.query.all|merge({page: total_pages})) }}"
+					   class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+						{{ 'order.list.pagination_last'|trans }} &raquo;
+					</a>
+				{% endif %}
+			</div>
+
+		{% endif %}
+	</div>
+
+	{% endif %}
+
+
+	{% include '_partials/explanation_toggle.html.twig' with {
+		title: 'explanations.order.title',
+		text: 'explanations.order.text'
+	} %}
+
+        <!-- Import Results Modal -->
+        <div id="order-import-details-modal"
+             class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-scroll h-full w-full hidden z-50"
+             data-order-import-results-target="modal">
+            <div class="relative top-20 mx-auto p-5 w-2/3 max-w-2xl shadow-sm rounded-md bg-white">
+                <div>
+                    <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ 'order_import.results.details_title'|trans({}, 'order_import') }}</h2>
+                    <div data-order-import-results-target="content"></div>
+                    <div class="flex justify-end mt-6">
+                        <button type="button"
+                                class="w-full flex text-center justify-center gap-2 px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+                                data-action="click->order-import-results#closeModal">
+                            <span>{{ 'order_import.buttons.close'|trans({}, 'order_import') }}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}

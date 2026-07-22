@@ -1,0 +1,16 @@
+Nueva Solicitud de Demo
+=======================
+
+Se ha enviado una nueva solicitud de demo a través del formulario del sitio web:
+
+Nombre: {{ data.firstName }} {{ data.lastName }}
+Email: {{ data.email }}
+{% if data.phone %}Teléfono: {{ data.phone }}{% endif %}
+Empresa: {{ data.company }}
+Tamaño de la Empresa: {{ data.companySize }}
+{% if data.message %}
+Mensaje:
+{{ data.message }}
+{% endif %}
+
+Fecha/Hora: {{ "now"|format_datetime_intl }}

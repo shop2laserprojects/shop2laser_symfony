@@ -1,0 +1,316 @@
+{% trans_default_domain 'laser' %}
+
+{{ form_start(form) }}
+<div data-controller="laser" 
+     data-laser-manufacturers-value="{{ manufacturers|json_encode|e('html_attr') }}"
+     data-laser-logos-value="{{ {
+         'omtech': asset('img/laser-manufacturers/omtech.svg'),
+         'epilog': asset('img/laser-manufacturers/epilog.svg'),
+         'xtool': asset('img/laser-manufacturers/xtool.svg'),
+         'glowforge': asset('img/laser-manufacturers/glowforge.svg'),
+         'trotec': asset('img/laser-manufacturers/trotec.svg'),
+         'universal-laser': asset('img/laser-manufacturers/universal-laser.svg'),
+         'boss-laser': asset('img/laser-manufacturers/boss-laser.svg'),
+         'thunder-laser': asset('img/laser-manufacturers/thunder-laser.svg'),
+         'mimaki-plotter': asset('img/laser-manufacturers/mimaki.svg')
+     }|json_encode|e('html_attr') }}">
+    <!-- Type field (full width) -->
+    <div class="mb-4">
+        {{ form_label(form.type, 'laser.form.type'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+        {{ form_widget(form.type, {
+            'attr': {
+                'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                'data-laser-target': 'typeSelect',
+                'data-action': 'change->laser#typeChanged',
+            }
+        }) }}
+        {{ form_errors(form.type) }}
+    </div>
+
+    <!-- Name field (full width) -->
+    <div class="mb-4">
+        {{ form_label(form.name, 'laser.form.name'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+        {{ form_widget(form.name, {
+            'attr': {
+                'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                'data-laser-target': 'nameField',
+                'maxlength': '33'
+            } | merge(laser.uuid is null ? {'data-action': 'input->laser#updateExportFolder'} : {})
+        }) }}
+        {{ form_errors(form.name) }}
+    </div>
+
+    {% if laser.grids|length > 0 %}
+    <div class="flex flex-wrap items-center align-center gap-1 bg-orange-100 text-orange-800 p-4 rounded-lg mt-6 mb-3" id="error-size" data-unit-converter-target="error">
+        <svg id="Ebene_1" data-name="Ebene 1" class="h-4 w-4 text-orange-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+            <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+            <g>
+                <rect x="4.61" y="2.7" width="0.13" height="2.34"></rect>
+                <rect x="4.61" y="6.42" width="0.13" height="0.24"></rect>
+            </g>
+        </svg>
+        {{ 'laser.form.islinked'|trans }}
+    </div>
+    {% endif %}
+
+
+    <!-- Manufacturer and Model Selection (nur für Laser) -->
+    <div class="grid grid-cols-2 gap-4 mb-4" data-laser-target="laserOnlyFields">
+        <!-- Manufacturer Selection -->
+        <div class="{% if laser.grids|length > 0 %}opacity-50{% endif %}">
+            {{ form_label(form.manufacturer, 'laser.form.manufacturer'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            <div class="flex items-center gap-2">
+                {{ form_widget(form.manufacturer, {
+                    'readonly': laser.grids|length > 0,
+                    'attr': {
+                        'class': 'flex-1 bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500' ~ (laser.grids|length > 0 ? ' pointer-events-none select-none cursor-not-allowed' : ''),
+                        'data-laser-target': 'manufacturerSelect',
+                        'data-action': 'change->laser#manufacturerChanged',
+                    }
+                }) }}
+                <div class="hidden">
+                    <div id="manufacturer-logo" class="w-8 h-8 flex-shrink-0" data-laser-target="manufacturerLogo" style="display: none;">
+                        <img class="w-full h-full object-contain" alt="">
+                    </div>
+                </div>
+            </div>
+            {{ form_errors(form.manufacturer) }}
+        </div>
+
+        <!-- Model Selection (Turbo Frame) -->
+        <div class="{% if laser.grids|length > 0 %}opacity-50{% endif %}">
+            {{ form_label(form.model, 'laser.form.model'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            <turbo-frame id="model-selection" data-laser-target="modelFrame">
+                {{ form_widget(form.model, {
+                    'readonly': laser.grids|length > 0,
+                    'attr': {
+                        'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500' ~ (laser.grids|length > 0 ? ' pointer-events-none select-none cursor-not-allowed' : ''),
+                    }
+                }) }}
+            </turbo-frame>
+            {{ form_errors(form.model) }}
+        </div>
+    </div>
+
+    <!-- Firmware Version field (nur für Epilog) -->
+    {% if form.firmwareVersion is defined %}
+        <div class="mb-4 {% if laser.manufacturer != 'epilog' %}hidden{% endif %}"
+             data-laser-target="firmwareVersionContainer">
+            {{ form_label(form.firmwareVersion, 'laser.form.firmware_version'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            {{ form_widget(form.firmwareVersion, {
+                'attr': {
+                    'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    'data-laser-target': 'firmwareVersionField',
+                    'placeholder': 'z.B. 1.2.3'
+                }
+            }) }}
+            {% if form.firmwareVersion.vars.help %}
+                <p class="mt-1 text-sm text-gray-500">{{ form.firmwareVersion.vars.help|trans }}</p>
+            {% endif %}
+            {{ form_errors(form.firmwareVersion) }}
+        </div>
+    {% endif %}
+
+    <!-- IP Address field (nur für Epilog) -->
+    {% if form.ipAddress is defined %}
+        <div class="mb-4 {% if laser.manufacturer != 'epilog' %}hidden{% endif %}"
+             data-laser-target="ipAddressContainer">
+            {{ form_label(form.ipAddress, 'laser.form.ip_address'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            {{ form_widget(form.ipAddress, {
+                'attr': {
+                    'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    'data-laser-target': 'ipAddressField',
+                    'placeholder': '192.168.1.100'
+                }
+            }) }}
+            {% if form.ipAddress.vars.help %}
+                <p class="mt-1 text-sm text-gray-500">{{ form.ipAddress.vars.help|trans }}</p>
+            {% endif %}
+            {{ form_errors(form.ipAddress) }}
+        </div>
+    {% endif %}
+
+    <div
+        data-controller="unit-converter"
+        data-unit-converter-imperial-value="{{ app.user.unitSystem == 'imperial' ? 'true' : 'false' }}"
+    >
+        <!-- Two-column layout for the numeric fields -->
+        <div class="grid grid-cols-2 gap-4">
+            <!-- Work surface dimensions -->
+            <div class="mb-4 {% if laser.grids|length > 0 %}opacity-50{% endif %}">
+                {{ form_label(form.workSurfaceWidth, 'laser.form.work_surface_width'|trans, {
+                    'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+                }) }}
+                <div class="relative flex items-center border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+                    {{ form_widget(form.workSurfaceWidth, {
+                        'readonly': laser.grids|length > 0,
+                        'attr': {
+                            'class': 'w-full px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500' ~ (laser.grids|length > 0 ? ' pointer-events-none select-none cursor-not-allowed' : ''),
+                            'step': 'any',
+                            'data-unit-converter-target': 'input',
+                            'data-laser-target': 'workSurfaceWidth',
+                        }
+                    }) }}
+                    <span class="px-3 text-sm text-gray-500">{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}</span>
+                </div>
+                {{ form_errors(form.workSurfaceWidth) }}
+            </div>
+
+            <div class="mb-4 {% if laser.grids|length > 0 %}opacity-50{% endif %}">
+                {{ form_label(form.workSurfaceHeight, 'laser.form.work_surface_height'|trans, {
+                    'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+                }) }}
+                <div class="relative flex items-center border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+                    {{ form_widget(form.workSurfaceHeight, {
+                        'readonly': laser.grids|length > 0,
+                        'attr': {
+                            'class': 'w-full px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500' ~ (laser.grids|length > 0 ? ' pointer-events-none select-none cursor-not-allowed' : ''),
+                            'step': 'any',
+                            'data-unit-converter-target': 'input',
+                            'data-laser-target': 'workSurfaceHeight',
+                        }
+                    }) }}
+                    <span class="px-3 text-sm text-gray-500">{% if app.user.unitSystem == 'imperial' %}in{% else %}mm{% endif %}</span>
+                </div>
+                {{ form_errors(form.workSurfaceHeight) }}
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- Export folder field (full width) -->
+    <div class="mb-4">
+        {{ form_label(form.exportFolder, 'laser.form.export_folder'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+
+        <!-- Warnmeldung (standardmäßig versteckt) -->
+        <div class="hidden flex flex-wrap items-center align-center gap-1 bg-red-100 text-red-800 p-4 rounded-lg mb-3"
+             data-laser-target="unlockWarning">
+            <svg id="Ebene_1" data-name="Ebene 1" class="h-4 w-4 text-red-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+                <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                <g>
+                    <rect x="4.61" y="2.7" width="0.13" height="2.34"></rect>
+                    <rect x="4.61" y="6.42" width="0.13" height="0.24"></rect>
+                </g>
+            </svg>
+            {{ 'laser.form.isunlocked'|trans }}
+        </div>
+
+        <div class="relative flex items-center">
+            {{ form_widget(form.exportFolder, {
+                'attr': {
+                    'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 pr-10',
+                    'data-laser-target': 'exportFolder',
+                    'data-action': 'input->laser#markExportFolderAsManual',
+                    'data-auto-generated': 'true',
+                    'readonly': 'readonly'
+                }
+            }) }}
+            <button type="button"
+                    class="absolute right-2 p-2 text-gray-400 hover:text-gray-600"
+                    data-laser-target="lockButton"
+                    data-action="click->laser#toggleLock">
+                <svg class="h-5 w-5" data-laser-target="lockIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </button>
+        </div>
+        <p class="mt-1 text-sm text-gray-500">{{ 'laser.form.export_folder_help'|trans }}</p>
+        {{ form_errors(form.exportFolder) }}
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- SVG Mode field (full width) -->
+    <div class="mb-4">
+        {{ form_label(form.svgMode, 'laser.form.svg_mode'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+        {{ form_widget(form.svgMode, {
+            'attr': {
+                'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
+            }
+        }) }}
+        <p class="mt-1 text-sm text-gray-500">{{ 'laser.form.svg_mode_help'|trans }}</p>
+        {{ form_errors(form.svgMode) }}
+    </div>
+
+    <!-- Origin Point field (full width) -->
+    <div class="mb-4">
+        {{ form_label(form.originPoint, 'laser.form.origin_point'|trans, {
+            'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+        }) }}
+        {{ form_widget(form.originPoint, {
+            'attr': {
+                'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
+            }
+        }) }}
+        <p class="mt-1 text-sm text-gray-500">{{ 'laser.form.origin_point_help'|trans }}</p>
+        {{ form_errors(form.originPoint) }}
+    </div>
+
+
+    {% if laser.grids|length > 0 %}
+        <div class="mb-5">
+            <div class="text-sm text-gray-700 dark:text-gray-300">
+                <strong>{{ 'laser.field.associated_grids'|trans }}:&nbsp;</strong>
+                {% for grid in laser.grids %}
+                <a href="{{ path('app_grid_edit', {'id': grid.uuid}) }}" class="text-gray-600 hover:underline">
+                    {{ grid.name }}
+                    </a>{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+
+
+    <!-- Submit button -->
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-6">
+        <button class="md:col-span-2 xl:col-span-3 text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+            {{ 'laser.form.save'|trans }}
+        </button>
+        <a class="md:col-span-2 xl:col-span-1 text-center text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 rounded-md px-5 py-2.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700"
+           href="{{ path('app_laser_index') }}
+    ">
+            {{ 'laser.action.cancel'|trans }}
+        </a>
+    </div>
+
+
+
+
+
+</div>
+{{ form_end(form) }}

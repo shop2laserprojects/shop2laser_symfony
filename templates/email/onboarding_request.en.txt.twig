@@ -1,0 +1,40 @@
+{% set _locale = 'en' %}
+{{ 'onboarding.email.subject'|trans({}, 'onboarding', _locale) }}
+
+{{ 'onboarding.email.intro'|trans({}, 'onboarding', _locale) }}
+
+{{ 'onboarding.email.user_info'|trans({}, 'onboarding', _locale) }}:
+- {{ 'onboarding.email.email'|trans({}, 'onboarding', _locale) }}: {{ user.emailAddress }}
+- {{ 'onboarding.email.company'|trans({}, 'onboarding', _locale) }}: {{ user.companyName ?: 'N/A' }}
+- {{ 'onboarding.email.contact_email'|trans({}, 'onboarding', _locale) }}: {{ contactEmail }}
+
+{% if channels is not empty or channelOther %}
+{{ 'onboarding.email.channels'|trans({}, 'onboarding', _locale) }}:
+{% for channel in channels %}
+- {% if channel == 'none' %}{{ 'onboarding.form.channels.none.label'|trans({}, 'onboarding', _locale) }}{% elseif channel == 'other' %}{{ 'onboarding.form.channels.other.label'|trans({}, 'onboarding', _locale) }}{% else %}{{ channel|title }}{% endif %}
+{% endfor %}
+{% if channelOther %}
+- {{ 'onboarding.email.other'|trans({}, 'onboarding', _locale) }}: {{ channelOther }}
+{% endif %}
+
+{% endif %}
+{% if crms is not empty or crmOther %}
+{{ 'onboarding.email.crms'|trans({}, 'onboarding', _locale) }}:
+{% for crm in crms %}
+- {% if crm == 'none' %}{{ 'onboarding.form.crms.none.label'|trans({}, 'onboarding', _locale) }}{% elseif crm == 'other' %}{{ 'onboarding.form.crms.other.label'|trans({}, 'onboarding', _locale) }}{% else %}{{ crm|upper }}{% endif %}
+{% endfor %}
+{% if crmOther %}
+- {{ 'onboarding.email.other'|trans({}, 'onboarding', _locale) }}: {{ crmOther }}
+{% endif %}
+
+{% endif %}
+{% if monthlyProducts %}
+{{ 'onboarding.email.monthly_products'|trans({}, 'onboarding', _locale) }}: {% if monthlyProducts == 'yes' %}{{ 'onboarding.form.monthly_products.checkbox_label'|trans({}, 'onboarding', _locale) }}{% else %}{{ monthlyProducts }}{% endif %}
+
+{% endif %}
+{{ 'onboarding.email.next_steps'|trans({}, 'onboarding', _locale) }}:
+{{ 'onboarding.email.next_steps_text'|trans({}, 'onboarding', _locale) }}
+
+---
+SHOP2LASER Team
+© {{ "now"|date("Y") }} SHOP2LASER

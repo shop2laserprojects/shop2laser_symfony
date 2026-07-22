@@ -1,0 +1,68 @@
+explanations:
+  support: 'Do you need help? Please write to us.'
+  jig:
+    title: 'Create a Jig SVG file for the laser'
+    text: 'In this template generator, you first select a <b>grid</b>, then a matching <b>product</b>. Next, choose the <b>cutting colors</b> that Lightburn should use — these will be included in the export. Clicking “Download Jig” will generate the corresponding jig file as an .svg vector.'
+  grids:
+    title: 'Create a grid for products'
+    text: 'A grid helps you arrange multiple products on your laser work area. Set dimensions, margins, and how products are positioned on the grid.'
+  grids_edit:
+    title: 'Edit a grid for products'
+    text: 'Change grid settings such as size, number of rows/columns, margins, or linked products. This lets you optimize your laser workflow.'
+  grids_add:
+    title: 'Create a grid for products'
+    text: 'Start a new grid by defining the layout and settings for your product placement. You can add one or more products to use with this grid.'
+  products:
+    title: 'Create a product'
+    text: 'Define your product’s size, name, engraving areas, and other settings so it can be placed on a grid and lasered automatically.'
+  products_edit:
+    title: 'Edit a product'
+    text: 'Update product information such as dimensions, engraving areas, or other properties. Changes are used in future laser jobs.'
+  products_add:
+    title: 'Create a product'
+    text: 'Add a new product with all required settings, including dimensions and engraving fields.'
+  images:
+    title: 'How images are used'
+    text: 'Images (such as SVG files) can be added to your products and laser jobs for engraving or cutting. Only supported image formats can be used.'
+  images_edit:
+    title: 'Edit an image'
+    text: 'Replace or update the image, change its name, or update its assignment for orders and products.'
+  images_add:
+    title: 'Create an image'
+    text: 'Upload a new image (SVG, PNG, or JPG) to use in your products or laser jobs.'
+  laser:
+    title: 'How lasers are used'
+    text: 'Define your laser devices, including working area and settings. This allows Shop2Laser to generate files compatible with your hardware.'
+  laser_edit:
+    title: 'Edit a laser'
+    text: 'Update laser details such as name, model, or work surface size to match your current hardware setup.'
+  laser_add:
+    title: 'Create a laser'
+    text: 'Add a new laser device by specifying its main properties and working area.'
+  channel_manager:
+    title: 'How to link your data'
+    text: 'Connect your online shops or ERP systems by entering API credentials. This allows automatic order import and synchronization.'
+  task:
+    title: 'How Laser Jobs are used'
+    text: 'Laser jobs are created from your orders and sent to your laser machine for processing. Track progress and status here.'
+  task_add:
+    title: 'Create a Laser Job'
+    text: 'Manually create a new laser job by selecting products, grids, and settings for a specific engraving or cutting task.'
+  order:
+    title: 'How Orders are used'
+    text: 'Orders are imported from your sales channels or created manually. Each order can have one or more positions for engraving.'
+  order_edit:
+    title: 'Edit an Order'
+    text: 'Change details of an existing order, such as products, customer info, or engraving settings.'
+  font:
+    title: 'Fonts'
+    text: 'Add your own fonts as .ttf files to use them for laser engraving.'
+  font_add:
+    title: 'Add Font'
+    text: 'Add your own fonts as .ttf files to be used during laser engraving. The name will be linked to the data from your order and should match the name in the operating system. For example, only "Arial" and not "Arial-Font-Regular."'
+  font_edit:
+    title: 'Edit Font'
+    text: 'Replace your own fonts as .ttf files to be used during laser engraving. The name will be linked to the data from your order and should match the name in the operating system. For example, only "Arial" and not "Arial-Font-Regular."'
+  color:
+    title: 'Colors'
+    text: 'Define and manage your laser color settings centrally here. For EPILOG lasers, this data is sent directly to the laser. For Lightburn, these settings will override those defined in Lightburn. Use the "Name" field to specify details such as material, thickness, or product type. For example: "Acrylic, 3 mm, Keychain".'

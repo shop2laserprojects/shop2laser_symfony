@@ -1,0 +1,400 @@
+profile:
+  # Control de acceso a credenciales API
+  processing: "Descargar acuerdo de procesamiento de pedidos"
+  terms: "Descargar términos de uso"
+  unavailable: "No disponible"
+  delete_orders: "Eliminación automática de pedidos en SHOP2LASER"
+  delete_tasks: "Eliminación automática de trabajos de láser en SHOP2LASER"
+  manually_granted: "Concedido manualmente"
+  service_not_available: "Este servicio no está incluido en su suscripción actual."
+  upgrade_subscription: "Actualizar suscripción"
+  contact_us: "Contáctenos"
+  api_access_denied: "No tiene acceso a este servicio."
+  title: 'Perfil'
+  heading: 'Perfil'
+  personal_info: 'Información personal'
+  email: 'Correo electrónico'
+  customer_number: 'Número de cliente'
+  customer_number_help: 'Su número de cliente único para solicitudes de soporte e inicio de sesión'
+  customer_number_not_available: 'No disponible'
+  company_name: 'Nombre de la empresa'
+  registration_coupon: 'Cupón de registro'
+  language_preference: 'Preferencia de idioma'
+  language_de: 'Deutsch'
+  language_en: 'English'
+  language_es: 'español'
+  current_language: 'Idioma actual'
+  unit_system_preference: 'Sistema de unidades'
+  unit_system_metric: 'Métrico (mm, cm, m)'
+  unit_system_imperial: 'Imperial (pulgadas, pies)'
+  timezone_preference: 'Zona horaria'
+  timezone_auto: 'Automática (basada en el país)'
+  timezone_help: 'Seleccione su zona horaria para mostrar correctamente fecha y hora'
+  timezone_invalid: 'Zona horaria inválida seleccionada.'
+  paper_preference: 'Tipo de papel del expediente'
+  paper_auto: 'A4 (210 x 297 mm)'
+  billing_address: 'Dirección de facturación'
+  billing_country: 'País'
+  edit_button: 'Editar'
+  view_subscription: 'Ver mi suscripción'
+  update_success: 'Perfil actualizado con éxito.'
+  file_transfer_credentials_saved: 'Credenciales guardadas con éxito.'
+  file_transfer_credentials_error: 'Error al guardar credenciales.'
+  file_transfer_credentials_updated: 'Credenciales actualizadas con éxito.'
+  file_transfer_credentials_deleted: 'Credenciales eliminadas con éxito.'
+  api_credentials_updated: 'Credenciales API actualizadas con éxito.'
+
+  # Mensajes de error
+  error:
+    invalid_type: 'Tipo inválido.'
+    credentials_not_found: 'Credenciales no encontradas.'
+    order_number_required: 'Por favor, ingrese un número de pedido.'
+    no_shopify_credentials: 'No se encontraron credenciales de Shopify. Por favor configure primero sus credenciales API.'
+    shopify_init_error: 'Error al inicializar conexión con Shopify.'
+    order_not_found: "No se encontró pedido con número '%order_number%'."
+    order_search_error: 'Error al buscar pedido: %error%'
+    customer_info_restricted: 'Información del cliente no disponible (restricción PII).'
+
+  edit_title: 'Editar perfil'
+  edit_heading: 'Editar perfil'
+  edit_heading_info: 'Edite la información de su perfil.'
+  email_cannot_be_changed: 'El correo electrónico no puede ser cambiado.'
+
+  # Cambio de correo electrónico
+  email_change:
+    title: 'Cambiar dirección de correo electrónico'
+    heading: 'Cambiar dirección de correo electrónico'
+    change_button: 'Cambiar'
+    change_info: 'Haga clic en "Cambiar" para actualizar su correo electrónico'
+    important: 'Información importante'
+    info_1_new: 'Solo debe confirmar su nueva dirección de correo electrónico'
+    info_2: 'Los enlaces de confirmación son válidos por 24 horas'
+    info_3: 'Se requiere su contraseña actual por seguridad'
+    info_4_new: 'El cambio de correo entrará en vigor tras confirmar la nueva dirección'
+    current_email: 'Correo electrónico actual'
+    new_email: 'Nueva dirección de correo electrónico'
+    new_email_placeholder: 'nuevo@correo.com'
+    password_confirmation: 'Confirmación de contraseña'
+    password_placeholder: 'Su contraseña actual'
+    password_help: 'Ingrese su contraseña actual por seguridad'
+    submit_button: 'Solicitar cambio de correo electrónico'
+
+    # Mensajes flash
+    missing_fields: 'Por favor, complete todos los campos.'
+    invalid_email: 'Dirección de correo inválida.'
+    same_email: 'La nueva dirección de correo es idéntica a la actual.'
+    invalid_password: 'Contraseña incorrecta.'
+    email_exists: 'Esta dirección de correo ya está en uso.'
+    confirmation_sent: 'Se han enviado enlaces de confirmación a ambas direcciones de correo.'
+    invalid_token: 'Enlace de confirmación inválido o expirado.'
+    invalid_type: 'Tipo de confirmación inválido.'
+    old_email_confirmed: 'Dirección de correo antigua confirmada. Por favor confirme también la nueva dirección.'
+    new_email_confirmed: 'Nueva dirección de correo confirmada. Por favor confirme también la dirección antigua.'
+    completed: '¡Dirección de correo cambiada con éxito!'
+
+    # Asuntos y contenido de emails
+    old_email_subject: 'Confirmar cambio de correo (dirección antigua)'
+    new_email_subject: 'Confirmar cambio de correo (nueva dirección)'
+    old_email_heading: 'Confirmar cambio de correo'
+    new_email_heading: 'Confirmar nueva dirección de correo'
+    old_email_greeting: 'Hola %name%,'
+    new_email_greeting: 'Hola %name%,'
+    old_email_message: 'Ha solicitado cambiar su correo a %new_email%.'
+    new_email_message: 'Ha solicitado cambiar su correo de %old_email% a esta dirección.'
+    security_notice: 'Aviso de seguridad'
+    security_message: 'Si no solicitó este cambio, ignore este correo o contacte con soporte.'
+    customer_info: 'Información de su cliente'
+    customer_number_info: 'Su número de cliente: %customer_number%'
+    old_email_info_only: 'Este correo es solo informativo. Solo debe confirmar su nueva dirección para completar el cambio.'
+    new_email_action: 'Haga clic en el botón para confirmar esta nueva dirección de correo:'
+    confirm_old_email_button: 'Confirmar correo antiguo'
+    confirm_new_email_button: 'Confirmar nuevo correo'
+    link_alternative: 'O copie este enlace en su navegador:'
+    expire_notice: 'Este enlace expira en %hours% horas.'
+    both_confirmations_needed: 'Ambas direcciones de correo deben confirmarse para que el cambio tenga efecto.'
+    no_action_needed: 'Si no solicitó este cambio, no se requiere ninguna acción adicional.'
+
+  save_button: 'Guardar'
+  cancel_button: 'Cancelar'
+
+  # Credenciales API
+  manage_api_credentials: 'Gestionar credenciales API'
+  api_credentials_title: 'Tiendas'
+  api_credentials_heading: 'Tiendas'
+  api_credentials_heading_info: 'Las credenciales para sus tiendas para que podamos transferir sus pedidos a SHOP2LASER.'
+  api_credentials: 'Credenciales API'
+  api_credentials_timetolive: 'Nuestro software le permite almacenar credenciales API para transferir pedidos directamente desde sus tiendas a nuestro sistema. Tras enviar los datos, la configuración tarda hasta tres días laborables. Se le notificará por correo cuando la conexión esté establecida.'
+
+  # Integración Etsy
+  etsy_oauth_info: 'Utilice la conexión OAuth para conectarse fácil y seguramente con Etsy.'
+  connect_with_etsy: 'Conectar con Etsy'
+  etsy_connected: 'Su tienda Etsy está conectada.'
+  etsy_disclaimer: 'El término "Etsy" es una marca registrada de Etsy, Inc. Esta aplicación utiliza la API de Etsy pero no está respaldada ni certificada por Etsy, Inc.'
+
+  # Mensajes de autenticación Etsy
+  etsy.auth.invalid_state: 'Parámetro de estado inválido. Por favor, intente conectar nuevamente.'
+  etsy.auth.missing_code: 'Falta código de autorización de Etsy. Por favor, intente conectar nuevamente.'
+  etsy.auth.token_error: 'Error al obtener token de acceso.'
+  etsy.auth.connection_success: '¡Conectado con Etsy con éxito!'
+  etsy.auth.no_credentials: 'No se encontraron credenciales de Etsy.'
+  etsy.auth.missing_refresh_token: 'Falta token de actualización para Etsy.'
+  etsy.auth.token_refreshed: 'Token de Etsy actualizado con éxito.'
+  etsy.auth.refresh_error: 'Error al actualizar token de Etsy.'
+
+  # Integración Amazon
+  amazon_oauth_info: 'Utilice la conexión OAuth para conectarse fácil y seguramente con Amazon.'
+  connect_with_amazon: 'Conectar con Amazon'
+  amazon_connected: 'Su cuenta de vendedor de Amazon está conectada.'
+  amazon_disclaimer: 'Al conectar, autoriza a Shop2Laser a acceder a los datos de su cuenta de vendedor de Amazon.'
+
+  # Mensajes de autenticación Amazon
+  amazon.auth.invalid_state: 'Parámetro de estado inválido. Por favor, intente conectar nuevamente.'
+  amazon.auth.missing_code: 'Falta código de autorización de Amazon. Por favor, intente conectar nuevamente.'
+  amazon.auth.token_error: 'Error al obtener token de acceso.'
+  amazon.auth.connection_success: '¡Conectado con Amazon con éxito!'
+  amazon.auth.no_credentials: 'No se encontraron credenciales de Amazon.'
+  amazon.auth.missing_refresh_token: 'Falta token de actualización para Amazon.'
+  amazon.auth.token_refreshed: 'Token de Amazon actualizado con éxito.'
+  amazon.auth.refresh_error: 'Error al actualizar token de Amazon.'
+
+  # Selección de región Amazon
+  amazon.region_select.title: 'Seleccionar mercado de Amazon'
+  amazon.region_select.header: 'Elija su mercado de Amazon'
+  amazon.region_select.description: 'Por favor seleccione el mercado de Amazon que desea conectar.'
+  amazon.region_select.choose_marketplace: 'Seleccionar mercado:'
+  amazon.region_select.germany: 'Alemania'
+  amazon.region_select.uk: 'Reino Unido'
+  amazon.region_select.us: 'Estados Unidos'
+  amazon.region_select.france: 'Francia'
+  amazon.region_select.italy: 'Italia'
+  amazon.region_select.spain: 'España'
+  amazon.region_select.continue: 'Continuar'
+
+  # Credenciales para transferencia de archivos
+  manage_file_transfer_credentials: 'Gestionar credenciales de transferencia de archivos'
+  file_transfer_credentials_title: 'Hotfolder'
+  file_transfer_credentials_heading: 'Credenciales para Hotfolder de sus láseres'
+  file_transfer_credentials: 'Credenciales de transferencia de archivos'
+  file_transfer_credentials_edit_title: 'Editar credenciales de transferencia de archivos'
+  file_transfer_credentials_edit_heading: 'Editar credenciales de transferencia de archivos'
+  add_file_transfer_credentials: 'Agregar nuevas credenciales'
+  no_file_transfer_credentials: 'No hay credenciales de transferencia de archivos disponibles.'
+  test_connection: 'Probar conexión'
+  connection_successful: 'Conexión exitosa.'
+  connection_failed: 'Conexión fallida.'
+  connection_status:
+    not_configured: 'No configurado'
+    testing: 'Probando...'
+    server_error: 'Error del servidor'
+    connected: 'Conectado'
+    connection_error: 'Error de conexión'
+    no_test_url: 'Sin URL de prueba'
+    test_error: 'Error en la prueba'
+    saved: 'Guardado'
+    testing_connection: 'Probando conexión'
+    select_type: 'Por favor seleccione un tipo.'
+    wait_for_fields: 'Por favor espere hasta que se carguen los campos.'
+    save_first: 'Por favor guarde las credenciales antes de probar la conexión.'
+    server_error_prefix: 'Error del servidor: '
+    test_connection: 'Probar conexión'
+    test_connection_error: 'Error al probar la conexión.'
+  active: 'Activo'
+  inactive: 'Inactivo'
+  delete_confirm: '¿Está seguro de que desea eliminar estas credenciales?'
+
+  # Campos para formulario de transferencia de archivos
+  file_transfer.type: 'Tipo'
+  file_transfer.please_select: 'Por favor seleccione'
+  file_transfer.server: 'Servidor'
+  file_transfer.username: 'Usuario'
+  file_transfer.password: 'Contraseña'
+  file_transfer.base_path: 'Ruta base'
+
+  # Integración Shopify
+  shopify_test_connection: 'Probar conexión'
+  shopify_test_success: '¡Conexión a Shopify exitosa!'
+  shopify_test_failed: 'Conexión a Shopify fallida. Por favor, revise sus credenciales.'
+  shopify_test_init_failed: 'Error al inicializar la API de Shopify. Por favor revise la URL de su tienda.'
+  shopify_test_missing_params: 'Falta URL o Token de acceso.'
+
+  # Campos de contraseña
+  password_saved: 'Contraseña guardada. Déjela vacía para mantener la contraseña actual.'
+  button:
+    cancel: 'Cancelar'
+
+  # Página de credenciales API
+  api_credentials_stored: 'Credenciales API almacenadas.'
+  test_with_saved_credentials: 'Para probar con credenciales guardadas, haga clic en "Probar conexión".'
+  shopify_url_example: 'Ejemplo: abc12345-a1.myshopify.com'
+  connect_with: 'Conectar con %service%'
+  order_lookup_title: 'Búsqueda de pedido para propiedades personalizadas'
+  order_number: 'Número de pedido'
+  order_number_placeholder: 'p. ej. #1234 o ingrese número de pedido'
+  search_button: 'Buscar'
+  testing_connection: 'Probando conexión...'
+  test_connection_button: 'Probar conexión'
+  missing_credentials: 'Por favor ingrese sus credenciales.'
+  connection_test_error: 'Ocurrió un error al probar la conexión.'
+
+  # Campos personalizados de Shopify
+  page: 'Página'
+  engraving_text_field: 'Campo de texto para grabado'
+  font_field: 'Campo de fuente'
+  icon_field: 'Campo de ícono'
+  svg_code_field: 'Campo de código SVG'
+
+  # Configuración de seguridad
+  security_settings: 'Configuración de seguridad'
+  security:
+    2fa_enabled: 'Autenticación de dos factores habilitada'
+    2fa_disabled: 'Autenticación de dos factores deshabilitada'
+    setup_2fa: 'Configurar 2FA'
+    disable_2fa: 'Deshabilitar 2FA'
+    level: 'Nivel de seguridad'
+    level_standard: 'Estándar'
+    level_elevated: 'Elevado'
+    level_paranoid: 'Extremo'
+    level_standard_desc: 'Seguridad equilibrada con configuraciones fáciles para el usuario.'
+    level_elevated_desc: 'Seguridad reforzada con tiempos de espera más cortos.'
+    level_paranoid_desc: 'Máxima seguridad—2FA requerida para cada inicio de sesión.'
+    current: 'Actual'
+    select: 'Seleccionar'
+    auth_methods: 'Métodos de autenticación'
+    password: 'Contraseña'
+    password_desc: 'Su contraseña principal para iniciar sesión.'
+    change: 'Cambiar'
+    authenticator_app: 'App autenticadora'
+    authenticator_app_desc: 'Google Authenticator, Microsoft Authenticator, etc.'
+    authenticator_app_active: 'Activo y configurado'
+    setup: 'Configurar'
+    remove: 'Eliminar'
+    passkeys: 'Llaves de acceso'
+    passkeys_desc: 'Autenticación moderna y segura sin contraseña.'
+    hardware_tokens: 'Llaves de seguridad'
+    hardware_tokens_desc: 'YubiKey, Nitrokey y otros tokens de hardware.'
+    manage: 'Gestionar'
+    trusted_devices: 'Dispositivos confiables'
+    trusted_devices_count: 'Dispositivos confiables (%count%)'
+    trusted_devices_desc: 'Dispositivos confiables por 30 días.'
+    trusted_devices_cookie: 'Dispositivos confiables basados en cookies'
+    trusted_devices_cookie_desc: 'Los dispositivos confiables se gestionan mediante cookies seguras (válidas por 30 días).'
+    coming_soon: 'Próximamente'
+    created: 'Creado'
+    last_used: 'Último uso'
+    expires: 'Expira'
+    expired: 'Expirado'
+    remove_device_confirm: '¿Está seguro de que desea eliminar este dispositivo confiable?'
+    no_trusted_devices: 'No hay dispositivos confiables'
+    no_trusted_devices_desc: 'No ha marcado ningún dispositivo como confiable aún. Los dispositivos se marcan automáticamente al iniciar sesión con 2FA.'
+    show_details: 'Mostrar detalles'
+    help_title: 'Acerca de dispositivos confiables'
+    help_1: 'Los dispositivos confiables no necesitan pasar por 2FA en cada inicio de sesión.'
+    help_2: 'La duración de la confianza depende del nivel de seguridad.'
+    help_3: 'Puede eliminar dispositivos de la lista en cualquier momento.'
+    type: 'Tipo'
+    webauthn_remove_coming_soon: 'La eliminación de tokens de hardware estará disponible pronto.'
+    add_hardware_key: 'Agregar llave de hardware'
+    add_hardware_key_coming_soon: 'Agregar llaves de hardware estará disponible pronto.'
+    hardware_keys_desc: 'Gestione sus llaves de seguridad de hardware para autenticación fuerte.'
+    hardware_keys_info: 'Las llaves de hardware ofrecen la máxima seguridad para su cuenta.'
+    no_hardware_keys: 'No hay llaves de hardware registradas.'
+    no_hardware_keys_desc: 'Aún no ha agregado ninguna llave de seguridad de hardware. Estas brindan la autenticación más fuerte.'
+    supported_hardware: 'Hardware compatible'
+    yubikey_support: 'Serie YubiKey 5, Serie Security Key, Serie Bio'
+    titan_support: 'Llaves de seguridad Google Titan (USB-A, USB-C, Bluetooth)'
+    other_keys: 'Otras llaves'
+    other_keys_support: 'Feitian, SoloKeys, Nitrokey FIDO2 y otros dispositivos compatibles con FIDO2'
+    builtin_auth: 'Autenticadores integrados'
+    builtin_auth_support: 'Windows Hello, macOS Touch ID, biometría Android/iOS'
+
+  back_button: 'Volver'
+
+  customer: 'Cliente'
+  system_settings: 'Configuración del sistema'
+  adresses: 'Direcciones'
+
+  # Configuración técnica
+  technical_settings: 'Configuración técnica'
+  laser_job_retention_days: 'Eliminar trabajos de láser completados tras X días'
+  laser_job_retention_help: 'Mínimo 60 días (para fines de facturación).'
+  order_retention_days: 'Eliminar pedidos con más de X días'
+  order_retention_help: 'Mínimo 60 días (para fines de facturación).'
+  data_retention_info_title: 'Información importante sobre retención de datos'
+  data_retention_info_1: 'Solo se eliminarán pedidos y trabajos de láser completados.'
+  data_retention_info_2: 'Las estadísticas de uso se almacenan para fines de facturación.'
+  data_retention_info_3: 'El período mínimo de retención es de 60 días.'
+  required_for_subscription: 'Requerido para cambios de suscripción.'
+
+  # Errores de validación de ID fiscal
+  tax_id_errors:
+    us_invalid_format: 'Formato de ID fiscal de EE.UU. inválido. Use formato: XX-XXXXXXX'
+    ca_invalid_format: 'Formato de número comercial canadiense inválido. Use formato: 123456789RP0001'
+    stripe_tax_id_invalid: 'ID fiscal inválido: %message%'
+    stripe_tax_id_error: 'Error en ID fiscal: %message%'
+
+  # Errores de validación de ID de IVA
+  validation:
+    vat_id:
+      invalid_format: 'Formato de ID de IVA inválido. Use formato: Código de país (2 letras) seguido del número (p. ej. DE123456789)'
+      country_mismatch: 'El código de país en el ID de IVA no coincide con el país seleccionado'
+      invalid_country_format: 'Formato de ID de IVA inválido para el país seleccionado. Por favor verifique su entrada'
+
+  # Desactivación de cuenta
+  account_deactivation: 'Desactivar cuenta'
+  deactivate_account: 'Desactivar cuenta'
+  deactivate_account_title: 'Desactivar cuenta'
+  deactivate_account_heading: 'Desactivar cuenta'
+  deactivate_account_warning: 'Advertencia: Esta acción desactivará su cuenta permanentemente'
+  deactivate_account_info: 'Al desactivar su cuenta se realizarán las siguientes acciones:'
+  deactivate_account_consequences: |
+    • Se eliminarán todas las credenciales API
+    • Se eliminarán todas las credenciales de transferencia de archivos
+    • No podrá crear nuevas tareas
+    • No podrá editar pedidos
+    • No podrá crear, editar ni eliminar láseres
+    • No podrá crear, editar ni eliminar imágenes
+    • No podrá gestionar productos
+    • No podrá usar rejillas
+    • El generador de plantillas no estará disponible
+    • Su cuenta será marcada como desactivada
+  deactivate_confirmation_text: 'Para desactivar su cuenta, ingrese "DESACTIVAR":'
+  deactivate_confirmation_placeholder: 'Ingrese DESACTIVAR'
+  deactivate_button: 'Desactivar cuenta'
+  deactivation_confirmation_invalid: 'Confirmación inválida. Por favor ingrese "DESACTIVAR".'
+  account_deactivated: 'Su cuenta ha sido desactivada con éxito.'
+  account_reactivated: 'Su cuenta ha sido reactivada con éxito.'
+  account_status: 'Estado de la cuenta'
+  account_active: 'Activa'
+  account_deactivated_status: 'Desactivada'
+  account_deactivated_since: 'Desactivada desde: %date%'
+  reactivate_account: 'Reactivar cuenta'
+  reactivate_account_info: 'Su cuenta está actualmente desactivada. Puede reactivarla en cualquier momento.'
+  account_deactivated_access_denied: 'Su cuenta está desactivada. Solo puede acceder a funciones limitadas.'
+  subscription_required: 'Esta función requiere una suscripción activa.'
+  subscription_cancelled_with_deactivation: 'Su suscripción de Stripe ha sido cancelada automáticamente.'
+  subscription_cancel_error: 'Advertencia: Error al cancelar la suscripción: %error%. Por favor contacte soporte.'
+  api_credentials_deactivated_info: 'No puede gestionar credenciales API porque su cuenta está desactivada.'
+  file_transfer_credentials_deactivated_info: 'No puede gestionar credenciales de transferencia de archivos porque su cuenta está desactivada.'
+
+  # Formulario de desactivación
+  deactivate_stripe_warning: 'Además, su suscripción activa de Stripe será cancelada automáticamente.'
+  account_information: 'Información de la cuenta'
+  email_label: 'Correo electrónico'
+  company_label: 'Empresa'
+  not_specified: 'No especificado'
+  registered_since: 'Registrado desde'
+  account_type: 'Tipo de cuenta'
+  demo_account: 'Cuenta demo'
+  active_subscription: 'Suscripción activa'
+  standard_account: 'Cuenta estándar'
+  deactivate_exact_text: 'Ingrese exactamente "DESACTIVAR" para continuar.'
+  deactivate_exact_error: 'Por favor, ingrese exactamente "DESACTIVAR" para continuar.'
+  deactivate_final_confirm: '¿Está seguro de que desea desactivar su cuenta? Esta acción no se puede deshacer.'
+  important_notes: 'Notas importantes'
+  deactivate_note_reactivate: 'Puede reactivar su cuenta en cualquier momento'
+  deactivate_note_data: 'Sus datos de perfil permanecen almacenados'
+  deactivate_note_subscription: 'Las suscripciones activas se cancelarán automáticamente'
+  deactivate_note_support: 'Si tiene preguntas, contacte con nuestro soporte'
+  deactivate_confirmation_keyword: 'DESACTIVAR'
+  subscription_resumed: 'Su suscripción se ha reanudado con éxito.'
+  subscription_resume_error: 'Advertencia: Error al reanudar la suscripción: %error%. Por favor, contacte con soporte.'

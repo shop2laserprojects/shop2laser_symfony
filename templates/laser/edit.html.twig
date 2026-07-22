@@ -1,0 +1,33 @@
+{% extends 'laser/_layout.html.twig' %}
+
+{% trans_default_domain 'laser' %}
+
+{% block title %}{{ 'laser.edit.title'|trans }}{% endblock %}
+
+{% block laser_content %}
+    <div class="max-w-none">
+        <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
+            {{ 'laser.edit.heading'|trans}}
+        </h1>
+
+        <!-- Flash Messages -->
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="bg-white shop2laserclass rounded-lg shadow p-6">
+            {{ include('laser/_form.html.twig', {'button_label': 'laser.action.update'|trans}) }}
+        </div>
+
+    </div>
+
+    {% include '_partials/explanation_toggle.html.twig' with {
+        title: 'explanations.laser_edit.title',
+        text: 'explanations.laser_edit.text'
+    } %}
+
+{% endblock %}

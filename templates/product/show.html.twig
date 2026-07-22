@@ -1,0 +1,53 @@
+{% extends 'product/_layout.html.twig' %}
+{% trans_default_domain 'product' %}
+
+{% block title %}{{ 'product.show.title'|trans }}{% endblock %}
+
+{% block product_content %}
+    <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
+        {{ 'product.show.header'|trans }}
+    </h1>
+
+    <div class="bg-white shop2laserclass rounded-lg shadow p-4">
+        <table class="min-w-full text-sm">
+            <tbody>
+                <tr class="border-b">
+                    <th class="p-2 text-left font-medium">{{ 'product.show.id'|trans }}</th>
+                    <td class="p-2">{{ product.uuid }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="p-2 text-left font-medium">{{ 'product.show.name'|trans }}</th>
+                    <td class="p-2">{{ product.name }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="p-2 text-left font-medium">{{ 'product.show.width'|trans }}</th>
+                    <td class="p-2">{{ product.width }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="p-2 text-left font-medium">{{ 'product.show.height'|trans }}</th>
+                    <td class="p-2">{{ product.height }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="p-2 text-left font-medium">{{ 'product.show.mtime'|trans }}</th>
+                    <td class="p-2">{{ product.mtime ? product.mtime|format_datetime_intl : '' }}</td>
+                </tr>
+                <tr class="border-b">
+                    <th class="p-2 text-left font-medium">{{ 'product.show.ctime'|trans }}</th>
+                    <td class="p-2">{{ product.ctime ? product.ctime|format_datetime_intl : '' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="flex items-center gap-2 mt-4">
+        <a class="inline-flex items-center px-4 py-2 bg-black text-white text-sm font-medium hover:bg-neutral-800 rounded-md"
+           href="{{ path('app_product_index') }}">
+            {{ 'product.show.back_to_list'|trans }}
+        </a>
+        <a class="inline-flex items-center px-4 py-2 bg-black text-white text-sm font-medium hover:bg-neutral-800 rounded-md"
+           href="{{ path('app_product_edit', {'id': product.uuid}) }}">
+            {{ 'product.show.edit'|trans }}
+        </a>
+        {{ include('product/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

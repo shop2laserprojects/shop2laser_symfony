@@ -1,0 +1,32 @@
+{% extends 'profile/_layout.html.twig' %}
+{% trans_default_domain 'profile' %}
+
+{% block title %}{{ 'profile.title'|trans }}{% endblock %}
+
+{% block profile_content %}
+    <h1 class="text-3xl font-bold mb-6">{{ 'profile.heading'|trans }}</h1>
+    
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {# Include partial templates #}
+    {% include 'profile/_partials/_personal_info.html.twig' %}
+
+    {% include 'profile/_partials/_system_settings.html.twig' %}
+
+    {% include 'profile/_partials/_technical_settings.html.twig' %}
+
+    {% include 'profile/_partials/_usage_stats.html.twig' %}
+    
+    {% include 'profile/_partials/_subscription.html.twig' %}
+
+    {% include 'profile/_partials/_security.html.twig' %}
+
+    {% include 'profile/_partials/_account_deactivation.html.twig' %}
+    
+{% endblock %}

@@ -1,0 +1,248 @@
+help:
+  title: "Hilfecenter"
+  heading: "Hilfecenter"
+  navigation:
+    title: "Dokumentation"
+    overview: "Übersicht"
+    getting_started: "Erste Schritte"
+    etsy_integration: "Etsy-Integration"
+    laser_setup: "Laser-Einrichtung"
+    shop_integrations: "Shop-Integrationen"
+    shopify_integration: 'Shopify Integration'
+    book_demo: "Demo buchen"
+
+  # Index page
+  index:
+    title: "Hilfe bei der Automatisierung Ihrer individuellen Laser-Aufträge"
+    intro: "Willkommen im SHOP2LASER Hilfecenter. Hier finden Sie Dokumentation, Anleitungen und Antworten auf häufig gestellte Fragen zur Nutzung unserer Plattform."
+    read_more: "Mehr lesen"
+    getting_started:
+      title: "Erste Schritte"
+      description: "Lernen Sie die Grundlagen von SHOP2LASER und wie Sie Ihr Konto einrichten."
+    etsy_integration:
+      title: "Etsy-Integration"
+      description: "Erfahren Sie, wie Sie Ihren Etsy-Shop mit SHOP2LASER verbinden."
+    laser_setup:
+      title: "Laser-Einrichtung"
+      description: "Konfigurieren Sie Ihre Lasereinstellungen für optimale Ergebnisse."
+    contact_support:
+      title: "Benötigen Sie weitere Hilfe?"
+      description: "Können Sie nicht finden, wonach Sie suchen? Kontaktieren Sie unser Support-Team."
+      link: "Support kontaktieren"
+
+  # Getting Started page
+  getting_started:
+    title: "Erste Schritte mit SHOP2LASER"
+    intro: "Willkommen bei SHOP2LASER! Diese Anleitung hilft Ihnen beim Einstieg in unsere Plattform und zeigt Ihnen, wie Sie Ihr Konto erfolgreich einrichten."
+    account_setup:
+      title: "Kontoeinrichtung"
+      description: "Nach der Anmeldung bei SHOP2LASER folgen Sie diesen Schritten, um Ihr Konto einzurichten:"
+      item1: "Vervollständigen Sie Ihre Profilinformationen, einschließlich Ihres Firmennamens und Ihrer Kontaktdaten"
+      item2: "Wählen Sie einen Abonnementplan, der zu Ihren Geschäftsanforderungen passt"
+      item3: "Richten Sie Ihre Zahlungsmethode ein"
+    laser_setup:
+      title: "Laser-Einrichtung"
+      description: "Um mit der Erstellung von Laserdaten zu beginnen, müssen Sie Ihre Lasereinstellungen konfigurieren:"
+      item1: "Gehen Sie zu \"Einrichtung\" > \"Laser\""
+      item2: "Klicken Sie auf \"Neuen Laser hinzufügen\""
+      item3: "Geben Sie die Spezifikationen Ihres Lasers ein, einschließlich:"
+      item3_1: "Lasername (z.B. \"Hauptwerkstatt-Laser\")"
+      item3_2: "Lasertyp (CO₂, Faser, Diode, usw.)"
+      item3_3: "Arbeitsbereichsabmessungen"
+      item3_4: "Verwendete Software (Lightburn, RDWorks, usw.)"
+      item4: "Klicken Sie auf \"Speichern\""
+      note: "Detaillierte Anweisungen zur Laserkonfiguration finden Sie in unserem <a href=\"{{ path('app_help_laser_setup') }}\" class=\"text-blue-600 dark:text-blue-400 hover:underline\">Laser-Einrichtungsleitfaden</a>."
+    shop_integration:
+      title: "Shop-Integration"
+      description: "Verbinden Sie Ihren Online-Shop, um Bestellungen automatisch zu importieren:"
+      item1: "Gehen Sie zu \"Profil\" > \"API-Anmeldedaten\""
+      item2: "Klicken Sie auf \"Neue API-Anmeldedaten hinzufügen\""
+      item3: "Wählen Sie Ihre Shop-Plattform (Etsy, Shopify, WooCommerce, usw.)"
+      item4: "Folgen Sie den plattformspezifischen Anweisungen, um Ihren Shop zu verbinden"
+      note: "Für Etsy-spezifische Anweisungen, siehe unseren <a href=\"{{ path('app_help_etsy_integration') }}\" class=\"text-blue-600 dark:text-blue-400 hover:underline\">Etsy-Integrationsleitfaden</a>."
+    first_order:
+      title: "Verarbeitung Ihrer ersten Bestellung"
+      description: "Sobald Ihr Shop verbunden ist, können Sie mit der Verarbeitung von Bestellungen beginnen:"
+      item1: "Gehen Sie zu \"Bestellungen\", um importierte Bestellungen anzuzeigen"
+      item2: "Wählen Sie eine Bestellung zur Verarbeitung aus"
+      item3: "Klicken Sie auf \"Laserdaten erstellen\""
+      item4: "Konfigurieren Sie die Auftragseinstellungen und das Layout"
+      item5: "Klicken Sie auf \"Auftrag generieren\""
+      item6: "Laden Sie die generierten Dateien für Ihre Lasersoftware herunter"
+    next_steps:
+      title: "Nächste Schritte"
+      description: "Nach der Einrichtung der Grundlagen können Sie diese erweiterten Funktionen erkunden:"
+      item1: "<strong>Benutzerdefinierte Vorlagen</strong>: Erstellen Sie Vorlagen für häufig verwendete Designs"
+      item2: "<strong>Stapelverarbeitung</strong>: Verarbeiten Sie mehrere Bestellungen auf einmal"
+      item3: "<strong>Automatische Aufgaben</strong>: Richten Sie Regeln für die automatische Auftragserstellung ein"
+      item4: "<strong>Vorrichtungsgenerierung</strong>: Erstellen Sie Positionierungsvorrichtungen für konsistente Ergebnisse"
+    tip: "Tipp: Beginnen Sie mit einigen Testbestellungen, um sich mit dem Workflow vertraut zu machen, bevor Sie alle Ihre Shop-Bestellungen verarbeiten."
+
+  # Etsy Integration page
+  etsy_integration:
+    title: "Etsy-Integrationsleitfaden"
+    intro: "Diese Anleitung führt Sie durch den Prozess der Verbindung Ihres Etsy-Shops mit SHOP2LASER, wodurch Sie Bestellungen automatisch importieren und Laserdaten erstellen können."
+    prerequisites:
+      title: "Voraussetzungen"
+      item1: "Ein aktiver Etsy-Shop mit Administratorzugriff"
+      item2: "Ein SHOP2LASER-Konto mit einem aktiven Abonnement"
+    step1:
+      title: "Schritt 1: Etsy-API-Schlüssel generieren"
+      description: "Um SHOP2LASER mit Ihrem Etsy-Shop zu verbinden, benötigen Sie API-Schlüssel:"
+      item1: "Melden Sie sich bei Ihrem Etsy-Konto an"
+      item2: "Gehen Sie zu \"Shop Manager\" > \"Einstellungen\" > \"Optionen\" > \"API-Zugriff\""
+      item3: "Klicken Sie auf \"Neue App erstellen\""
+      item4: "Füllen Sie die erforderlichen Informationen aus:"
+      item4_1: "App-Name: \"SHOP2LASER Integration\" (oder ein Name Ihrer Wahl)"
+      item4_2: "Beschreibung: \"Integration zur Automatisierung von Laserdaten aus Etsy-Bestellungen\""
+      item4_3: "Weiterleitungs-URL: Als Standard belassen"
+      item5: "Klicken Sie auf \"App erstellen\""
+      item6: "Kopieren Sie Ihren \"Keystring\" und \"Shared Secret\" - Sie benötigen diese für den nächsten Schritt"
+    warning: "Halten Sie Ihre API-Schlüssel sicher. Teilen Sie sie nicht mit anderen und legen Sie sie nicht in öffentlichen Repositories offen."
+    step2:
+      title: "Schritt 2: Etsy mit SHOP2LASER verbinden"
+      description: "Nachdem Sie Ihre Etsy-API-Schlüssel haben, können Sie Ihren Shop mit SHOP2LASER verbinden:"
+      item1: "Melden Sie sich bei Ihrem SHOP2LASER-Konto an"
+      item2: "Gehen Sie zu \"Profil\" > \"API-Anmeldedaten\""
+      item3: "Klicken Sie auf \"Neue API-Anmeldedaten hinzufügen\""
+      item4: "Wählen Sie \"Etsy\" aus dem Dropdown-Menü"
+      item5: "Geben Sie Ihren Keystring in das Feld \"API-Schlüssel\" ein"
+      item6: "Geben Sie Ihr Shared Secret in das Feld \"API-Geheimnis\" ein"
+      item7: "Klicken Sie auf \"Speichern\""
+    step3:
+      title: "Schritt 3: Bestellungssynchronisation konfigurieren"
+      description: "Nach der Verbindung Ihres Etsy-Shops müssen Sie konfigurieren, wie Bestellungen synchronisiert werden:"
+      item1: "Gehen Sie zu \"Einstellungen\" > \"Bestellungssynchronisation\""
+      item2: "Aktivieren Sie \"Automatischer Bestellungsimport\""
+      item3: "Legen Sie die Synchronisierungshäufigkeit fest (wir empfehlen alle 30 Minuten)"
+      item4: "Konfigurieren Sie, welche Bestellungsstatus importiert werden sollen (typischerweise \"Bezahlte\" Bestellungen)"
+      item5: "Klicken Sie auf \"Einstellungen speichern\""
+    testing:
+      title: "Testen der Integration"
+      description: "Um zu überprüfen, ob Ihre Etsy-Integration korrekt funktioniert:"
+      item1: "Gehen Sie zu \"Bestellungen\" > \"Bestellungen importieren\""
+      item2: "Klicken Sie auf \"Manueller Import\", um eine sofortige Synchronisierung auszulösen"
+      item3: "Überprüfen Sie, ob Ihre Etsy-Bestellungen in der Bestellungsliste erscheinen"
+    troubleshooting:
+      title: "Fehlerbehebung"
+      description: "Wenn Sie Probleme mit Ihrer Etsy-Integration haben:"
+      item1: "Überprüfen Sie, ob Ihre API-Schlüssel korrekt eingegeben wurden"
+      item2: "Prüfen Sie, ob Ihre Etsy-App genehmigt und aktiv ist"
+      item3: "Stellen Sie sicher, dass Ihr SHOP2LASER-Abonnement aktiv ist"
+      item4: "Überprüfen Sie die Synchronisierungsprotokolle auf spezifische Fehlermeldungen"
+    note: "Für zusätzliche Unterstützung kontaktieren Sie bitte unser Support-Team unter support@example.com"
+
+  # Laser Setup page
+  laser_setup:
+    title: "Laser-Einrichtungsleitfaden"
+    intro: "Die richtige Konfiguration Ihrer Lasereinstellungen ist entscheidend für optimale Ergebnisse mit SHOP2LASER. Diese Anleitung führt Sie durch den Prozess der Einrichtung Ihres Lasers in unserem System."
+    adding_laser:
+      title: "Einen neuen Laser hinzufügen"
+      description: "Um einen neuen Laser zu Ihrem SHOP2LASER-Konto hinzuzufügen:"
+      item1: "Navigieren Sie zu \"Einrichtung\" > \"Laser\" in der Seitenleiste"
+      item2: "Klicken Sie auf die Schaltfläche \"Neuen Laser hinzufügen\""
+      item3: "Füllen Sie die erforderlichen Informationen aus (siehe Details unten)"
+      item4: "Klicken Sie auf \"Speichern\", um den Laser zu Ihrem Konto hinzuzufügen"
+    laser_details:
+      title: "Laserdetails"
+      description: "Beim Hinzufügen eines Lasers müssen Sie die folgenden Informationen angeben:"
+      basic_info:
+        title: "Grundlegende Informationen"
+        item1: "<strong>Lasername</strong>: Ein beschreibender Name zur Identifizierung Ihres Lasers (z.B. \"Werkstatt-CO₂-Laser\", \"Faserlaser 30W\")"
+        item2: "<strong>Lasertyp</strong>: Wählen Sie den Typ des Lasers, den Sie verwenden (CO₂, Faser, Diode, usw.)"
+        item3: "<strong>Hersteller</strong>: Die Marke oder der Hersteller Ihrer Lasermaschine (optional)"
+        item4: "<strong>Modell</strong>: Das spezifische Modell Ihrer Lasermaschine (optional)"
+      work_area:
+        title: "Arbeitsbereichsabmessungen"
+        item1: "<strong>Breite</strong>: Die Breite des Arbeitsbereichs Ihres Lasers in Millimetern"
+        item2: "<strong>Höhe</strong>: Die Höhe des Arbeitsbereichs Ihres Lasers in Millimetern"
+        item3: "<strong>Ursprungsposition</strong>: Die Position des Ursprungs (0,0) auf Ihrem Laser (oben links, unten links, usw.)"
+        note: "Wichtig: Genaue Arbeitsbereichsabmessungen sind entscheidend für die korrekte Auftragsgenerierung. Messen Sie den Arbeitsbereich Ihres Lasers sorgfältig oder konsultieren Sie die Dokumentation Ihres Lasers für präzise Abmessungen."
+      software:
+        title: "Software-Einstellungen"
+        item1: "<strong>Software</strong>: Wählen Sie die Software, die Sie mit Ihrem Laser verwenden (Lightburn, RDWorks, usw.)"
+        item2: "<strong>Dateiformat</strong>: Wählen Sie das bevorzugte Dateiformat für Ihre Laserdaten (SVG, AI, PDF, usw.)"
+    advanced_settings:
+      title: "Erweiterte Einstellungen"
+      description: "Für eine präzisere Kontrolle über Ihre Laserdaten können Sie diese erweiterten Einstellungen konfigurieren:"
+      material_presets:
+        title: "Material-Voreinstellungen"
+        description: "Material-Voreinstellungen ermöglichen es Ihnen, optimale Lasereinstellungen für verschiedene Materialien zu speichern:"
+        item1: "Klicken Sie auf den Tab \"Material-Voreinstellungen\" in Ihren Lasereinstellungen"
+        item2: "Klicken Sie auf \"Neues Material hinzufügen\""
+        item3: "Geben Sie den Materialnamen ein (z.B. \"3mm Sperrholz\", \"Acryl 5mm\")"
+        item4: "Konfigurieren Sie die Einstellungen für dieses Material:"
+        item4_1: "Leistungseinstellungen für Schneiden und Gravieren"
+        item4_2: "Geschwindigkeitseinstellungen für Schneiden und Gravieren"
+        item4_3: "Anzahl der erforderlichen Durchgänge"
+        item4_4: "Fokuseinstellungen (falls zutreffend)"
+        item5: "Klicken Sie auf \"Speichern\", um die Material-Voreinstellung hinzuzufügen"
+      calibration:
+        title: "Kalibrierung"
+        description: "Eine ordnungsgemäße Kalibrierung stellt sicher, dass Ihre Laserdaten genau dimensioniert sind:"
+        item1: "Klicken Sie auf den Tab \"Kalibrierung\" in Ihren Lasereinstellungen"
+        item2: "Generieren Sie ein Kalibrierungstestmuster, indem Sie auf \"Kalibrierungsmuster generieren\" klicken"
+        item3: "Laden Sie das Kalibrierungsmuster herunter und führen Sie es auf Ihrem Laser aus"
+        item4: "Messen Sie die tatsächlichen Abmessungen des Musters nach dem Schneiden"
+        item5: "Geben Sie die gemessenen Werte in das Kalibrierungsformular ein"
+        item6: "Klicken Sie auf \"Kalibrierung speichern\", um die Kalibrierung auf Ihren Laser anzuwenden"
+    managing_lasers:
+      title: "Verwaltung mehrerer Laser"
+      description: "Wenn Sie mehrere Lasermaschinen haben, können Sie alle zu SHOP2LASER hinzufügen und bei der Erstellung von Aufträgen einfach zwischen ihnen wechseln:"
+      item1: "Fügen Sie jeden Laser gemäß den obigen Schritten hinzu"
+      item2: "Bei der Erstellung der Laserdaten wählen Sie den entsprechenden Laser aus dem Dropdown-Menü"
+      item3: "SHOP2LASER passt die Auftragseinstellungen automatisch basierend auf der Konfiguration des ausgewählten Lasers an"
+    troubleshooting:
+      title: "Fehlerbehebung"
+      description: "Wenn Sie Probleme mit Ihrer Lasereinrichtung haben:"
+      item1: "<strong>Falsche Abmessungen</strong>: Überprüfen Sie Ihre Arbeitsbereichsabmessungen und Kalibrierungseinstellungen"
+      item2: "<strong>Dateikompatibilität</strong>: Stellen Sie sicher, dass Sie die richtige Software und das richtige Dateiformat für Ihren Laser ausgewählt haben"
+      item3: "<strong>Ursprungsposition</strong>: Überprüfen Sie, ob die Ursprungsposition mit der tatsächlichen Konfiguration Ihres Lasers übereinstimmt"
+    tip: "Tipp: Erstellen Sie nach der Einrichtung Ihres Lasers einen Testauftrag mit einfachen Formen, um zu überprüfen, ob alles korrekt funktioniert, bevor Sie Kundenaufträge verarbeiten."
+
+  # Book Demo page
+  book_demo:
+    title: "Demo buchen"
+    intro: "Entdecken Sie, wie Shop2Laser Ihre Laserprozesse revolutionieren kann. Vereinbaren Sie eine kostenlose, personalisierte Demo mit unserem Expertenteam."
+    cta:
+      title: "Bereit für Ihre Demo?"
+      description: "Klicken Sie unten, um das Demo-Formular auszufüllen und einen Termin zu vereinbaren."
+      button: "Demo jetzt buchen"
+    what_to_expect:
+      title: "Was Sie erwarten können"
+      intro: "In Ihrer persönlichen Demo zeigen wir Ihnen:"
+    benefits:
+      analysis:
+        title: "Geschäftsziele-Analyse"
+        description: "Wir analysieren gemeinsam Ihre spezifischen Anforderungen und Herausforderungen."
+      efficiency:
+        title: "Bis zu 80% Zeitersparnis"
+        description: "Erfahren Sie, wie Sie Ihre Laserprozesse automatisieren und optimieren können."
+      integration:
+        title: "Multi-Channel Integration"
+        description: "Verbinden Sie Etsy, Amazon, Shopify und weitere Plattformen nahtlos."
+      best_practices:
+        title: "Branchenspezifische Best Practices"
+        description: "Profitieren Sie von bewährten Lösungen aus Ihrer Branche."
+    process:
+      title: "So läuft Ihre Demo ab"
+      step1:
+        title: "Formular ausfüllen"
+        description: "Teilen Sie uns Ihre Kontaktdaten und Geschäftsanforderungen mit."
+      step2:
+        title: "Terminvereinbarung"
+        description: "Unser Team kontaktiert Sie innerhalb von 24 Stunden zur Terminvereinbarung."
+      step3:
+        title: "Personalisierte Demo"
+        description: "Erleben Sie Shop2Laser in einer 30-45 minütigen Online-Demo, die auf Ihre Bedürfnisse zugeschnitten ist."
+    faq:
+      title: "Häufig gestellte Fragen"
+      duration:
+        question: "Wie lange dauert die Demo?"
+        answer: "Eine typische Demo dauert 30-45 Minuten, abhängig von Ihren spezifischen Fragen und Anforderungen."
+      preparation:
+        question: "Muss ich mich auf die Demo vorbereiten?"
+        answer: "Nein, keine spezielle Vorbereitung erforderlich. Es ist hilfreich, wenn Sie Fragen zu Ihren aktuellen Laserprozessen mitbringen."
+      cost:
+        question: "Kostet die Demo etwas?"
+        answer: "Nein, die Demo ist völlig kostenlos und unverbindlich."

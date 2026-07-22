@@ -1,0 +1,113 @@
+# Laser Entity Translations
+
+# General Fields
+laser.field.id: 'ID'
+laser.field.name: 'Name'
+laser.field.work_surface_width: 'Work Surface Width ↔'
+laser.field.work_surface_height: 'Work Surface Height ↕'
+laser.field.export_folder: 'Hotfolder (export folder)'
+laser.field.details: 'Details'
+laser.field.actions: 'Actions'
+laser.field.associated_grids: 'Linked Grids'
+
+# Form
+laser.form.type: 'Device Type'
+laser.form.type_laser: 'Laser'
+laser.form.type_plotter: 'Plotter'
+laser.form.name: 'Name'
+laser.form.work_surface_width: 'Work Surface Width ↔'
+laser.form.work_surface_height: 'Work Surface Height ↕'
+laser.form.export_folder: 'Hotfolder (export folder)'
+laser.form.export_folder_help: 'Folder name for automatic data export (automatically generated from the name if empty)'
+laser.form.manufacturer: 'Manufacturer/ Controller'
+laser.form.manufacturer_placeholder: 'No selection'
+laser.form.model: 'Model'
+laser.form.model_placeholder: 'No selection'
+laser.form.firmware_version: 'Firmware Version'
+laser.form.firmware_version_help: 'The firmware version of the Epilog laser (e.g. 1.2.3)'
+laser.form.ip_address: 'IP Address'
+laser.form.ip_address_help: 'IP address of the Epilog laser on the network'
+laser.form.svg_mode: 'SVG Mode'
+laser.form.svg_mode_help: 'Determines how data are scaled during export'
+laser.form.save: 'Save'
+laser.form.islinked: 'The device is linked to grids, so it cant be resized. Unlink it to resize it, and then relink it if necessary.'
+laser.form.isunlocked: 'Changing the export folder can lead to data loss. Talk to your IT department before changing.'
+
+# SVG Modes
+laser.svg_mode.dpi_72: '72 DPI (Standard)'
+laser.svg_mode.dpi_96: '96 DPI'
+laser.svg_mode.transform: 'Transform (Illustrator)'
+
+# Origin Point
+laser.form.origin_point: 'Origin Point'
+laser.form.origin_point_help: 'Determines the origin point (0,0) of the device'
+laser.origin_point.top_left: 'Top left'
+laser.origin_point.bottom_right: 'Bottom right'
+
+flash:
+  laser_saved_successfully: 'The device was successfully saved.'
+
+# Index Page
+laser.index.title: 'Devices'
+laser.index.heading: 'Devices'
+laser.index.no_records: 'No devices found.'
+
+# Pagination
+laser.list.pagination_previous: 'Previous'
+laser.list.pagination_next: 'Next'
+laser.list.pagination_first: 'First'
+laser.list.pagination_last: 'Last'
+laser.list.pagination_page: 'Page'
+laser.list.pagination_of: 'of'
+laser.list.pagination_total: 'entries'
+laser.list.pagination_showing: 'Showing'
+laser.list.pagination_to: 'to'
+laser.list.pagination_entries: 'entries'
+
+# Show Page
+laser.show.title: 'Device Details'
+laser.show.no_grids: 'No grids linked.'
+
+# Edit Page
+laser.edit.title: 'Edit Device'
+laser.edit.heading: 'Edit Device'
+
+# New Page
+laser.new.title: 'New Device'
+laser.new.heading: 'Add Device'
+
+# Actions
+laser.action.show: 'Show'
+laser.action.edit: 'Edit'
+laser.action.delete: 'Delete'
+laser.action.create: 'Add Device'
+laser.action.update: 'Save'
+laser.action.back_to_list: 'Back to List'
+
+# Flash Messages
+laser.flash.created: 'Device was successfully created.'
+laser.flash.updated: 'Device was successfully updated.'
+laser.flash.deleted: 'Device was successfully deleted.'
+
+# Confirmations
+laser.delete_confirm: 'Are you sure you want to delete this device?'
+laser.action.cancel: 'Cancel'
+laser.action.confirm: 'Yes, delete'
+laser.delete.disabled_tooltip: 'This device cannot be deleted because it is being used by one or more grids.'
+
+# Grid Form
+grid.form.laser_placeholder: 'Select a device'
+
+# OMTech Advertisement
+omtech.ad.label: 'Ad from OMTech'
+omtech.ad.heading: 'More orders? Higher standards? You need power!'
+omtech.ad.text1: 'The <strong>Pronto-75</strong> delivers 150 W of CO₂ laser power on a spacious 1600×1000 mm surface—for everyone who wants to work faster, more precisely, and more professionally.'
+omtech.ad.text2: 'Now for <strong class="text-green-600 text-lg">€8,999.99</strong> instead of <s>€9,999.99</s>—<strong class="text-red-600">Save €1,000</strong>!'
+omtech.ad.cta: 'Get top-tier performance now'
+
+# Hot Folder Warnings
+laser.hotfolder.duplicate_warning: 'This hot folder is used by multiple devices'
+laser.hotfolder.duplicate_tooltip: 'Warning: The hot folder "%folder%" is used by multiple devices.'
+
+# Validation
+laser.validation.invalid_ip_address: 'Invalid IP address format. Please enter a valid IPv4 or IPv6 address.'

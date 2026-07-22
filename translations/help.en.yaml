@@ -1,0 +1,248 @@
+help:
+  title: "Help Center"
+  heading: "Help Center"
+  navigation:
+    title: "Documentation"
+    overview: "Overview"
+    getting_started: "Getting Started"
+    etsy_integration: "Etsy Integration"
+    laser_setup: "Laser Setup"
+    shop_integrations: "Shop Integrations"
+    shopify_integration: 'Shopify Integration'
+    book_demo: "Book Demo"
+
+  # Index page
+  index:
+    title: "Help with automating your individual laser jobs"
+    intro: "Welcome to the SHOP2LASER Help Center. Here you'll find documentation, guides, and answers to common questions about using our platform."
+    read_more: "Read more"
+    getting_started:
+      title: "Getting Started"
+      description: "Learn the basics of SHOP2LASER and how to set up your account."
+    etsy_integration:
+      title: "Etsy Integration"
+      description: "Learn how to connect your Etsy shop to SHOP2LASER."
+    laser_setup:
+      title: "Laser Setup"
+      description: "Configure your laser settings for optimal results."
+    contact_support:
+      title: "Need More Help?"
+      description: "Can't find what you're looking for? Contact our support team."
+      link: "Contact Support"
+
+  # Getting Started page
+  getting_started:
+    title: "Getting Started with SHOP2LASER"
+    intro: "Welcome to SHOP2LASER! This guide will help you get started with our platform and show you how to set up your account for success."
+    account_setup:
+      title: "Account Setup"
+      description: "After signing up for SHOP2LASER, follow these steps to set up your account:"
+      item1: "Complete your profile information, including your company name and contact details"
+      item2: "Choose a subscription plan that fits your business needs"
+      item3: "Set up your payment method"
+    laser_setup:
+      title: "Laser Setup"
+      description: "To start creating laser jobs, you need to configure your laser settings:"
+      item1: "Go to \"Setup\" > \"Lasers\""
+      item2: "Click \"Add New Laser\""
+      item3: "Enter your laser's specifications, including:"
+      item3_1: "Laser name (e.g., \"Main Workshop Laser\")"
+      item3_2: "Laser type (CO₂, Fiber, Diode, etc.)"
+      item3_3: "Work area dimensions"
+      item3_4: "Software used (Lightburn, RDWorks, etc.)"
+      item4: "Click \"Save\""
+      note: "For detailed instructions on laser configuration, see our <a href=\"{{ path('app_help_laser_setup') }}\" class=\"text-blue-600 dark:text-blue-400 hover:underline\">Laser Setup Guide</a>."
+    shop_integration:
+      title: "Shop Integration"
+      description: "Connect your online shop to automatically import orders:"
+      item1: "Go to \"Profile\" > \"API Credentials\""
+      item2: "Click \"Add New API Credential\""
+      item3: "Select your shop platform (Etsy, Shopify, WooCommerce, etc.)"
+      item4: "Follow the platform-specific instructions to connect your shop"
+      note: "For Etsy-specific instructions, see our <a href=\"{{ path('app_help_etsy_integration') }}\" class=\"text-blue-600 dark:text-blue-400 hover:underline\">Etsy Integration Guide</a>."
+    first_order:
+      title: "Processing Your First Order"
+      description: "Once your shop is connected, you can start processing orders:"
+      item1: "Go to \"Orders\" to view imported orders"
+      item2: "Select an order to process"
+      item3: "Click \"Create Laser Job\""
+      item4: "Configure the job settings and layout"
+      item5: "Click \"Generate Job\""
+      item6: "Download the generated files for your laser software"
+    next_steps:
+      title: "Next Steps"
+      description: "After setting up the basics, explore these advanced features:"
+      item1: "<strong>Custom Templates</strong>: Create templates for frequently used designs"
+      item2: "<strong>Batch Processing</strong>: Process multiple orders at once"
+      item3: "<strong>Automatic Tasks</strong>: Set up rules for automatic job creation"
+      item4: "<strong>Jig Generation</strong>: Create positioning jigs for consistent results"
+    tip: "Tip: Start with a few test orders to get familiar with the workflow before processing all your shop orders."
+
+  # Etsy Integration page
+  etsy_integration:
+    title: "Etsy Integration Guide"
+    intro: "This guide will walk you through the process of connecting your Etsy shop to SHOP2LASER, allowing you to automatically import orders and create laser jobs."
+    prerequisites:
+      title: "Prerequisites"
+      item1: "An active Etsy shop with admin access"
+      item2: "A SHOP2LASER account with an active subscription"
+    step1:
+      title: "Step 1: Generate Etsy API Keys"
+      description: "To connect SHOP2LASER with your Etsy shop, you'll need to create API keys:"
+      item1: "Log in to your Etsy account"
+      item2: "Go to \"Shop Manager\" > \"Settings\" > \"Options\" > \"API Access\""
+      item3: "Click \"Create a New App\""
+      item4: "Fill in the required information:"
+      item4_1: "App Name: \"SHOP2LASER Integration\" (or any name you prefer)"
+      item4_2: "Description: \"Integration for automating laser jobs from Etsy orders\""
+      item4_3: "Redirect URL: Leave as default"
+      item5: "Click \"Create App\""
+      item6: "Copy your \"Keystring\" and \"Shared Secret\" - you'll need these for the next step"
+    warning: "Keep your API keys secure. Do not share them with anyone or expose them in public repositories."
+    step2:
+      title: "Step 2: Connect Etsy to SHOP2LASER"
+      description: "Now that you have your Etsy API keys, you can connect your shop to SHOP2LASER:"
+      item1: "Log in to your SHOP2LASER account"
+      item2: "Go to \"Profile\" > \"API Credentials\""
+      item3: "Click \"Add New API Credential\""
+      item4: "Select \"Etsy\" from the dropdown menu"
+      item5: "Enter your Keystring in the \"API Key\" field"
+      item6: "Enter your Shared Secret in the \"API Secret\" field"
+      item7: "Click \"Save\""
+    step3:
+      title: "Step 3: Configure Order Synchronization"
+      description: "After connecting your Etsy shop, you need to configure how orders are synchronized:"
+      item1: "Go to \"Settings\" > \"Order Synchronization\""
+      item2: "Enable \"Automatic Order Import\""
+      item3: "Set the synchronization frequency (we recommend every 30 minutes)"
+      item4: "Configure which order statuses to import (typically \"Paid\" orders)"
+      item5: "Click \"Save Settings\""
+    testing:
+      title: "Testing the Integration"
+      description: "To verify that your Etsy integration is working correctly:"
+      item1: "Go to \"Orders\" > \"Import Orders\""
+      item2: "Click \"Manual Import\" to trigger an immediate synchronization"
+      item3: "Check that your Etsy orders appear in the Orders list"
+    troubleshooting:
+      title: "Troubleshooting"
+      description: "If you encounter issues with your Etsy integration:"
+      item1: "Verify that your API keys are entered correctly"
+      item2: "Check that your Etsy app is approved and active"
+      item3: "Ensure your SHOP2LASER subscription is active"
+      item4: "Review the synchronization logs for specific error messages"
+    note: "For additional assistance, please contact our support team at support@example.com"
+
+  # Laser Setup page
+  laser_setup:
+    title: "Laser Setup Guide"
+    intro: "Properly configuring your laser settings is essential for achieving optimal results with SHOP2LASER. This guide will walk you through the process of setting up your laser in our system."
+    adding_laser:
+      title: "Adding a New Laser"
+      description: "To add a new laser to your SHOP2LASER account:"
+      item1: "Navigate to \"Setup\" > \"Lasers\" in the sidebar"
+      item2: "Click the \"Add New Laser\" button"
+      item3: "Fill in the required information (see details below)"
+      item4: "Click \"Save\" to add the laser to your account"
+    laser_details:
+      title: "Laser Details"
+      description: "When adding a laser, you'll need to provide the following information:"
+      basic_info:
+        title: "Basic Information"
+        item1: "<strong>Laser Name</strong>: A descriptive name to identify your laser (e.g., \"Workshop CO₂ Laser\", \"Fiber Laser 30W\")"
+        item2: "<strong>Laser Type</strong>: Select the type of laser you're using (CO₂, Fiber, Diode, etc.)"
+        item3: "<strong>Manufacturer</strong>: The brand or manufacturer of your laser machine (optional)"
+        item4: "<strong>Model</strong>: The specific model of your laser machine (optional)"
+      work_area:
+        title: "Work Area Dimensions"
+        item1: "<strong>Width</strong>: The width of your laser's work area in millimeters"
+        item2: "<strong>Height</strong>: The height of your laser's work area in millimeters"
+        item3: "<strong>Origin Position</strong>: The location of the origin (0,0) point on your laser (top-left, bottom-left, etc.)"
+        note: "Important: Accurate work area dimensions are crucial for proper job generation. Measure your laser's work area carefully or consult your laser's documentation for precise dimensions."
+      software:
+        title: "Software Settings"
+        item1: "<strong>Software</strong>: Select the software you use with your laser (Lightburn, RDWorks, etc.)"
+        item2: "<strong>File Format</strong>: Choose the preferred file format for your laser jobs (SVG, AI, PDF, etc.)"
+    advanced_settings:
+      title: "Advanced Settings"
+      description: "For more precise control over your laser jobs, you can configure these advanced settings:"
+      material_presets:
+        title: "Material Presets"
+        description: "Material presets allow you to save optimal laser settings for different materials:"
+        item1: "Click on the \"Material Presets\" tab in your laser settings"
+        item2: "Click \"Add New Material\""
+        item3: "Enter the material name (e.g., \"3mm Plywood\", \"Acrylic 5mm\")"
+        item4: "Configure the settings for this material:"
+        item4_1: "Power settings for cutting and engraving"
+        item4_2: "Speed settings for cutting and engraving"
+        item4_3: "Number of passes required"
+        item4_4: "Focus settings (if applicable)"
+        item5: "Click \"Save\" to add the material preset"
+      calibration:
+        title: "Calibration"
+        description: "Proper calibration ensures that your laser jobs are accurately sized:"
+        item1: "Click on the \"Calibration\" tab in your laser settings"
+        item2: "Generate a calibration test pattern by clicking \"Generate Calibration Pattern\""
+        item3: "Download and run the calibration pattern on your laser"
+        item4: "Measure the actual dimensions of the pattern after cutting"
+        item5: "Enter the measured values in the calibration form"
+        item6: "Click \"Save Calibration\" to apply the calibration to your laser"
+    managing_lasers:
+      title: "Managing Multiple Lasers"
+      description: "If you have multiple laser machines, you can add all of them to SHOP2LASER and easily switch between them when creating jobs:"
+      item1: "Add each laser following the steps above"
+      item2: "When creating a laser job, select the appropriate laser from the dropdown menu"
+      item3: "SHOP2LASER will automatically adjust the job settings based on the selected laser's configuration"
+    troubleshooting:
+      title: "Troubleshooting"
+      description: "If you encounter issues with your laser setup:"
+      item1: "<strong>Incorrect Dimensions</strong>: Double-check your work area dimensions and calibration settings"
+      item2: "<strong>File Compatibility</strong>: Ensure you've selected the correct software and file format for your laser"
+      item3: "<strong>Origin Position</strong>: Verify that the origin position matches your laser's actual configuration"
+    tip: "Tip: After setting up your laser, create a test job with simple shapes to verify that everything is working correctly before processing customer orders."
+
+  # Book Demo page
+  book_demo:
+    title: "Book a Demo"
+    intro: "Discover how Shop2Laser can revolutionize your laser processes. Schedule a free, personalized demo with our expert team."
+    cta:
+      title: "Ready for Your Demo?"
+      description: "Click below to fill out the demo form and schedule an appointment."
+      button: "Book Demo Now"
+    what_to_expect:
+      title: "What to Expect"
+      intro: "In your personalized demo, we'll show you:"
+    benefits:
+      analysis:
+        title: "Business Goals Analysis"
+        description: "We'll analyze your specific requirements and challenges together."
+      efficiency:
+        title: "Up to 80% Time Savings"
+        description: "Learn how to automate and optimize your laser processes."
+      integration:
+        title: "Multi-Channel Integration"
+        description: "Connect Etsy, Amazon, Shopify and other platforms seamlessly."
+      best_practices:
+        title: "Industry-Specific Best Practices"
+        description: "Benefit from proven solutions in your industry."
+    process:
+      title: "How Your Demo Works"
+      step1:
+        title: "Fill Out Form"
+        description: "Share your contact details and business requirements with us."
+      step2:
+        title: "Schedule Appointment"
+        description: "Our team will contact you within 24 hours to schedule your demo."
+      step3:
+        title: "Personalized Demo"
+        description: "Experience Shop2Laser in a 30-45 minute online demo tailored to your needs."
+    faq:
+      title: "Frequently Asked Questions"
+      duration:
+        question: "How long does the demo take?"
+        answer: "A typical demo lasts 30-45 minutes, depending on your specific questions and requirements."
+      preparation:
+        question: "Do I need to prepare for the demo?"
+        answer: "No special preparation required. It's helpful if you bring questions about your current laser processes."
+      cost:
+        question: "Does the demo cost anything?"
+        answer: "No, the demo is completely free and without obligation."

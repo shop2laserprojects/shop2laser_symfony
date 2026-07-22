@@ -1,0 +1,161 @@
+{% extends 'profile/_layout.html.twig' %}
+
+{% block title %}API Token for Orders{% endblock %}
+
+{% block profile_content %}
+    <div data-controller="api-token">
+        <h1 class="text-3xl font-semibold text-gray-900 mb-4">{{ 'api_token.title'|trans({}, 'api_token') }}</h1>
+
+        <div class="bg-white shop2laserclass rounded-lg shadow p-4 mb-4">
+            <!-- Create New Token Form -->
+                    <h3 class="text-2xl font-semibold text-black mb-4">{{ 'api_token.create.title'|trans({}, 'api_token') }}</h3>
+
+                    <form data-api-token-target="createForm" data-action="submit->api-token#submitForm"
+                          class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="token-name"
+                                       class="block text-sm font-medium text-gray-700 mb-1">{{ 'api_token.create.name_label'|trans({}, 'api_token') }}</label>
+                                <input type="text" id="token-name" name="name" required minlength="3"
+                                       class="w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm"
+                                       placeholder="{{ 'api_token.create.name_placeholder'|trans({}, 'api_token') }}">
+                            </div>
+
+                                    <div>
+                                        <label for="rate-limit" class="block text-sm font-medium text-gray-700 mb-1">{{ 'api_token.create.rate_limit_label'|trans({}, 'api_token') }}</label>
+                                        <select id="rate-limit" name="rate_limit"
+                                                class="w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm">
+                                            <option value="10">{{ 'api_token.create.rate_limit_10'|trans({}, 'api_token') }}</option>
+                                            <option value="50">{{ 'api_token.create.rate_limit_50'|trans({}, 'api_token') }}</option>
+                                            <option value="100" selected>{{ 'api_token.create.rate_limit_100'|trans({}, 'api_token') }}</option>
+                                            <option value="500">{{ 'api_token.create.rate_limit_500'|trans({}, 'api_token') }}</option>
+                                            <option value="1000">{{ 'api_token.create.rate_limit_1000'|trans({}, 'api_token') }}</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="expiry-days" class="block text-sm font-medium text-gray-700 mb-1">{{ 'api_token.create.expiry_label'|trans({}, 'api_token') }}</label>
+                                    <select id="expiry-days" name="expiry_days"
+                                            class="w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm">
+                                        <option value="">{{ 'api_token.create.expiry_never'|trans({}, 'api_token') }}</option>
+                                        <option value="30">{{ 'api_token.create.expiry_30'|trans({}, 'api_token') }}</option>
+                                        <option value="90">{{ 'api_token.create.expiry_90'|trans({}, 'api_token') }}</option>
+                                        <option value="365">{{ 'api_token.create.expiry_365'|trans({}, 'api_token') }}</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="ip-whitelist" class="block text-sm font-medium text-gray-700 mb-1">{{ 'api_token.create.ip_whitelist_label'|trans({}, 'api_token') }}</label>
+                                    <input type="text" id="ip-whitelist" name="ip_whitelist"
+                                           class="w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm"
+                                           placeholder="{{ 'api_token.create.ip_whitelist_placeholder'|trans({}, 'api_token') }}">
+                                </div>
+
+                                <button type="submit"
+                                        class="inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                                                   <span class="block">
+                <svg id="Ebene_1" data-name="Ebene 1" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+                <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                <g>
+                <rect x="4.61" y="2.6" width="0.13" height="4.15"></rect>
+                <rect x="4.61" y="2.6" width="0.13" height="4.15" transform="translate(9.35 0) rotate(90)"></rect>
+                </g>
+                </svg>
+                </span>{{ 'api_token.create.submit_button'|trans({}, 'api_token') }}
+                                </button>
+                            </form>
+
+                    <!-- Token Display Modal -->
+                <div data-api-token-target="modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden"
+                     style="z-index: 50;">
+                        <div class="flex items-center justify-center min-h-screen p-4">
+                            <div class="bg-white rounded-lg max-w-md w-full p-6">
+                                <h3 class="text-2xl font-semibold text-black">{{ 'api_token.modal.title'|trans({}, 'api_token') }}</h3>
+
+                                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                                    <p class="text-sm text-yellow-800">
+                                        {{ 'api_token.modal.warning'|trans({}, 'api_token')|raw }}
+                                    </p>
+                                </div>
+
+                                <div class="bg-gray-50 p-3 rounded-lg mb-4">
+                                    <div class="flex items-center space-x-2">
+                                        <code data-api-token-target="tokenDisplay"
+                                              class="block bg-white p-2 rounded border text-sm font-mono break-all"></code>
+                                        <button data-api-token-target="copyButton"
+                                                data-action="click->api-token#copyToken"
+                                                class="bg-gray-100 hover:bg-gray-200 p-2 rounded"
+                                                title="Copy to clipboard">
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+                                <button data-api-token-target="closeModal" data-action="click->api-token#closeModal"
+                                        class="w-full bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700">
+                                    {{ 'api_token.modal.close_button'|trans({}, 'api_token') }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Existing Tokens -->
+                    <div class="">
+                        <h2 class="text-2xl font-semibold text-black mt-10 mb-3">{{ 'api_token.list.title'|trans({}, 'api_token') }}</h2>
+
+                        <div data-api-token-target="tokensList" class="space-y-4">
+                            <!-- Tokens will be loaded here via JavaScript -->
+                            <div class="text-center py-8 text-gray-500">
+                                {{ 'api_token.list.loading'|trans({}, 'api_token') }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Usage Instructions -->
+                        <h3 class="text-2xl font-semibold text-black mt-10 mb-3">{{ 'api_token.usage.authentication.title'|trans({}, 'api_token') }}</h3>
+
+                        <div class="space-y-4">
+                            <div>
+                                <pre class="bg-green-800 text-white p-3 rounded-lg text-sm overflow-x-auto mb-3"><code>{{ 'api_token.usage.authentication.description'|trans({}, 'api_token') }}</code></pre>
+                                <pre class="bg-green-600 text-white p-3 rounded-lg text-sm overflow-x-auto"><code>{{ 'api_token.usage.authentication.alternative'|trans({}, 'api_token')|raw }}</code></pre>
+                            </div>
+
+                            <div>
+
+                                <h3 class="text-2xl font-semibold text-black mt-10 mb-3">{{ 'api_token.usage.documentation.title'|trans({}, 'api_token') }}</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 w-full">
+                                    <a href="/api/doc" target="_blank"
+                                       class="inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                                        {{ 'api_token.usage.documentation.interactive_docs'|trans({}, 'api_token') }}
+                                    </a>
+                                    <a href="/api/doc.json" target="_blank"
+                                       class="inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                                        {{ 'api_token.usage.documentation.openapi_json'|trans({}, 'api_token') }}
+                                    </a>
+                                    <a href="/api/doc.yaml" target="_blank"
+                                       class="inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                                        {{ 'api_token.usage.documentation.openapi_yaml'|trans({}, 'api_token') }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+
+            <h3 class="text-2xl font-semibold text-black mt-10 mb-3">{{ 'api_token.usage.json_import.title'|trans({}, 'api_token') }}</h3>
+
+            <a href="https://example.com/order/import"
+               class="inline-flex items-center gap-2 px-3 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                {{ 'api_token.usage.json_import.link'|trans({}, 'api_token') }}
+            </a>
+
+
+
+                </div>
+
+
+
+        </div>
+    </div>
+
+
+{% endblock %}

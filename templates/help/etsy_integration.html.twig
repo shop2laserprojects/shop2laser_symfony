@@ -1,0 +1,113 @@
+{% extends 'help/_layout.html.twig' %}
+
+{% block help_content %}
+  <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ 'help.etsy_integration.title'|trans({}, 'help')|default('Etsy Integration Guide') }}</h2>
+  
+  <div class="prose prose-blue max-w-none dark:prose-invert">
+    <p class="lead">
+      {{ 'help.etsy_integration.intro'|trans({}, 'help')|default('This guide will walk you through the process of connecting your Etsy shop to Shop2Laser, allowing you to automatically import orders and create laser jobs.') }}
+    </p>
+    
+    <h3>{{ 'help.etsy_integration.prerequisites.title'|trans({}, 'help')|default('Prerequisites') }}</h3>
+    <ul>
+      <li>{{ 'help.etsy_integration.prerequisites.item1'|trans({}, 'help')|default('An active Etsy shop with admin access') }}</li>
+      <li>{{ 'help.etsy_integration.prerequisites.item2'|trans({}, 'help')|default('A Shop2Laser account with an active subscription') }}</li>
+    </ul>
+    
+    <h3>{{ 'help.etsy_integration.step1.title'|trans({}, 'help')|default('Step 1: Generate Etsy API Keys') }}</h3>
+    <p>
+      {{ 'help.etsy_integration.step1.description'|trans({}, 'help')|default('To connect Shop2Laser with your Etsy shop, you\'ll need to create API keys:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.etsy_integration.step1.item1'|trans({}, 'help')|default('Log in to your Etsy account') }}</li>
+      <li>{{ 'help.etsy_integration.step1.item2'|trans({}, 'help')|default('Go to "Shop Manager" > "Settings" > "Options" > "API Access"') }}</li>
+      <li>{{ 'help.etsy_integration.step1.item3'|trans({}, 'help')|default('Click "Create a New App"') }}</li>
+      <li>{{ 'help.etsy_integration.step1.item4'|trans({}, 'help')|default('Fill in the required information:') }}
+        <ul>
+          <li>{{ 'help.etsy_integration.step1.item4_1'|trans({}, 'help')|default('App Name: "Shop2Laser Integration" (or any name you prefer)') }}</li>
+          <li>{{ 'help.etsy_integration.step1.item4_2'|trans({}, 'help')|default('Description: "Integration for automating laser jobs from Etsy orders"') }}</li>
+          <li>{{ 'help.etsy_integration.step1.item4_3'|trans({}, 'help')|default('Redirect URL: Leave as default') }}</li>
+        </ul>
+      </li>
+      <li>{{ 'help.etsy_integration.step1.item5'|trans({}, 'help')|default('Click "Create App"') }}</li>
+      <li>{{ 'help.etsy_integration.step1.item6'|trans({}, 'help')|default('Copy your "Keystring" and "Shared Secret" - you\'ll need these for the next step') }}</li>
+    </ol>
+    
+    <div class="bg-yellow-50 dark:bg-yellow-900 border-l-4 border-yellow-400 p-4 my-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <p class="text-sm text-yellow-700 dark:text-yellow-200">
+            {{ 'help.etsy_integration.warning'|trans({}, 'help')|default('Keep your API keys secure. Do not share them with anyone or expose them in public repositories.') }}
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <h3>{{ 'help.etsy_integration.step2.title'|trans({}, 'help')|default('Step 2: Connect Etsy to Shop2Laser') }}</h3>
+    <p>
+      {{ 'help.etsy_integration.step2.description'|trans({}, 'help')|default('Now that you have your Etsy API keys, you can connect your shop to Shop2Laser:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.etsy_integration.step2.item1'|trans({}, 'help')|default('Log in to your Shop2Laser account') }}</li>
+      <li>{{ 'help.etsy_integration.step2.item2'|trans({}, 'help')|default('Go to "Profile" > "API Credentials"') }}</li>
+      <li>{{ 'help.etsy_integration.step2.item3'|trans({}, 'help')|default('Click "Add New API Credential"') }}</li>
+      <li>{{ 'help.etsy_integration.step2.item4'|trans({}, 'help')|default('Select "Etsy" from the dropdown menu') }}</li>
+      <li>{{ 'help.etsy_integration.step2.item5'|trans({}, 'help')|default('Enter your Keystring in the "API Key" field') }}</li>
+      <li>{{ 'help.etsy_integration.step2.item6'|trans({}, 'help')|default('Enter your Shared Secret in the "API Secret" field') }}</li>
+      <li>{{ 'help.etsy_integration.step2.item7'|trans({}, 'help')|default('Click "Save"') }}</li>
+    </ol>
+    
+    <h3>{{ 'help.etsy_integration.step3.title'|trans({}, 'help')|default('Step 3: Configure Order Synchronization') }}</h3>
+    <p>
+      {{ 'help.etsy_integration.step3.description'|trans({}, 'help')|default('After connecting your Etsy shop, you need to configure how orders are synchronized:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.etsy_integration.step3.item1'|trans({}, 'help')|default('Go to "Settings" > "Order Synchronization"') }}</li>
+      <li>{{ 'help.etsy_integration.step3.item2'|trans({}, 'help')|default('Enable "Automatic Order Import"') }}</li>
+      <li>{{ 'help.etsy_integration.step3.item3'|trans({}, 'help')|default('Set the synchronization frequency (we recommend every 30 minutes)') }}</li>
+      <li>{{ 'help.etsy_integration.step3.item4'|trans({}, 'help')|default('Configure which order statuses to import (typically "Paid" orders)') }}</li>
+      <li>{{ 'help.etsy_integration.step3.item5'|trans({}, 'help')|default('Click "Save Settings"') }}</li>
+    </ol>
+    
+    <h3>{{ 'help.etsy_integration.testing.title'|trans({}, 'help')|default('Testing the Integration') }}</h3>
+    <p>
+      {{ 'help.etsy_integration.testing.description'|trans({}, 'help')|default('To verify that your Etsy integration is working correctly:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.etsy_integration.testing.item1'|trans({}, 'help')|default('Go to "Orders" > "Import Orders"') }}</li>
+      <li>{{ 'help.etsy_integration.testing.item2'|trans({}, 'help')|default('Click "Manual Import" to trigger an immediate synchronization') }}</li>
+      <li>{{ 'help.etsy_integration.testing.item3'|trans({}, 'help')|default('Check that your Etsy orders appear in the Orders list') }}</li>
+    </ol>
+    
+    <h3>{{ 'help.etsy_integration.troubleshooting.title'|trans({}, 'help')|default('Troubleshooting') }}</h3>
+    <p>
+      {{ 'help.etsy_integration.troubleshooting.description'|trans({}, 'help')|default('If you encounter issues with your Etsy integration:') }}
+    </p>
+    <ul>
+      <li>{{ 'help.etsy_integration.troubleshooting.item1'|trans({}, 'help')|default('Verify that your API keys are entered correctly') }}</li>
+      <li>{{ 'help.etsy_integration.troubleshooting.item2'|trans({}, 'help')|default('Check that your Etsy app is approved and active') }}</li>
+      <li>{{ 'help.etsy_integration.troubleshooting.item3'|trans({}, 'help')|default('Ensure your Shop2Laser subscription is active') }}</li>
+      <li>{{ 'help.etsy_integration.troubleshooting.item4'|trans({}, 'help')|default('Review the synchronization logs for specific error messages') }}</li>
+    </ul>
+    
+    <div class="bg-blue-50 dark:bg-blue-900 border-l-4 border-blue-400 p-4 my-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <p class="text-sm text-blue-700 dark:text-blue-200">
+            {{ 'help.etsy_integration.note'|trans({}, 'help')|default('For additional assistance, please contact our support team at support@example.com') }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,19 @@
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="laser-grid" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="scale(0.5)">
+      <!-- Circuit-like lines -->
+      <path d="M10 0v10h30v30h10" stroke="currentColor" stroke-opacity="0.03" fill="none" stroke-width="0.5"/>
+      <path d="M0 40h10v-30h30v-10" stroke="currentColor" stroke-opacity="0.03" fill="none" stroke-width="0.5"/>
+      
+      <!-- Laser target circles -->
+      <circle cx="25" cy="25" r="15" stroke="currentColor" stroke-opacity="0.02" fill="none" stroke-width="0.5"/>
+      <circle cx="25" cy="25" r="10" stroke="currentColor" stroke-opacity="0.02" fill="none" stroke-width="0.5"/>
+      <circle cx="25" cy="25" r="5" stroke="currentColor" stroke-opacity="0.02" fill="none" stroke-width="0.5"/>
+      
+      <!-- Corner accents -->
+      <path d="M0 0h5v5h-5z M45 0h5v5h-5z M0 45h5v5h-5z M45 45h5v5h-5z"
+            fill="currentColor" fill-opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#laser-grid)"/>
+</svg>

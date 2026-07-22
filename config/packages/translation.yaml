@@ -1,0 +1,10 @@
+framework:
+    default_locale: de
+    translator:
+        default_path: '%kernel.project_dir%/translations'
+        fallbacks:
+            - en
+        providers:
+        
+    # Enable locale from session and cookies
+    enabled_locales: ['en', 'de', 'es']

@@ -1,0 +1,75 @@
+{% set translations = {
+    'order_positions': {
+        'select_at_least_one': 'javascript.order_positions.select_at_least_one'|trans({}, 'javascript')
+    },
+    'grid': {
+        'select_valid_product': 'javascript.grid.select_valid_product'|trans({}, 'javascript'),
+        'enter_valid_columns_rows': 'javascript.grid.enter_valid_columns_rows'|trans({}, 'javascript'),
+        'too_many_cells': 'javascript.grid.too_many_cells'|trans({}, 'javascript')
+    },
+    'product_elements': {
+        'default_text': 'javascript.product_elements.default_text'|trans({}, 'javascript'),
+        'success_created': 'javascript.product_elements.success_created'|trans({}, 'javascript'),
+        'success_updated': 'javascript.product_elements.success_updated'|trans({}, 'javascript'),
+        'success_deleted': 'javascript.product_elements.success_deleted'|trans({}, 'javascript'),
+        'error_general': 'javascript.product_elements.error_general'|trans({}, 'javascript'),
+        'error_request_failed': 'javascript.product_elements.error_request_failed'|trans({}, 'javascript'),
+        'edit_element': 'javascript.product_elements.edit_element'|trans({}, 'javascript'),
+        'no_element_id': 'javascript.product_elements.no_element_id'|trans({}, 'javascript'),
+        'position_info': 'javascript.product_elements.position_info'|trans({}, 'javascript'),
+        'element_height_limited': 'javascript.product_elements.element_height_limited'|trans({}, 'javascript'),
+        'element_width_limited': 'javascript.product_elements.element_width_limited'|trans({}, 'javascript'),
+        'margin_top_limited': 'javascript.product_elements.margin_top_limited'|trans({}, 'javascript'),
+        'margin_left_limited': 'javascript.product_elements.margin_left_limited'|trans({}, 'javascript')
+    },
+    'shopify_order_lookup': {
+        'enter_order_number': 'javascript.shopify_order_lookup.enter_order_number'|trans({}, 'javascript'),
+        'order_found': 'javascript.shopify_order_lookup.order_found'|trans({}, 'javascript'),
+        'customer': 'javascript.shopify_order_lookup.customer'|trans({}, 'javascript'),
+        'date': 'javascript.shopify_order_lookup.date'|trans({}, 'javascript'),
+        'not_available': 'javascript.shopify_order_lookup.not_available'|trans({}, 'javascript'),
+        'line_items': 'javascript.shopify_order_lookup.line_items'|trans({}, 'javascript'),
+        'no_custom_properties': 'javascript.shopify_order_lookup.no_custom_properties'|trans({}, 'javascript'),
+        'no_line_items': 'javascript.shopify_order_lookup.no_line_items'|trans({}, 'javascript'),
+        'tip': 'javascript.shopify_order_lookup.tip'|trans({}, 'javascript'),
+        'order_not_found': 'javascript.shopify_order_lookup.order_not_found'|trans({}, 'javascript'),
+        'search_error': 'javascript.shopify_order_lookup.search_error'|trans({}, 'javascript'),
+        'searching': 'javascript.shopify_order_lookup.searching'|trans({}, 'javascript'),
+        'search': 'javascript.shopify_order_lookup.search'|trans({}, 'javascript'),
+        'debug_info': 'javascript.shopify_order_lookup.debug_info'|trans({}, 'javascript'),
+        'input': 'javascript.shopify_order_lookup.input'|trans({}, 'javascript'),
+        'cleaned': 'javascript.shopify_order_lookup.cleaned'|trans({}, 'javascript'),
+        'attempts': 'javascript.shopify_order_lookup.attempts'|trans({}, 'javascript'),
+        'final_error': 'javascript.shopify_order_lookup.final_error'|trans({}, 'javascript')
+    },
+    'font_upload_validator': {
+        'requirements_error': 'javascript.font_upload_validator.requirements_error'|trans({}, 'javascript')
+    },
+    'order_import_results': {
+        'error_details_title': 'javascript.order_import_results.error_details_title'|trans({}, 'javascript'),
+        'order_label': 'javascript.order_import_results.order_label'|trans({}, 'javascript'),
+        'unknown_order': 'javascript.order_import_results.unknown_order'|trans({}, 'javascript')
+    },
+    'shop2laser': {
+        'opening_app': 'javascript.shop2laser.opening_app'|trans({}, 'javascript'),
+        'data_sent': 'javascript.shop2laser.data_sent'|trans({}, 'javascript'),
+        'error_opening': 'javascript.shop2laser.error_opening'|trans({}, 'javascript'),
+        'app_not_installed_title': 'javascript.shop2laser.app_not_installed_title'|trans({}, 'javascript'),
+        'app_not_installed': 'javascript.shop2laser.app_not_installed'|trans({}, 'javascript'),
+        'please_install': 'javascript.shop2laser.please_install'|trans({}, 'javascript'),
+        'installation_required': 'javascript.shop2laser.installation_required'|trans({}, 'javascript'),
+        'contact_admin': 'javascript.shop2laser.contact_admin'|trans({}, 'javascript'),
+        'close': 'javascript.shop2laser.close'|trans({}, 'javascript'),
+        'download_loading': 'javascript.shop2laser.download_loading'|trans({}, 'javascript'),
+        'download_success': 'javascript.shop2laser.download_success'|trans({}, 'javascript'),
+        'download_error': 'javascript.shop2laser.download_error'|trans({}, 'javascript'),
+        'client_error': 'javascript.shop2laser.client_error'|trans({}, 'javascript'),
+        'server_error': 'javascript.shop2laser.server_error'|trans({}, 'javascript'),
+        'unknown_error': 'javascript.shop2laser.unknown_error'|trans({}, 'javascript'),
+        'status_processed': 'javascript.shop2laser.status_processed'|trans({}, 'javascript')
+    }
+} %}
+
+<script>
+    window.Translations = {{ translations|json_encode|raw }};
+</script>

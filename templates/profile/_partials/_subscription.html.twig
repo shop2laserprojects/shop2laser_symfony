@@ -1,0 +1,158 @@
+{% trans_default_domain 'pricing' %}
+
+<!-- Subscription Section -->
+{% if subscription %}
+    <div class="bg-white shadow rounded-lg overflow-hidden mb-6">
+        <div class="p-6">
+            <h2 class="text-xl font-semibold mb-4">
+                {{ 'subscription.title'|trans }}
+            </h2>
+
+            <!-- Subscription Status Section -->
+            <div class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600 mb-1">
+                            {{ 'pricing.subscription_status_label'|trans({}, 'pricing') }}
+                        </p>
+                        <p class="text-lg font-semibold {% if subscription.isActive() %}text-green-600{% else %}text-red-600{% endif %}">
+                            {% if subscription.isActive() %}
+                                {{ 'subscription.statuses.active'|trans({}, 'pricing') }}
+                            {% else %}
+                                {{ 'subscription.statuses.canceled'|trans({}, 'pricing') }}
+                            {% endif %}
+                        </p>
+                        {% if not subscription.isActive() and subscription.currentPeriodEnd %}
+                            <p class="text-sm text-gray-600 mt-2">
+                                {{ 'pricing.subscription_usable_until'|trans({}, 'pricing') }}
+                                <span class="font-medium">{{ subscription.currentPeriodEnd|date('d.m.Y') }}</span>
+                            </p>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <a href="{{ path('app_subscription_manage') }}"
+                           class="inline-block py-2 px-6 bg-black text-white hover:bg-neutral-800 hover:shadow-lg text-center font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                            {{ 'subscription.manage_subscription_button'|trans }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plan Selection Cards -->
+            <div class="grid grid-cols-1 {% if subscription.plan == constant('App\\Config\\SubscriptionPlans::Trial') %}md:grid-cols-3{% else %}md:grid-cols-2{% endif %} gap-6 mb-6">
+                <!-- Trial Plan (visible if active) -->
+                {% if subscription.plan == constant('App\\Config\\SubscriptionPlans::Trial') %}
+                    <div class="bg-white rounded-lg border-2 overflow-hidden border-gray-500 bg-gray-50">
+                        <div class="p-6 bg-gray-50">
+                            <h3 class="text-lg font-semibold text-center mb-2 text-gray-600">{{ 'pricing.manage_subscription_heading'|trans({}, 'pricing') }}</h3>
+                            <h2 class="text-2xl font-bold text-center">{{ 'pricing.trial.title'|trans({}, 'pricing') }}</h2>
+                            <p class="text-center text-gray-600">{{ 'pricing.trial.subtitle'|trans({}, 'pricing') }}</p>
+                            <div class="mt-4 text-center">
+                                <span class="text-4xl font-bold">{{ 'pricing.trial.price_value'|trans({}, 'pricing') }}</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-3">
+                                {% for feature in 'pricing.trial.features'|trans({}, 'pricing')|trim()|split('\n') %}
+                                    {% if feature|trim is not empty %}
+                                        <li class="flex items-start">
+                                            <svg class="h-6 w-6 text-green-500 mr-2" fill="none"
+                                                 viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                      stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                            <span>{{ feature }}</span>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                            <div class="mt-6">
+                                <div class="block w-full py-3 px-4 bg-gray-300 text-gray-600 text-center font-medium rounded-lg">
+                                    {{ 'pricing.current_plan'|trans({}, 'pricing') }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Selbstständiger Plan -->
+                <div class="bg-white rounded-lg border-2 overflow-hidden {% if subscription.plan == constant('App\\Config\\SubscriptionPlans::Selbststandiger') %} border-gray-500 bg-gray-50{% else %}border-gray-300{% endif %}">
+                    <div class="p-6 bg-gray-50">
+                        {% if subscription.plan == constant('App\\Config\\SubscriptionPlans::Selbststandiger') %}
+                            <h3 class="text-lg font-semibold text-center mb-2 text-gray-600">{{ 'pricing.manage_subscription_heading'|trans({}, 'pricing') }}</h3>
+                        {% endif %}
+                        <h2 class="text-2xl font-bold text-center">{{ 'pricing.column1.title'|trans({}, 'pricing') }}</h2>
+                        <p class="text-center text-gray-600">{{ 'pricing.column1.subtitle'|trans({}, 'pricing') }}</p>
+                        <div class="mt-4 text-center">
+                            <span class="text-4xl font-bold">{{ 'pricing.column1.price_value'|trans({}, 'pricing') }}</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            {% for feature in 'pricing.column1.features'|trans({}, 'pricing')|trim()|split('\n') %}
+                                {% if feature|trim is not empty %}
+                                    <li class="flex items-start">
+                                        <svg class="h-6 w-6 text-green-500 mr-2" fill="none" viewBox="0 0 24 24"
+                                             stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                  d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span>{{ feature }}</span>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                        {% if subscription.plan != constant('App\\Config\\SubscriptionPlans::Selbststandiger') %}
+                            <div class="mt-6">
+                                <a href="{{ path('app_subscription_select_plan', {'plan': 'selbststandiger'}) }}"
+                                   data-turbo="false"
+                                   class="block w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white text-center font-medium rounded-lg">
+                                    {{ 'pricing.switch_plan'|trans({}, 'pricing') }}
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Unternehmen Plan -->
+                <div class="bg-white rounded-lg border-2 overflow-hidden {% if subscription.plan == constant('App\\Config\\SubscriptionPlans::Unternehmen') %} border-gray-500 bg-gray-50{% else %}border-gray-300{% endif %}">
+                    <div class="p-6 bg-blue-50">
+                        {% if subscription.plan == constant('App\\Config\\SubscriptionPlans::Unternehmen') %}
+                            <h3 class="text-lg font-semibold text-center mb-2 text-gray-600">{{ 'pricing.manage_subscription_heading'|trans({}, 'pricing') }}</h3>
+                        {% endif %}
+                        <h2 class="text-2xl font-bold text-center">{{ 'pricing.column2.title'|trans({}, 'pricing') }}</h2>
+                        <p class="text-center text-gray-600">{{ 'pricing.column2.subtitle'|trans({}, 'pricing') }}</p>
+                        <div class="mt-4 text-center">
+                            <span class="text-4xl font-bold">{{ 'pricing.column2.price_value'|trans({}, 'pricing') }}</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            {% for feature in 'pricing.column2.features'|trans({}, 'pricing')|trim()|split('\n') %}
+                                {% if feature|trim is not empty %}
+                                    <li class="flex items-start">
+                                        <svg class="h-6 w-6 text-green-500 mr-2" fill="none" viewBox="0 0 24 24"
+                                             stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                  d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span>{{ feature }}</span>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                        {% if subscription.plan != constant('App\\Config\\SubscriptionPlans::Unternehmen') %}
+                            <div class="mt-6">
+                                <a href="{{ path('app_subscription_select_plan', {'plan': 'unternehmen'}) }}"
+                                   data-turbo="false"
+                                   class="block w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white text-center font-medium rounded-lg">
+                                    {{ 'pricing.switch_plan'|trans({}, 'pricing') }}
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}

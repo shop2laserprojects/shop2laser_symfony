@@ -1,0 +1,93 @@
+{% trans_default_domain 'font' %}
+
+{{ form_start(form, {'attr': {'class': 'space-y-4', 'data-controller': 'font-upload-validator', 'data-font-upload-validator-target': 'form'}}) }}
+
+    <div class="grid grid-cols-2 gap-4">
+
+        <div>
+            {{ form_label(form.name, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700  mb-1'}}) }}
+            {{ form_widget(form.name, {
+                'attr': {
+                    'class': 'w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    'maxlength': '33'
+                }}) }}
+
+            <div class="flex flex-wrap items-center align-center gap-1 bg-orange-100 text-orange-800 p-3 rounded-lg mt-1" id="error-size" data-unit-converter-target="error">
+                <svg id="Ebene_1" data-name="Ebene 1" class="h-4 w-4 text-orange-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.35 9.35" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="0.8">
+                    <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"></path>
+                    <g>
+                        <rect x="4.61" y="2.7" width="0.13" height="2.34"></rect>
+                        <rect x="4.61" y="6.42" width="0.13" height="0.24"></rect>
+                    </g>
+                </svg>
+                {{ 'font.form.name_explanation'|trans }}
+            </div>
+
+            {% if form_errors(form.name) %}
+                <div class="flex flex-wrap items-center align-center gap-1 bg-orange-100 text-orange-800 ps-2 pe-4 py-1 rounded-lg" id="error-size" data-unit-converter-target="error">
+                    <svg id="Ebene_1" data-name="Ebene 1"
+                         class="h-4 w-4 text-orange-600"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 9.35 9.35"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-miterlimit="10"
+                         stroke-width="0.8">
+                        <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"/>
+                        <g>
+                            <rect x="4.61" y="2.7" width="0.13" height="2.34"/>
+                            <rect x="4.61" y="6.42" width="0.13" height="0.24"/>
+                        </g>
+                    </svg>
+                    {{ form_errors(form.name) }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div>
+            {{ form_label(form.fontFile, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+            {{ form_widget(form.fontFile, {
+                'attr': {
+                    'class': 'w-full p-3 border-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    'data-font-upload-validator-target': 'fileInput',
+                    'data-action': 'change->font-upload-validator#validateFile',
+                    'data-font-upload-validator-error-message-value': 'font.form.validation_error'|trans
+                }
+            }) }}
+            {{ form_errors(form.fontFile) }}
+            
+            <!-- Upload Requirements Display -->
+            <div class="my-3" data-font-upload-validator-target="requirements">
+                <h4 class="text-sm font-medium text-gray-700 mb-2">{{ 'font.form.requirements_title'|trans }}</h4>
+                <div class="space-y-1">
+                    <div class="flex items-center text-sm text-gray-700" data-font-upload-validator-target="formatCheck">
+                        <span class="requirement-text">{{ 'font.form.requirement_svg_format'|trans }}</span>
+                    </div>
+                    <div class="flex items-center text-sm text-gray-700" data-font-upload-validator-target="sizeCheck">
+                        <span class="requirement-text">{{ 'font.form.requirement_max_size'|trans }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-2">
+                <img data-app--font-target="previewFont" class="hidden h-32 w-auto object-contain" alt="{{ 'font.form.preview_alt'|trans }}">
+            </div>
+        </div>
+    </div>
+
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-6">
+    <button type="submit" class="md:col-span-2 xl:col-span-3 text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+        {{ 'font.form.save_button'|trans }}
+    </button>
+
+    <a class="md:col-span-2 xl:col-span-1 text-center text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 rounded-md px-5 py-2.5"
+       href="/font">
+        {{ 'font.edit.back_to_list'|trans }}
+    </a>
+</div>
+
+
+
+{{ form_end(form) }}

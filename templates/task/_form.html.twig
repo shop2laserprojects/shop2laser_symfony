@@ -1,0 +1,52 @@
+{% trans_default_domain 'task' %}
+{{ form_start(form, {'attr': {'data-controller': 'order-positions', 'data-action': 'submit->order-positions#validateForm', 'data-turbo': 'true'}}) }}
+
+<div class="mb-4">
+
+    <div id="order-positions-container">
+
+        <h2 class="text-xl font-semibold mb-4 flex items-center">
+            {{ 'task.form.headline-data'|trans }}
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+
+            {{ form_widget(form.grid_id, {
+                'attr': {
+                    'data-order-positions-target': 'grid',
+                    'data-action': 'change->order-positions#changeGrid',
+                    'class': 'w-full px-5 py-2.5 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
+                }})
+            }}
+
+            <button type="submit" class="w-full text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                {{ 'task.form.button-data'|trans }}
+            </button>
+
+        </div>
+
+        <h2 class="text-xl font-semibold flex items-center mb-4">
+            {{ 'task.form.description-data'|trans }}
+        </h2>
+
+        <div class="shop2laserclass">
+            <table class="min-w-full text-sm">
+                <thead class="border-b bg-gray-100 transition-colors p-2">
+                <tr>
+                    <th class="h-12 px-4 text-left align-middle font-bold text-gray-500 cursor-pointer">
+                        <input aria-label="{{ 'task.form.select_all'|trans }}" type="checkbox" data-action="change->order-positions#selectAll"> (<span data-order-positions-target="checkedCounter" class="font-semibold">0</span>)
+                    </th>
+                    <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">{{ 'task.form.date'|trans }}</th>
+                    <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">{{ 'task.form.product_name'|trans }}</th>
+                    <th class="h-12 px-4 text-left align-middle font-bold text-gray-500">{{ 'task.form.product'|trans }}</th>
+                </tr>
+                </thead>
+                <tbody data-order-positions-target="positionsContainer">
+                <!-- Order positions populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{{ form_end(form) }}

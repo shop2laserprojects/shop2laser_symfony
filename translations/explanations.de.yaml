@@ -1,0 +1,68 @@
+explanations:
+  support: 'Benötigen Sie Hilfe? Schreiben Sie uns bitte.'
+  jig:
+    title: 'Erstellen Sie eine Jig-SVG-Datei für den Laser'
+    text: 'In diesem Vorlagen-Generator wählen Sie zuerst ein <b>Raster</b> und dann ein passendes <b>Produkt</b> aus. Anschließend wählen Sie die <b>Schneidefarben</b> aus, die Lightburn verwenden soll – diese werden in den Export aufgenommen. Ein Klick auf „Jig herunterladen“ erzeugt die entsprechende Jig-Datei als .svg-Vektor.'
+  grids:
+    title: 'Raster für Produkte erstellen'
+    text: 'Ein Raster hilft Ihnen, mehrere Produkte in Ihrem Laser-Arbeitsbereich anzuordnen. Legen Sie Abmessungen, Ränder und die Positionierung der Produkte im Raster fest.'
+  grids_edit:
+    title: 'Raster für Produkte bearbeiten'
+    text: 'Ändern Sie Rastereinstellungen wie Größe, Anzahl der Reihen/Spalten, Ränder oder verknüpfte Produkte. So optimieren Sie Ihren Laser-Workflow.'
+  grids_add:
+    title: 'Raster für Produkte erstellen'
+    text: 'Starten Sie ein neues Raster, indem Sie das Layout und die Einstellungen für Ihre Produktplatzierung festlegen. Sie können ein oder mehrere Produkte zu diesem Raster hinzufügen.'
+  products:
+    title: 'Produkt erstellen'
+    text: 'Definieren Sie Größe, Namen, Gravurbereiche und weitere Einstellungen Ihres Produkts, damit es auf einem Raster platziert und automatisch gelasert werden kann.'
+  products_edit:
+    title: 'Produkt bearbeiten'
+    text: 'Aktualisieren Sie Produktinformationen wie Abmessungen, Gravurbereiche oder andere Eigenschaften. Änderungen werden bei zukünftigen Laserdateien verwendet.'
+  products_add:
+    title: 'Produkt erstellen'
+    text: 'Fügen Sie ein neues Produkt mit allen erforderlichen Einstellungen hinzu, einschließlich Abmessungen und Gravurfeldern.'
+  images:
+    title: 'Wie Bilder verwendet werden'
+    text: 'Bilder (z. B. SVG-Dateien) können Ihren Produkten und Laserdaten zum Gravieren oder Schneiden hinzugefügt werden. Es können nur unterstützte Bildformate verwendet werden.'
+  images_edit:
+    title: 'Bild bearbeiten'
+    text: 'Ersetzen oder aktualisieren Sie das Bild, ändern Sie dessen Namen oder passen Sie die Zuordnung für Bestellungen und Produkte an.'
+  images_add:
+    title: 'Bild erstellen'
+    text: 'Laden Sie ein neues Bild (SVG, PNG oder JPG) hoch, um es in Ihren Produkten oder Laserdaten zu verwenden.'
+  laser:
+    title: 'Wie Laser verwendet werden'
+    text: 'Definieren Sie Ihre Lasersysteme, einschließlich Arbeitsbereich und Einstellungen. So kann Shop2Laser Dateien erzeugen, die mit Ihrer Hardware kompatibel sind.'
+  laser_edit:
+    title: 'Laser bearbeiten'
+    text: 'Aktualisieren Sie Laserdetails wie Name, Modell oder Arbeitsflächengröße, um Ihre aktuelle Hardwarekonfiguration abzubilden.'
+  laser_add:
+    title: 'Laser erstellen'
+    text: 'Fügen Sie ein neues Lasersystem hinzu, indem Sie dessen Haupteigenschaften und Arbeitsbereich angeben.'
+  channel_manager:
+    title: 'So verknüpfen Sie Ihre Daten'
+    text: 'Verbinden Sie Ihre Onlineshops oder ERP-Systeme, indem Sie API-Zugangsdaten eingeben. So werden Bestellungen automatisch importiert und synchronisiert.'
+  task:
+    title: 'Wie Laserdaten verwendet werden'
+    text: 'Laserdaten werden aus Ihren Bestellungen erstellt und zur Verarbeitung an Ihre Laseranlage gesendet. Hier können Sie Fortschritt und Status verfolgen.'
+  task_add:
+    title: 'Laserdaten erstellen'
+    text: 'Erstellen Sie manuell Laserdaten, indem Sie Produkte, Raster und Einstellungen für eine bestimmte Gravur- oder Schneidaufgabe auswählen.'
+  order:
+    title: 'Wie Bestellungen verwendet werden'
+    text: 'Bestellungen werden aus Ihren Vertriebskanälen importiert oder manuell erstellt. Jede Bestellung kann eine oder mehrere Positionen zum Gravieren enthalten.'
+  order_edit:
+    title: 'Bestellung bearbeiten'
+    text: 'Ändern Sie Details einer bestehenden Bestellung, wie Produkte, Kundendaten oder Gravureinstellungen.'
+  font:
+    title: 'Schriften'
+    text: 'Fügen Sie eigene Schriften als .ttf hinzu die beim Lasern verwendet werden sollen.'
+  font_add:
+    title: 'Schrift hinzufügen'
+    text: 'Fügen Sie eigene Schriften als .ttf hinzu die beim Lasern verwendet werden sollen. Der Name wird mit den Daten aus Ihrer Bestellung verknüpft und sollte dem Namen im Betriebssystem entsprechen. Bpsw. nur "Arial" und nicht "Arial-Schrift-Regular" '
+  font_edit:
+    title: 'Schrift bearbeiten'
+    text: 'Ersetzen Sie eigene Schriften als .ttf die beim Lasern verwendet werden sollen. Der Name wird mit den Daten aus Ihrer Bestellung verknüpft und sollte dem Namen im Betriebssystem entsprechen. Bpsw. nur "Arial" und nicht "Arial-Schrift-Regular" '
+  color:
+    title: 'Farben'
+    text: 'Definieren und hinterlegen Sie ihre Laser-Farbeinstellungen hier zentral. Bei EPILOG Lasern werden diese Daten direkt mit an den Laser gesendet. Bei Lightburn werden die Einstellungen in Lightburn diese überschreiben. Nutzen Sie das Feld "Name" um bspw. Material, Dicke oder Produktarten zu hinterlegen. Bspw. "Acryl, 3 mm, Schlüsselanhänger"'

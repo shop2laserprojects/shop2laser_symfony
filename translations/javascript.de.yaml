@@ -1,0 +1,73 @@
+javascript:
+  order_positions:
+    select_at_least_one: 'Bitte wählen Sie mindestens eine Bestellposition aus!'
+  
+  grid:
+    select_valid_product: 'Bitte wählen Sie ein Produkt mit gültigen Dimensionen aus.'
+    enter_valid_columns_rows: 'Bitte geben Sie gültige Werte für Spalten und Zeilen ein.'
+    too_many_cells: 'Es gab einen Fehler, versuchen Sie bitte eine kleinere Zahl.'
+    creating_test_orders: 'Erstelle Testbestellungen...'
+    create_test_orders:
+      confirm: 'Möchten Sie 10 Testbestellungen für dieses Raster erstellen? Das Raster wird automatisch gespeichert.'
+      error: 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.'
+  
+  product_elements:
+    default_text: 'Ihr Text hier'
+    success_created: 'Element erfolgreich erstellt!'
+    success_updated: 'Element erfolgreich aktualisiert!'
+    success_deleted: 'Element erfolgreich gelöscht!'
+    error_general: 'Ein Fehler ist aufgetreten'
+    error_request_failed: 'Die Anfrage ist fehlgeschlagen'
+    edit_element: 'Element bearbeiten (Seite %page%)'
+    no_element_id: 'Keine Element-ID zum Löschen angegeben'
+    position_info: 'Ausrichtung: %alignment%, Abstand: %distance%%unit%, Oben: %top%%unit%'
+    element_height_limited: 'Element-Höhe auf %value%%unit% begrenzt'
+    element_width_limited: 'Element-Breite auf %value%%unit% begrenzt'
+    margin_top_limited: 'Margin Top auf %value%%unit% begrenzt'
+    margin_left_limited: 'Margin Left auf %value%%unit% begrenzt'
+  
+  shopify_order_lookup:
+    enter_order_number: 'Bitte geben Sie eine Bestellungsnummer ein.'
+    order_found: 'Bestellung gefunden:'
+    customer: 'Kunde:'
+    date: 'Datum:'
+    not_available: 'Nicht verfügbar'
+    line_items: 'Bestellpositionen mit Custom Properties:'
+    no_custom_properties: 'Keine Custom Properties gefunden'
+    no_line_items: 'Keine Bestellpositionen gefunden.'
+    tip: '💡 Tipp: Verwenden Sie die Namen der Custom Properties (z.B. "Gravur", "Font") in den Feldzuordnungen unten.'
+    order_not_found: 'Bestellung nicht gefunden.'
+    search_error: 'Fehler beim Suchen der Bestellung. Bitte versuchen Sie es erneut.'
+    searching: 'Suche...'
+    search: 'Suchen'
+    debug_info: 'Debug-Informationen:'
+    input: 'Eingabe:'
+    cleaned: 'Bereinigt:'
+    attempts: 'Versuche:'
+    final_error: 'Finaler Fehler:'
+  
+  font_upload_validator:
+    requirements_error: 'Bitte stellen Sie sicher, dass Ihre Datei alle Anforderungen erfüllt.'
+  
+  order_import_results:
+    error_details_title: 'Fehler-Details'
+    order_label: 'Bestellung'
+    unknown_order: 'unbekannt'
+  
+  shop2laser:
+    opening_app: 'Öffne SHOP2LASER Anwendung...'
+    data_sent: 'Laser-Daten wurden an SHOP2LASER gesendet'
+    error_opening: 'Fehler beim Öffnen der SHOP2LASER Anwendung'
+    app_not_installed_title: 'SHOP2LASER nicht installiert'
+    app_not_installed: 'Die SHOP2LASER Desktop-Anwendung ist auf diesem Computer nicht installiert oder nicht korrekt konfiguriert.'
+    please_install: 'Bitte installieren Sie die SHOP2LASER Anwendung, um Laserdaten direkt an Ihren Epilog-Laser zu senden.'
+    installation_required: 'Installation erforderlich:'
+    contact_admin: 'Kontaktieren Sie Ihren Systemadministrator oder laden Sie die SHOP2LASER Anwendung von der offiziellen Quelle herunter.'
+    close: 'Schließen'
+    download_loading: 'Wird heruntergeladen...'
+    download_success: 'Download erfolgreich gestartet'
+    download_error: 'Fehler beim Download'
+    client_error: 'Client-Fehler'
+    server_error: 'Serverfehler'
+    unknown_error: 'Unbekannter Fehler'
+    status_processed: 'Bearbeitet'

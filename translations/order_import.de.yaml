@@ -1,0 +1,101 @@
+order_import:
+  title: "Bestellungen Import"
+  nav_button: "JSON-Import"
+  page_header: "JSON Import für Bestellungen"
+  description: "Laden Sie eine JSON-Datei hoch, um mehrere Bestellungen und Bestellpositionen gleichzeitig zu importieren."
+  
+  upload_section:
+    title: "JSON-Datei hochladen"
+    drag_drop: "Datei hierher ziehen oder klicken zum Auswählen"
+    file_requirements: "Nur JSON-Dateien sind erlaubt (max. 10 MB)"
+    selected_file: "Ausgewählte Datei:"
+
+  import_strategy:
+    title: "Import-Strategie"
+    label: "Was soll mit bereits vorhandenen Bestellungen passieren?"
+    replace: "Ersetzen - Vorhandene Bestellungen mit gleicher Bestellnummer werden überschrieben"
+    skip: "Überspringen - Vorhandene Bestellungen werden nicht verändert"
+
+  template_download:
+    format_info_label: "Format-Info:"
+    title: "JSON-Vorlage herunterladen"
+    description: "Laden Sie sich eine Beispiel-JSON-Datei herunter, um das richtige Format zu sehen."
+    download_german: "Deutsche Vorlage herunterladen"
+    download_english: "Englische Vorlage herunterladen"
+    format_info: "Das JSON-Format enthält strukturierte Bestellungsdaten mit Positionen und Elementen."
+
+  common:
+    error: "Fehler"
+
+  buttons:
+    start_import: "Bestellungen aus JSON importieren"
+    cancel: "Abbrechen"
+    close: "Schließen"
+    back_to_orders: "Zurück zur Bestellübersicht"
+    processing: "Wird verarbeitet..."
+    import_started: "Import gestartet"
+
+  status:
+    no_changes: "Nichts zu importieren"
+    uploading: "Datei wird hochgeladen..."
+    processing: "Import wird verarbeitet..."
+    completed: "Import abgeschlossen"
+    failed: "Import fehlgeschlagen"
+    running: "Import läuft..."
+    processing_message: "Die JSON-Datei wird verarbeitet."
+    background_processing: "Die JSON-Datei wird im Hintergrund verarbeitet. Dies kann einige Minuten dauern."
+    completed_success_message: "Die JSON-Datei wurde erfolgreich verarbeitet."
+
+  results:
+    total_processed: "Verarbeitete Zeilen"
+    orders_created: "neue"
+    orders_updated: "aktualisierte"
+    orders_skipped: "übersprungene"
+    positions_created: "Bestellpositionen erstellt"
+    errors: "Fehler"
+    error_details_title: "Fehlerdetails"
+    details_title: "Import-Ergebnisse"
+    error_line: "Zeile"
+    error_order_number: "Bestellnummer"
+    error_sku: "SKU/EAN/ID/ASIN Produkt"
+
+  view_details: "Details anzeigen"
+
+  errors:
+    file_required: "Bitte wählen Sie eine JSON-Datei aus"
+    invalid_format: "Ungültiges JSON-Format"
+    file_too_large: "Datei ist zu groß (max. 10 MB)"
+    upload_failed: "Upload fehlgeschlagen"
+    processing_failed: "Verarbeitung fehlgeschlagen"
+    unknown: "Es ist ein unbekannter Fehler aufgetreten."
+    could_not_retrieve_status: "Import-Status konnte nicht abgerufen werden."
+
+  validation:
+    missing_orders_array: "Hauptebene muss 'orders' Array enthalten"
+    missing_required_field: "Bestellung #%index%: Fehlendes Pflichtfeld: %field%"
+    invalid_status: "Bestellung #%index%: Ungültiger Status: %status%"
+    positions_must_be_array: "Bestellung #%index%: Positionen müssen ein Array sein"
+    missing_position_sku: "Bestellung #%index%, Position #%position%: Fehlendes Pflichtfeld: sku"
+    elements_must_be_array: "Bestellung #%index%, Position #%position%: Elemente müssen ein Array sein"
+    missing_element_type: "Bestellung #%index%, Position #%position%, Element #%element%: Fehlendes Pflichtfeld: type"
+    invalid_element_type: "Bestellung #%index%, Position #%position%, Element #%element%: Ungültiger Elementtyp: %type%"
+
+  explanation:
+    title: "Wie funktioniert der JSON-Import?"
+    content: |
+      <p><strong>JSON-Format:</strong><br>
+      Die JSON-Datei sollte strukturierte Bestellungsdaten enthalten mit orders-Array, wobei jede Bestellung positions und elements beinhaltet.</p>
+      
+      <p><strong>Bestellungsstruktur:</strong><br>
+      Jede Bestellung enthält: order_number, channel, customer (firstname, lastname, email), und positions-Array mit den Bestellpositionen.</p>
+      
+      <p><strong>Positions und Elements:</strong><br>
+      Jede Position hat eine sku, title, price und elements-Array mit Gestaltungselementen (text, image, etc.).</p>
+      
+      <p><strong>Import-Strategien:</strong><br>
+      - <em>Ersetzen:</em> Bestehende Bestellungen mit gleicher Nummer werden komplett ersetzt<br>
+      - <em>Überspringen:</em> Bestehende Bestellungen bleiben unverändert</p>
+
+error:
+  import_already_running: "Ein Import ist bereits aktiv. Bitte warten Sie, bis dieser abgeschlossen ist."
+  job_not_found: "Auftrag nicht gefunden"

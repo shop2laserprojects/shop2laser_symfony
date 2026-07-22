@@ -1,0 +1,50 @@
+/* Hinweis: Die kommerzielle Schriftart 'Mont' (Fontfabric) ist aus Lizenzgründen nicht
+ * im Repository enthalten. Bei Bedarf lizenzieren und als assets/fonts/mont-book.woff2
+ * einbinden (@font-face ergänzen); andernfalls greift der sans-serif-Fallback. */
+body.epilog {
+    font-family: 'MontBook', sans-serif !important;
+    color-scheme: light !important;
+}
+
+.epilog h1, .epilog h2, .epilog h3 {
+    font-family: 'MontBook', sans-serif !important;
+}
+
+.epilog strong,
+.epilog .font-bold,
+.epilog .font-semibold{
+    font-family: 'MontBook', sans-serif !important;
+    font-weight: 400 !important;
+}
+
+.epilog.bg-dots,
+.epilog .bg-dots{
+    background-color: #f5f5f5;
+}
+
+.epilog .bg-black,
+.epilog .bg-orange-600{
+    background-color: #1991ee;
+    background-image: linear-gradient(-45deg,#005789 0,#025a8b 28.15%,#0a6293 45.56%,#1771a0 60.06%,#2a85b3 72.95%,#42a0cb 84.77%,#5fc0e8 95.67%,#6dcff6 100%);
+    box-shadow: -5px -5px 15px rgba(255,255,255,.9),5px 5px 15px rgba(0,23,36,.3);
+}
+
+.epilog .bg-white{
+    background: #ffffff;
+}
+
+.epilog #navbar-default,
+.epilog footer .flex.justify-center.items-center.text-sm.flex-wrap.text-black,
+.epilog .left-rounder,
+.epilog .right-rounder{
+    display: none;
+}
+
+.epilog .bg-gray-100 {
+    background-color: #54b3dd21;
+}
+
+.epilog .text-orange-600{
+    color: #0a6293;
+}
+

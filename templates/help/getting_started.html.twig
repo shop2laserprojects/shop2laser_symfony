@@ -1,0 +1,97 @@
+{% extends 'help/_layout.html.twig' %}
+
+{% block help_content %}
+  <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ 'help.getting_started.title'|trans({}, 'help')|default('Getting Started with Shop2Laser') }}</h2>
+  
+  <div class="prose prose-blue max-w-none dark:prose-invert">
+    <p class="lead">
+      {{ 'help.getting_started.intro'|trans({}, 'help')|default('Welcome to Shop2Laser! This guide will help you get started with our platform and show you how to set up your account for success.') }}
+    </p>
+    
+    <h3>{{ 'help.getting_started.account_setup.title'|trans({}, 'help')|default('Account Setup') }}</h3>
+    <p>
+      {{ 'help.getting_started.account_setup.description'|trans({}, 'help')|default('After signing up for Shop2Laser, follow these steps to set up your account:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.getting_started.account_setup.item1'|trans({}, 'help')|default('Complete your profile information, including your company name and contact details') }}</li>
+      <li>{{ 'help.getting_started.account_setup.item2'|trans({}, 'help')|default('Choose a subscription plan that fits your business needs') }}</li>
+      <li>{{ 'help.getting_started.account_setup.item3'|trans({}, 'help')|default('Set up your payment method') }}</li>
+    </ol>
+    
+    <h3>{{ 'help.getting_started.laser_setup.title'|trans({}, 'help')|default('Laser Setup') }}</h3>
+    <p>
+      {{ 'help.getting_started.laser_setup.description'|trans({}, 'help')|default('To start creating laser jobs, you need to configure your laser settings:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.getting_started.laser_setup.item1'|trans({}, 'help')|default('Go to "Setup" > "Lasers"') }}</li>
+      <li>{{ 'help.getting_started.laser_setup.item2'|trans({}, 'help')|default('Click "Add New Laser"') }}</li>
+      <li>{{ 'help.getting_started.laser_setup.item3'|trans({}, 'help')|default('Enter your laser\'s specifications, including:') }}
+        <ul>
+          <li>{{ 'help.getting_started.laser_setup.item3_1'|trans({}, 'help')|default('Laser name (e.g., "Main Workshop Laser")') }}</li>
+          <li>{{ 'help.getting_started.laser_setup.item3_2'|trans({}, 'help')|default('Laser type (CO₂, Fiber, Diode, etc.)') }}</li>
+          <li>{{ 'help.getting_started.laser_setup.item3_3'|trans({}, 'help')|default('Work area dimensions') }}</li>
+          <li>{{ 'help.getting_started.laser_setup.item3_4'|trans({}, 'help')|default('Software used (Lightburn, RDWorks, etc.)') }}</li>
+        </ul>
+      </li>
+      <li>{{ 'help.getting_started.laser_setup.item4'|trans({}, 'help')|default('Click "Save"') }}</li>
+    </ol>
+    
+    <p>
+      {{ 'help.getting_started.laser_setup.note'|trans({}, 'help')|default('For detailed instructions on laser configuration, see our <a href="' ~ path('app_help_laser_setup') ~ '" class="text-blue-600 dark:text-blue-400 hover:underline">Laser Setup Guide</a>.') }}
+    </p>
+    
+    <h3>{{ 'help.getting_started.shop_integration.title'|trans({}, 'help')|default('Shop Integration') }}</h3>
+    <p>
+      {{ 'help.getting_started.shop_integration.description'|trans({}, 'help')|default('Connect your online shop to automatically import orders:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.getting_started.shop_integration.item1'|trans({}, 'help')|default('Go to "Profile" > "API Credentials"') }}</li>
+      <li>{{ 'help.getting_started.shop_integration.item2'|trans({}, 'help')|default('Click "Add New API Credential"') }}</li>
+      <li>{{ 'help.getting_started.shop_integration.item3'|trans({}, 'help')|default('Select your shop platform (Etsy, Shopify, WooCommerce, etc.)') }}</li>
+      <li>{{ 'help.getting_started.shop_integration.item4'|trans({}, 'help')|default('Follow the platform-specific instructions to connect your shop') }}</li>
+    </ol>
+    
+    <p>
+      {{ 'help.getting_started.shop_integration.note'|trans({}, 'help')|default('For Etsy-specific instructions, see our <a href="' ~ path('app_help_etsy_integration') ~ '" class="text-blue-600 dark:text-blue-400 hover:underline">Etsy Integration Guide</a>.') }}
+    </p>
+    
+    <h3>{{ 'help.getting_started.first_order.title'|trans({}, 'help')|default('Processing Your First Order') }}</h3>
+    <p>
+      {{ 'help.getting_started.first_order.description'|trans({}, 'help')|default('Once your shop is connected, you can start processing orders:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.getting_started.first_order.item1'|trans({}, 'help')|default('Go to "Orders" to view imported orders') }}</li>
+      <li>{{ 'help.getting_started.first_order.item2'|trans({}, 'help')|default('Select an order to process') }}</li>
+      <li>{{ 'help.getting_started.first_order.item3'|trans({}, 'help')|default('Click "Create Laser Job"') }}</li>
+      <li>{{ 'help.getting_started.first_order.item4'|trans({}, 'help')|default('Configure the job settings and layout') }}</li>
+      <li>{{ 'help.getting_started.first_order.item5'|trans({}, 'help')|default('Click "Generate Job"') }}</li>
+      <li>{{ 'help.getting_started.first_order.item6'|trans({}, 'help')|default('Download the generated files for your laser software') }}</li>
+    </ol>
+    
+    <h3>{{ 'help.getting_started.next_steps.title'|trans({}, 'help')|default('Next Steps') }}</h3>
+    <p>
+      {{ 'help.getting_started.next_steps.description'|trans({}, 'help')|default('After setting up the basics, explore these advanced features:') }}
+    </p>
+    <ul>
+      <li>{{ 'help.getting_started.next_steps.item1'|trans({}, 'help')|default('<strong>Custom Templates</strong>: Create templates for frequently used designs') }}</li>
+      <li>{{ 'help.getting_started.next_steps.item2'|trans({}, 'help')|default('<strong>Batch Processing</strong>: Process multiple orders at once') }}</li>
+      <li>{{ 'help.getting_started.next_steps.item3'|trans({}, 'help')|default('<strong>Automatic Tasks</strong>: Set up rules for automatic job creation') }}</li>
+      <li>{{ 'help.getting_started.next_steps.item4'|trans({}, 'help')|default('<strong>Jig Generation</strong>: Create positioning jigs for consistent results') }}</li>
+    </ul>
+    
+    <div class="bg-blue-50 dark:bg-blue-900 border-l-4 border-blue-400 p-4 my-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <p class="text-sm text-blue-700 dark:text-blue-200">
+            {{ 'help.getting_started.tip'|trans({}, 'help')|default('Tip: Start with a few test orders to get familiar with the workflow before processing all your shop orders.') }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

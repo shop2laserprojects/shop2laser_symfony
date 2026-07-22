@@ -1,0 +1,135 @@
+{% extends 'help/_layout.html.twig' %}
+
+{% block help_content %}
+  <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ 'help.laser_setup.title'|trans({}, 'help')|default('Laser Setup Guide') }}</h2>
+  
+  <div class="prose prose-blue max-w-none dark:prose-invert">
+    <p class="lead">
+      {{ 'help.laser_setup.intro'|trans({}, 'help')|default('Properly configuring your laser settings is essential for achieving optimal results with Shop2Laser. This guide will walk you through the process of setting up your laser in our system.') }}
+    </p>
+    
+    <h3>{{ 'help.laser_setup.adding_laser.title'|trans({}, 'help')|default('Adding a New Laser') }}</h3>
+    <p>
+      {{ 'help.laser_setup.adding_laser.description'|trans({}, 'help')|default('To add a new laser to your Shop2Laser account:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.laser_setup.adding_laser.item1'|trans({}, 'help')|default('Navigate to "Setup" > "Lasers" in the sidebar') }}</li>
+      <li>{{ 'help.laser_setup.adding_laser.item2'|trans({}, 'help')|default('Click the "Add New Laser" button') }}</li>
+      <li>{{ 'help.laser_setup.adding_laser.item3'|trans({}, 'help')|default('Fill in the required information (see details below)') }}</li>
+      <li>{{ 'help.laser_setup.adding_laser.item4'|trans({}, 'help')|default('Click "Save" to add the laser to your account') }}</li>
+    </ol>
+    
+    <h3>{{ 'help.laser_setup.laser_details.title'|trans({}, 'help')|default('Laser Details') }}</h3>
+    <p>
+      {{ 'help.laser_setup.laser_details.description'|trans({}, 'help')|default('When adding a laser, you\'ll need to provide the following information:') }}
+    </p>
+    
+    <h4>{{ 'help.laser_setup.laser_details.basic_info.title'|trans({}, 'help')|default('Basic Information') }}</h4>
+    <ul>
+      <li>{{ 'help.laser_setup.laser_details.basic_info.item1'|trans({}, 'help')|default('<strong>Laser Name</strong>: A descriptive name to identify your laser (e.g., "Workshop CO₂ Laser", "Fiber Laser 30W")') }}</li>
+      <li>{{ 'help.laser_setup.laser_details.basic_info.item2'|trans({}, 'help')|default('<strong>Laser Type</strong>: Select the type of laser you\'re using (CO₂, Fiber, Diode, etc.)') }}</li>
+      <li>{{ 'help.laser_setup.laser_details.basic_info.item3'|trans({}, 'help')|default('<strong>Manufacturer</strong>: The brand or manufacturer of your laser machine (optional)') }}</li>
+      <li>{{ 'help.laser_setup.laser_details.basic_info.item4'|trans({}, 'help')|default('<strong>Model</strong>: The specific model of your laser machine (optional)') }}</li>
+    </ul>
+    
+    <h4>{{ 'help.laser_setup.laser_details.work_area.title'|trans({}, 'help')|default('Work Area Dimensions') }}</h4>
+    <ul>
+      <li>{{ 'help.laser_setup.laser_details.work_area.item1'|trans({}, 'help')|default('<strong>Width</strong>: The width of your laser\'s work area in millimeters') }}</li>
+      <li>{{ 'help.laser_setup.laser_details.work_area.item2'|trans({}, 'help')|default('<strong>Height</strong>: The height of your laser\'s work area in millimeters') }}</li>
+      <li>{{ 'help.laser_setup.laser_details.work_area.item3'|trans({}, 'help')|default('<strong>Origin Position</strong>: The location of the origin (0,0) point on your laser (top-left, bottom-left, etc.)') }}</li>
+    </ul>
+    
+    <div class="bg-yellow-50 dark:bg-yellow-900 border-l-4 border-yellow-400 p-4 my-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <p class="text-sm text-yellow-700 dark:text-yellow-200">
+            {{ 'help.laser_setup.work_area.note'|trans({}, 'help')|default('Important: Accurate work area dimensions are crucial for proper job generation. Measure your laser\'s work area carefully or consult your laser\'s documentation for precise dimensions.') }}
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <h4>{{ 'help.laser_setup.laser_details.software.title'|trans({}, 'help')|default('Software Settings') }}</h4>
+    <ul>
+      <li>{{ 'help.laser_setup.laser_details.software.item1'|trans({}, 'help')|default('<strong>Software</strong>: Select the software you use with your laser (Lightburn, RDWorks, etc.)') }}</li>
+      <li>{{ 'help.laser_setup.laser_details.software.item2'|trans({}, 'help')|default('<strong>File Format</strong>: Choose the preferred file format for your laser jobs (SVG, AI, PDF, etc.)') }}</li>
+    </ul>
+    
+    <h3>{{ 'help.laser_setup.advanced_settings.title'|trans({}, 'help')|default('Advanced Settings') }}</h3>
+    <p>
+      {{ 'help.laser_setup.advanced_settings.description'|trans({}, 'help')|default('For more precise control over your laser jobs, you can configure these advanced settings:') }}
+    </p>
+    
+    <h4>{{ 'help.laser_setup.advanced_settings.material_presets.title'|trans({}, 'help')|default('Material Presets') }}</h4>
+    <p>
+      {{ 'help.laser_setup.advanced_settings.material_presets.description'|trans({}, 'help')|default('Material presets allow you to save optimal laser settings for different materials:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.laser_setup.advanced_settings.material_presets.item1'|trans({}, 'help')|default('Click on the "Material Presets" tab in your laser settings') }}</li>
+      <li>{{ 'help.laser_setup.advanced_settings.material_presets.item2'|trans({}, 'help')|default('Click "Add New Material"') }}</li>
+      <li>{{ 'help.laser_setup.advanced_settings.material_presets.item3'|trans({}, 'help')|default('Enter the material name (e.g., "3mm Plywood", "Acrylic 5mm")') }}</li>
+      <li>{{ 'help.laser_setup.advanced_settings.material_presets.item4'|trans({}, 'help')|default('Configure the settings for this material:') }}
+        <ul>
+          <li>{{ 'help.laser_setup.advanced_settings.material_presets.item4_1'|trans({}, 'help')|default('Power settings for cutting and engraving') }}</li>
+          <li>{{ 'help.laser_setup.advanced_settings.material_presets.item4_2'|trans({}, 'help')|default('Speed settings for cutting and engraving') }}</li>
+          <li>{{ 'help.laser_setup.advanced_settings.material_presets.item4_3'|trans({}, 'help')|default('Number of passes required') }}</li>
+          <li>{{ 'help.laser_setup.advanced_settings.material_presets.item4_4'|trans({}, 'help')|default('Focus settings (if applicable)') }}</li>
+        </ul>
+      </li>
+      <li>{{ 'help.laser_setup.advanced_settings.material_presets.item5'|trans({}, 'help')|default('Click "Save" to add the material preset') }}</li>
+    </ol>
+    
+    <h4>{{ 'help.laser_setup.advanced_settings.calibration.title'|trans({}, 'help')|default('Calibration') }}</h4>
+    <p>
+      {{ 'help.laser_setup.advanced_settings.calibration.description'|trans({}, 'help')|default('Proper calibration ensures that your laser jobs are accurately sized:') }}
+    </p>
+    <ol>
+      <li>{{ 'help.laser_setup.advanced_settings.calibration.item1'|trans({}, 'help')|default('Click on the "Calibration" tab in your laser settings') }}</li>
+      <li>{{ 'help.laser_setup.advanced_settings.calibration.item2'|trans({}, 'help')|default('Generate a calibration test pattern by clicking "Generate Calibration Pattern"') }}</li>
+      <li>{{ 'help.laser_setup.advanced_settings.calibration.item3'|trans({}, 'help')|default('Download and run the calibration pattern on your laser') }}</li>
+      <li>{{ 'help.laser_setup.advanced_settings.calibration.item4'|trans({}, 'help')|default('Measure the actual dimensions of the pattern after cutting') }}</li>
+      <li>{{ 'help.laser_setup.advanced_settings.calibration.item5'|trans({}, 'help')|default('Enter the measured values in the calibration form') }}</li>
+      <li>{{ 'help.laser_setup.advanced_settings.calibration.item6'|trans({}, 'help')|default('Click "Save Calibration" to apply the calibration to your laser') }}</li>
+    </ol>
+    
+    <h3>{{ 'help.laser_setup.managing_lasers.title'|trans({}, 'help')|default('Managing Multiple Lasers') }}</h3>
+    <p>
+      {{ 'help.laser_setup.managing_lasers.description'|trans({}, 'help')|default('If you have multiple laser machines, you can add all of them to Shop2Laser and easily switch between them when creating jobs:') }}
+    </p>
+    <ul>
+      <li>{{ 'help.laser_setup.managing_lasers.item1'|trans({}, 'help')|default('Add each laser following the steps above') }}</li>
+      <li>{{ 'help.laser_setup.managing_lasers.item2'|trans({}, 'help')|default('When creating a laser job, select the appropriate laser from the dropdown menu') }}</li>
+      <li>{{ 'help.laser_setup.managing_lasers.item3'|trans({}, 'help')|default('Shop2Laser will automatically adjust the job settings based on the selected laser\'s configuration') }}</li>
+    </ul>
+    
+    <h3>{{ 'help.laser_setup.troubleshooting.title'|trans({}, 'help')|default('Troubleshooting') }}</h3>
+    <p>
+      {{ 'help.laser_setup.troubleshooting.description'|trans({}, 'help')|default('If you encounter issues with your laser setup:') }}
+    </p>
+    <ul>
+      <li>{{ 'help.laser_setup.troubleshooting.item1'|trans({}, 'help')|default('<strong>Incorrect Dimensions</strong>: Double-check your work area dimensions and calibration settings') }}</li>
+      <li>{{ 'help.laser_setup.troubleshooting.item2'|trans({}, 'help')|default('<strong>File Compatibility</strong>: Ensure you\'ve selected the correct software and file format for your laser') }}</li>
+      <li>{{ 'help.laser_setup.troubleshooting.item3'|trans({}, 'help')|default('<strong>Origin Position</strong>: Verify that the origin position matches your laser\'s actual configuration') }}</li>
+    </ul>
+    
+    <div class="bg-blue-50 dark:bg-blue-900 border-l-4 border-blue-400 p-4 my-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <p class="text-sm text-blue-700 dark:text-blue-200">
+            {{ 'help.laser_setup.tip'|trans({}, 'help')|default('Tip: After setting up your laser, create a test job with simple shapes to verify that everything is working correctly before processing customer orders.') }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

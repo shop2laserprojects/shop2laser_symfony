@@ -1,0 +1,164 @@
+{% extends 'profile/_layout.html.twig' %}
+{% trans_default_domain 'profile' %}
+
+{% block title %}{{ 'profile.security.trusted_devices'|trans }}{% endblock %}
+
+{% block profile_content %}
+    <div class="max-w-4xl">
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-3xl font-bold">{{ 'profile.security.trusted_devices'|trans }}</h1>
+            <a href="{{ path('app_profile_index') }}" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition-colors">
+                {{ 'profile.back_button'|trans }}
+            </a>
+        </div>
+        
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg {% if label == 'success' %}bg-green-200 border border-green-500{% elseif label == 'error' %}bg-red-200 border border-red-500{% else %}bg-gray-200 border border-gray-500{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        <!-- Security Level Info -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+            <div class="flex items-center">
+                <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                    <p class="text-blue-800 font-medium">
+                        {{ 'profile.security.trusted_devices_desc'|trans }}
+                    </p>
+                    {% set currentLevel = user.securityLevel ?? 'standard' %}
+                    {% set levelInfo = securityLevelService.getSecurityLevelDescription(currentLevel) %}
+                    <p class="text-blue-600 text-sm mt-1">
+                        {{ 'profile.security.level'|trans }}: {{ ('profile.security.level_' ~ currentLevel)|trans }} - 
+                        {{ 'profile.security.trusted_devices'|trans }}: {{ levelInfo.trusted_devices }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trusted Devices List -->
+        <div class="bg-white shadow rounded-lg overflow-hidden">
+            <div class="p-6">
+                <h2 class="text-xl font-semibold mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    {{ 'profile.security.trusted_devices_count'|trans({'%count%': trustedDevices|filter(d => d.isValid)|length}) }}
+                </h2>
+                
+                {% if trustedDevices|length > 0 %}
+                    <div class="space-y-4">
+                        {% for device in trustedDevices %}
+                            <div class="border rounded-lg p-4 {% if device.isValid %}border-green-200 bg-green-50{% else %}border-gray-200 bg-gray-50{% endif %}">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <!-- Device Icon -->
+                                        <div class="mr-4">
+                                            {% if 'iPhone' in device.deviceName %}
+                                                <svg class="w-8 h-8 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M17 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 4h10v14H7V4z"/>
+                                                </svg>
+                                            {% elseif 'Android' in device.deviceName %}
+                                                <svg class="w-8 h-8 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M17.5 4.5c0-1.38-1.12-2.5-2.5-2.5s-2.5 1.12-2.5 2.5 1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5zM14 8H6c-1.1 0-2 .9-2 2v11c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-4h8v4c0 .55.45 1 1 1h1c.55 0 1-.45 1-1V10c0-1.1-.9-2-2-2z"/>
+                                                </svg>
+                                            {% elseif 'Windows' in device.deviceName or 'Mac' in device.deviceName or 'Linux' in device.deviceName %}
+                                                <svg class="w-8 h-8 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h3l-1 1v1h12v-1l-1-1h3c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM4 14V6h16v8H4z"/>
+                                                </svg>
+                                            {% else %}
+                                                <svg class="w-8 h-8 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                                </svg>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div>
+                                            <h3 class="font-medium text-gray-900">{{ device.deviceName }}</h3>
+                                            <div class="text-sm text-gray-600 space-y-1">
+                                                <p>
+                                                    <span class="font-medium">IP:</span> {{ device.ipAddress }}
+                                                </p>
+                                                <p>
+                                                    <span class="font-medium">{{ 'profile.security.created'|trans }}:</span> 
+                                                    {{ device.createdAt|format_datetime_intl }}
+                                                </p>
+                                                {% if device.lastUsedAt %}
+                                                    <p>
+                                                        <span class="font-medium">{{ 'profile.security.last_used'|trans }}:</span> 
+                                                        {{ device.lastUsedAt|format_datetime_intl }}
+                                                    </p>
+                                                {% endif %}
+                                                <p>
+                                                    <span class="font-medium">{{ 'profile.security.expires'|trans }}:</span> 
+                                                    {{ device.expiresAt|format_datetime_intl }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-3">
+                                        <!-- Status Badge -->
+                                        {% if device.isValid %}
+                                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">
+                                                {{ 'profile.active'|trans }}
+                                            </span>
+                                        {% else %}
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs font-medium rounded-full">
+                                                {{ 'profile.security.expired'|trans }}
+                                            </span>
+                                        {% endif %}
+                                        
+                                        <!-- Remove Button -->
+                                        {% if device.isValid %}
+                                            <form method="post" action="{{ path('app_profile_remove_trusted_device', {id: device.id}) }}" 
+                                                  onsubmit="return confirm('{{ 'profile.security.remove_device_confirm'|trans }}')">
+                                                <button type="submit" class="px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700">
+                                                    {{ 'profile.security.remove'|trans }}
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <!-- User Agent (collapsed by default) -->
+                                {% if device.userAgent %}
+                                    <details class="mt-3">
+                                        <summary class="text-sm text-gray-500 cursor-pointer hover:text-gray-700">
+                                            {{ 'profile.security.show_details'|trans }}
+                                        </summary>
+                                        <div class="mt-2 p-2 bg-gray-100 rounded text-xs text-gray-600 font-mono">
+                                            {{ device.userAgent }}
+                                        </div>
+                                    </details>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">{{ 'profile.security.no_trusted_devices'|trans }}</h3>
+                        <p class="text-gray-600">{{ 'profile.security.no_trusted_devices_desc'|trans }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Help Section -->
+        <div class="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-4">
+            <h3 class="font-medium text-gray-900 mb-2">{{ 'profile.security.help_title'|trans }}</h3>
+            <div class="text-sm text-gray-600 space-y-2">
+                <p>• {{ 'profile.security.help_1'|trans }}</p>
+                <p>• {{ 'profile.security.help_2'|trans }}</p>
+                <p>• {{ 'profile.security.help_3'|trans }}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

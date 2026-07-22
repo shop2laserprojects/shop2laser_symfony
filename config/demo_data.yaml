@@ -1,0 +1,459 @@
+demo_data:
+  # Demo Laser
+  lasers:
+    - name: "Epilog Fusion Edge 12"
+      manufacturer: epilog
+      model: edge12
+      export_folder: epilog_fusion_pro
+      
+    - name: "Trotec Speedy 300"
+      manufacturer: trotec
+      model: speedy300
+      export_folder: trotec_speedy
+      
+    - name: "Omtech 60W"
+      manufacturer: omtech
+      model: 60w
+      export_folder: omtech_60w
+
+  # Demo Produkte mit Elementen
+  products:
+    - name: "Schlüsselanhänger (einseitig)"
+      sku: "schlüsselanhänger-einseitig"
+      width: 50
+      height: 30
+      work_area_width: 40
+      work_area_height: 20
+      sides: 1
+      product_type: internal
+      elements:
+        - type: text
+          color: "00"
+          width: 35
+          height: 15
+          top: 7
+          font_size: 8
+          font: "Go Noto Kurrent-Regular"
+          text: "Name"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 5
+          side: 1
+      grid:
+        laser: "Omtech 60W"
+        name: "Raster Schlüsselanhänger"
+        columns: 7
+        rows: 8
+        column_margin: 5
+        row_margin: 5
+        start_margin_top: 10
+        start_margin_left: 10
+        orientation: horizontal
+
+    - name: "Schlüsselanhänger (4-seitig)"
+      sku: "schlüsselanhänger-4seitig"
+      width: 40
+      height: 40
+      work_area_width: 35
+      work_area_height: 35
+      sides: 4
+      product_type: internal
+      elements:
+        - type: image
+          color: "00"
+          width: 30
+          height: 30
+          top: 5
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 5
+          side: 1
+        - type: text_with_image
+          color: "00"
+          width: 30
+          height: 20
+          top: 10
+          font_size: 6
+          font: "Go Noto Kurrent-Regular"
+          text: "Rückseite"
+          image: "heart_icon.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 5
+          side: 2
+        - type: text_with_image
+          color: "00"
+          width: 30
+          height: 20
+          top: 10
+          font_size: 6
+          font: "Go Noto Kurrent-Regular"
+          text: "Seite 3"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 5
+          side: 3
+        - type: text_with_image
+          color: "00"
+          width: 30
+          height: 20
+          top: 10
+          font_size: 6
+          font: "Go Noto Kurrent-Regular"
+          text: "Seite 4"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 5
+          side: 4
+      grid:
+        laser: "Omtech 60W"
+        name: "Raster Schlüsselanhänger 4-seitig"
+        columns: 8
+        rows: 6
+        column_margin: 5
+        row_margin: 5
+        start_margin_top: 10
+        start_margin_left: 10
+        orientation: horizontal
+
+    - name: "Kugelschreiber"
+      sku: "kugelschreiber-123"
+      width: 140
+      height: 10
+      work_area_width: 80
+      work_area_height: 8
+      sides: 1
+      product_type: internal
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 75
+          height: 6
+          top: 1
+          font_size: 6
+          font: "Go Noto Kurrent-Regular"
+          text: "Firmenname"
+          image: "demo_logo.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 2
+          side: 1
+      grid:
+        laser: "Trotec Speedy 300"
+        name: "Raster Kugelschreiber"
+        columns: 4
+        rows: 27
+        column_margin: 5
+        row_margin: 5
+        start_margin_top: 20
+        start_margin_left: 20
+        orientation: horizontal
+
+    - name: "Namensschild"
+      width: 80
+      height: 50
+      work_area_width: 70
+      work_area_height: 40
+      sides: 1
+      product_type: internal
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 65
+          height: 15
+          top: 17
+          font_size: 10
+          font: "Go Noto Kurrent-Regular"
+          text: "Vorname Nachname Abteilung"
+          image: "demo_logo.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 7
+          side: 1
+      grid:
+        laser: "Epilog Fusion Edge 12"
+        name: "Raster Namensschilder"
+        columns: 8
+        rows: 8
+        column_margin: 10
+        row_margin: 10
+        start_margin_top: 20
+        start_margin_left: 20
+        orientation: horizontal
+
+    - name: "Türschild"
+      width: 200
+      height: 100
+      work_area_width: 180
+      work_area_height: 80
+      sides: 1
+      product_type: internal
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 170
+          height: 70
+          top: 15
+          font_size: 14
+          font: "Go Noto Kurrent-Regular"
+          text: "Besprechungsraum 1 Max. 8 Personen"
+          image: "wine_ornament.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 10
+          side: 1
+      grid:
+        laser: "Epilog Fusion Edge 12"
+        name: "Raster Türschilder"
+        columns: 3
+        rows: 4
+        column_margin: 10
+        row_margin: 10
+        start_margin_top: 20
+        start_margin_left: 20
+        orientation: horizontal
+
+    - name: "Weinflaschen-Anhänger"
+      width: 100
+      height: 150
+      work_area_width: 85
+      work_area_height: 130
+      sides: 1
+      product_type: internal
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 80
+          height: 120
+          top: 15
+          font_size: 12
+          font: "Go Noto Kurrent-Regular"
+          text: "Jahrgang 2024 Zur Hochzeit von Anna & Max 14.06.2024"
+          image: "wine_ornament.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 10
+          side: 1
+      grid:
+        laser: "Trotec Speedy 300"
+        name: "Raster Weinflaschen-Anhänger"
+        columns: 6
+        rows: 2
+        column_margin: 15
+        row_margin: 10
+        start_margin_top: 20
+        start_margin_left: 20
+        orientation: horizontal
+
+    - name: "Hundemarke (rund)"
+      width: 30
+      height: 30
+      work_area_width: 26
+      work_area_height: 26
+      sides: 2
+      product_type: internal
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 24
+          height: 10
+          top: 10
+          font_size: 6
+          font: "Go Noto Kurrent-Regular"
+          text: "Bello 0171-1234567"
+          image: "heart_icon.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 3
+          side: 1
+        - type: text_with_image
+          color: "00"
+          width: 24
+          height: 10
+          top: 10
+          font_size: 5
+          font: "Go Noto Kurrent-Regular"
+          text: "Wenn gefunden bitte anrufen"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 3
+          side: 2
+      grid:
+        laser: "Omtech 60W"
+        name: "Raster Hundemarken"
+        columns: 11
+        rows: 8
+        column_margin: 5
+        row_margin: 5
+        start_margin_top: 10
+        start_margin_left: 10
+        orientation: horizontal
+
+  # Shopify Demo Produkte (externe Produkte)
+  shopify_products:
+    - name: "Ballpoint Pen - Custom Engraved"
+      sku: "PEN-001"
+      width: 140
+      height: 10
+      work_area_width: 80
+      work_area_height: 8
+      sides: 1
+      product_type: external
+      product_channels:
+        - channel: "shopify"
+          external_id: "7891234567890"
+          external_article_number: "custom-engraved-ballpoint-pen"
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 75
+          height: 6
+          top: 1
+          font_size: 6
+          font: "Go Noto Kurrent-Regular"
+          text: "Firmenname"
+          image: "demo_logo.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 2
+          side: 1
+
+    - name: "Custom Doormat – Laser Engraved"
+      sku: "MAT-002"
+      width: 600
+      height: 400
+      work_area_width: 580
+      work_area_height: 380
+      sides: 1
+      product_type: external
+      product_channels:
+        - channel: "shopify"
+          external_id: "7891234567891"
+          external_article_number: "custom-doormat-laser-engraved"
+        - channel: "amazon"
+          external_id: "B08DOORMAT123"
+          external_article_number: "DOORMAT-AMZ-001"
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 550
+          height: 350
+          top: 25
+          font_size: 24
+          font: "Go Noto Kurrent-Regular"
+          text: "Willkommen Familie Mustermann"
+          image: "ornament.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 15
+          side: 1
+
+    - name: "Passport Holder – Custom Engraved"
+      sku: "PASS-003"
+      width: 100
+      height: 140
+      work_area_width: 85
+      work_area_height: 120
+      sides: 1
+      product_type: external
+      product_channels:
+        - channel: "shopify"
+          external_id: "7891234567892"
+          external_article_number: "premium-passport-holder-custom-engraved"
+        - channel: "etsy"
+          external_id: "1234567890"
+          external_article_number: "passport-holder-etsy"
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 80
+          height: 100
+          top: 20
+          font_size: 10
+          font: "Go Noto Kurrent-Regular"
+          text: "Max Mustermann Reisepass"
+          image: "demo_logo.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 5
+          side: 1
+
+    - name: "Golf Putter - Custom Engraved"
+      sku: "GOLF-004"
+      width: 300
+      height: 30
+      work_area_width: 200
+      work_area_height: 20
+      sides: 1
+      product_type: external
+      product_channels:
+        - channel: "shopify"
+          external_id: "7891234567893"
+          external_article_number: "individuelles-produkt"
+        - channel: "amazon"
+          external_id: "B08GOLF123456"
+          external_article_number: "GOLF-PUTTER-AMZ"
+      elements:
+        - type: text_with_image
+          color: "00"
+          width: 180
+          height: 15
+          top: 7
+          font_size: 8
+          font: "Go Noto Kurrent-Regular"
+          text: "Golf Champion 2024"
+          image: "star_icon.svg"
+          alignment: left
+          vertical_alignment: middle
+          border_distance: 10
+          side: 1
+
+  # Demo SVG Bilder
+  images:
+    - filename: "demo_logo.svg"
+      content: |
+        <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="black" stroke-width="2"/>
+          <circle cx="50" cy="50" r="35" fill="none" stroke="black" stroke-width="1"/>
+          <text x="50" y="45" text-anchor="middle" font-family="Go Noto Kurrent-Regular" font-size="14" font-weight="bold">DEMO</text>
+          <text x="50" y="60" text-anchor="middle" font-family="Go Noto Kurrent-Regular" font-size="10">COMPANY</text>
+        </svg>
+
+    - filename: "wine_ornament.svg"
+      content: |
+        <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(50,50)">
+            <!-- Weinrebe Ornament -->
+            <circle cx="-20" cy="-20" r="8" fill="none" stroke="black" stroke-width="1"/>
+            <circle cx="0" cy="-25" r="8" fill="none" stroke="black" stroke-width="1"/>
+            <circle cx="20" cy="-20" r="8" fill="none" stroke="black" stroke-width="1"/>
+            <circle cx="-15" cy="0" r="8" fill="none" stroke="black" stroke-width="1"/>
+            <circle cx="15" cy="0" r="8" fill="none" stroke="black" stroke-width="1"/>
+            <circle cx="0" cy="15" r="8" fill="none" stroke="black" stroke-width="1"/>
+            <!-- Blätter -->
+            <path d="M-30,-10 Q-35,-5 -30,0 Q-25,-5 -30,-10" fill="none" stroke="black" stroke-width="1"/>
+            <path d="M30,-10 Q35,-5 30,0 Q25,-5 30,-10" fill="none" stroke="black" stroke-width="1"/>
+          </g>
+        </svg>
+        
+    - filename: "heart_icon.svg"
+      content: |
+        <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25,45 C25,45 5,30 5,15 C5,10 10,5 15,5 C20,5 25,10 25,15 C25,10 30,5 35,5 C40,5 45,10 45,15 C45,30 25,45 25,45 Z" 
+                fill="none" stroke="black" stroke-width="2"/>
+        </svg>
+        
+    - filename: "star_icon.svg"
+      content: |
+        <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25,5 L30,20 L45,20 L33,30 L38,45 L25,35 L12,45 L17,30 L5,20 L20,20 Z" 
+                fill="none" stroke="black" stroke-width="2"/>
+        </svg>
+    - filename: "smile.svg"
+      content: |
+        <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="black" stroke-width="2"/>
+          <circle cx="35" cy="40" r="5" fill="black"/>
+          <circle cx="65" cy="40" r="5" fill="black"/>
+          <path d="M35 65 Q50 80 65 65" stroke="black" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>

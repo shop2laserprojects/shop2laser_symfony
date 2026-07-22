@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'tutorials' %}
+
+{% block title %}{{ 'title'|trans }}{% endblock %}
+
+{% block base_body %}
+
+<div class="bg-dots overflow-x-hidden">
+
+	{% include '_partials/header.html.twig' %}
+
+	<div class="pb-20 bg-dots" id="pricingtable">
+	<div class="mx-auto max-w-7xl px-4">
+		<div>
+			<h2 class="mb-6 md:mb-12 text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold">
+				{{ 'title'|trans }}
+			</h2>
+		</div>
+
+		<!--Produkte - Basic-->
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-4 tailwindbg border border-gray-200 mb-12">
+			<div class="md:col-span-1 rounded-lg bg-white shadow-sm p-8 flex flex-col justify-between">
+				<h2 class="text-2xl font-semibold text-black mb-2">{{ 'video_products_basic.title'|trans }}</h2>
+				<p>{{ 'video_products_basic.description'|trans }}</p>
+			</div>
+			<div class="md:col-span-2">
+				<iframe
+						class="w-full aspect-video rounded-lg"
+						src="https://www.youtube-nocookie.com/embed/Hc4I_no4Zjc"
+						title="Tutorial Video 1"
+						frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						allowfullscreen>
+				</iframe>
+			</div>
+		</div>
+
+		<!--Produkte - Channels-->
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-4 tailwindbg border border-gray-200 mb-12">
+			<div class="md:col-span-1 rounded-lg bg-white shadow-sm p-8 flex flex-col justify-between">
+				<h2 class="text-2xl font-semibold text-black mb-2">{{ 'video_products_channels.title'|trans }}</h2>
+				<p>{{ 'video_products_channels.description'|trans }}</p>
+			</div>
+			<div class="md:col-span-2">
+				<iframe
+						class="w-full aspect-video rounded-lg"
+						src="https://www.youtube-nocookie.com/embed/rX_HQgNlkTU"
+						title="Tutorial Video 2"
+						frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						allowfullscreen>
+				</iframe>
+			</div>
+		</div>
+
+		<!--Produkte - Sets-->
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-4 tailwindbg border border-gray-200 mb-12">
+			<div class="md:col-span-1 rounded-lg bg-white shadow-sm p-8 flex flex-col justify-between">
+				<h2 class="text-2xl font-semibold text-black mb-2">{{ 'video_products_sets.title'|trans }}</h2>
+				<p>{{ 'video_products_sets.description'|trans }}</p>
+			</div>
+			<div class="md:col-span-2">
+				<iframe
+						class="w-full aspect-video rounded-lg"
+						src="https://www.youtube-nocookie.com/embed/ZmcKfWg-84c"
+						title="Tutorial Video 2"
+						frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						allowfullscreen>
+				</iframe>
+			</div>
+		</div>
+
+	</div>
+	</div>
+
+	<!-- Footer -->
+	{% include '_partials/footer.html.twig' %}
+
+</div>
+
+{% endblock %}

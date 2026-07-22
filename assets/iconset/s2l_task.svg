@@ -1,0 +1,12 @@
+<svg id="Ebene_1" data-name="Ebene 1"
+     class="mr-3 h-5 w-5"
+     xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 9.35 9.35"
+     fill="none"
+     stroke="#000"
+     stroke-miterlimit="10"
+     stroke-width="0.8">
+  <path d="M8.02,8.5H1.33l-.48-.48V1.33l.48-.48h6.69l.48.48v6.69l-.48.48Z"/>
+  <rect x="3.41" y=".85" width="2.53" height="7.65"/>
+  <rect x="3.41" y=".85" width="2.53" height="7.65" transform="translate(9.35 0) rotate(90)"/>
+</svg>

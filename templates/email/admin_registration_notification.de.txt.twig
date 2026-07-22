@@ -1,0 +1,12 @@
+SHOP2LASER - Neue Benutzerregistrierung
+
+Ein neuer Benutzer hat sich bei SHOP2LASER registriert. Hier sind die Details:
+
+E-Mail: {{ user.emailAddress }}
+Firma: {{ user.companyName }}
+Adresse: {{ user.billingCountry }}
+Registrierungsdatum: {{ registrationDate|format_datetime_intl }}
+
+Diese E-Mail wurde automatisch generiert.
+
+© {{ "now"|date("Y") }} SHOP2LASER

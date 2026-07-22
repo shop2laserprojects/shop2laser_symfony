@@ -1,0 +1,77 @@
+image:
+  list:
+    title: 'Images'
+    header: 'Images'
+    table_header: 'Overview'
+    search_placeholder: 'Search image name...'
+    filter_button: 'Filter'
+    pagination_previous: 'Previous'
+    pagination_next: 'Next'
+    pagination_first: 'First'
+    pagination_last: 'Last'
+    pagination_page: 'Page'
+    pagination_of: 'of'
+    pagination_total: 'Total'
+    pagination_showing: 'Showing'
+    pagination_to: 'to'
+    pagination_entries: 'entries'
+    table_header_id: 'ID'
+    table_header_name: 'Name / Assignment in Order'
+    table_header_filename: 'Filename'
+    table_header_preview: 'Preview'
+    table_header_mtime: 'Last Modified'
+    table_header_ctime: 'Date Created'
+    create_new: 'Add Image'
+    no_results: 'No images found.'
+    action:
+      show: 'Show'
+      edit: 'Edit'
+      delete: 'Delete'
+
+  edit:
+    title: 'Edit Image'
+    header: 'Edit Image'
+    update_button: 'Save'
+    back_to_list: 'Cancel'
+    current_image: 'Current Image'
+
+  new:
+    title: 'New Image'
+    header: 'Add Image'
+    back_to_list: 'Cancel'
+
+  delete:
+    confirm_message: 'Are you sure you want to delete this image?'
+    button: 'Delete'
+
+  form:
+    name: 'Name / Assignment in Order'
+    name_explanation: 'The name will be linked to your order data.'
+    file: 'Upload or Replace Image'
+    file_invalid: 'Please upload a valid image (JPEG, PNG, or SVG, max. 2MB).'
+    file_invalid_svg_only: 'Please upload a valid SVG file (max. 2MB).'
+    save_button: 'Save'
+    requirements_title: 'Requirements'
+    requirement_svg_format: 'SVG format'
+    requirement_max_size: 'Maximum file size: 2MB'
+    requirement_no_animation: 'No animations (no <animate>, CSS animations, or JavaScript)'
+    requirement_no_linked_images: 'No linked images (no external <image> references)'
+    validation_error: 'Please ensure your file meets all requirements.'
+    preview_alt: 'Image preview'
+    preserve_original_color: 'Preserve original color'
+    preserve_original_color_hint: 'When disabled, the color can be overridden in product elements with a Cut-Color for Lightburn.'
+    download_existing_file: 'Download Image'
+    preserve_original_color_check: 'Yes'
+    preserve_original_color_check_no: 'No, overwrite'
+
+  validation:
+    name_already_exists: 'An image with this name already exists. Please choose a different name.'
+    no_animations: 'The SVG file must not contain animations (animate elements, CSS animations, or JavaScript).'
+
+flash:
+  image_saved_successfully: 'The image was saved successfully.'
+  image_name_changed: 'The image name was changed from "%original%" to "%new%" because an image with this name already exists.'
+  svg_optimized_successfully: 'SVG file was successfully optimized and cleaned.'
+  svg_processing_error: 'Error processing the SVG file. The file could not be optimized.'
+  image_upload_error: 'An error occurred while uploading the image.'
+  image_processing_error: 'Error processing image: %message%'

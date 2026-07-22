@@ -1,0 +1,60 @@
+onboarding:
+  heading: "Genug von der Demo? Verbinden Sie Ihre eigenen Shops oder CRMs mit SHOP2LASER."
+  integration_notice: "Aktuell sind Integrationen mit <strong>Amazon, Shopware, Shopify, Etsy und weiteren Kanälen</strong> nicht direkt einrichtbar."
+  contact_us: "Kontaktieren Sie uns über das Formular, sobald Sie eine dieser Plattformen oder ein anderes System anbinden möchten – wir starten dann gemeinsam mit einer <strong>Quick-Start-Session</strong>."
+  connection_fee: "Die <strong>einmalige Anbindungsgebühr</strong> für Ihre Shops oder Systeme wird individuell vereinbart. Üblicherweise liegt diese zwischen 50 € und 500 €, abhängig von:"
+  connection_fee_point_1: "wie viele Kanäle Sie parallel anbinden möchten und"
+  connection_fee_point_2: "welche technischen Herausforderungen und Anforderungen auf Ihrer Seite bestehen."
+  ready_prompt: "Bereit loszulegen? Dann nutzen Sie das folgende Onboarding-Formular, um uns die nötigen Informationen bereitzustellen:"
+  connected_success: "Erfolgreich verbunden"
+  notsure: "Noch nicht sicher ob SHOP2LASER etwas für Sie ist?"
+  book_demo: "Buchen Sie eine Demo-Vorführung"
+  book_demo_url: "https://example.com/de/demo-buchen"
+
+  form:
+    heading: "Erzählen Sie uns mehr über Ihre Systemlandschaft"
+    manage_connection: "Einstellungen"
+    channels:
+      label: "Welche Shop-Kanäle möchten Sie anbinden?"
+      none:
+        label: "Nein, haben wir nicht."
+      other:
+        label: "Andere"
+        placeholder: "Bitte angeben"
+    crms:
+      label: "Welche ERP-Systeme nutzen Sie?"
+      none:
+        label: "Nein, haben wir nicht."
+      other:
+        label: "Andere"
+        placeholder: "Bitte angeben"
+    monthly_products:
+      label: "Wie viele Produkte laserst du pro Monat?"
+      checkbox_label: "Wir lasern mehr als 500 Produkte im Monat"
+    email:
+      label: "Ihre E-Mail-Adresse"
+    submit: "Anfrage absenden und Onboarding starten"
+    success: "Ihre Anfrage wurde erfolgreich gesendet. Wir werden uns in Kürze bei Ihnen melden."
+    error:
+      invalid_token: "Ungültiges Sicherheitstoken. Bitte versuchen Sie es erneut."
+      not_demo_account: "Diese Funktion ist nur für Demo-Accounts verfügbar."
+      invalid_email: "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+      send_failed: "Beim Senden der E-Mail ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut."
+      channels_required: "Bitte wählen Sie mindestens einen Shop-Kanal aus."
+      crms_required: "Bitte wählen Sie mindestens ein ERP-System aus."
+
+  email:
+    subject: "Neue Onboarding-Anfrage"
+    tagline: "Professionelle Lasergravur-Automatisierung"
+    heading: "Neue Onboarding-Anfrage"
+    intro: "Eine neue Onboarding-Anfrage zur Anbindung von Shops/CRMs wurde von eingereicht."
+    user_info: "Benutzerinformationen"
+    email: "E-Mail"
+    company: "Unternehmen"
+    contact_email: "Kontakt-E-Mail"
+    channels: "Gewünschte Shop-Kanäle"
+    crms: "Genutzte ERP-Systeme"
+    monthly_products: "Monatliche Produktanzahl"
+    other: "Andere"
+    next_steps: "Nächste Schritte"
+    next_steps_text: "Bitte kontaktieren Sie den Kunden für eine Quick-Start-Session und besprechen Sie die Anbindungsdetails."

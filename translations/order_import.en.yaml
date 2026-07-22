@@ -1,0 +1,101 @@
+order_import:
+  title: "Order Import"
+  nav_button: "JSON-Import"
+  page_header: "JSON Import for Orders"
+  description: "Upload a JSON file to import multiple orders and order positions simultaneously."
+  
+  upload_section:
+    title: "Upload JSON File"
+    drag_drop: "Drag file here or click to select"
+    file_requirements: "Only JSON files are allowed (max. 10 MB)"
+    selected_file: "Selected file:"
+
+  import_strategy:
+    title: "Import Strategy"
+    label: "What should happen with existing orders?"
+    replace: "Replace - Existing orders with the same order number will be overwritten"
+    skip: "Skip - Existing orders will not be changed"
+
+  template_download:
+    format_info_label: "Format info:"
+    title: "Download JSON Template"
+    description: "Download a sample JSON file to see the correct format."
+    download_german: "Download German Template"
+    download_english: "Download English Template"
+    format_info: "The JSON format contains structured order data with positions and elements."
+
+  common:
+    error: "Error"
+
+  buttons:
+    start_import: "Import orders from JSON"
+    cancel: "Cancel"
+    close: "Close"
+    back_to_orders: "Back to Order Overview"
+    processing: "Processing..."
+    import_started: "Import started"
+
+  status:
+    no_changes: "Nothing to import"
+    uploading: "Uploading file..."
+    processing: "Processing import..."
+    completed: "Import completed"
+    failed: "Import failed"
+    running: "Import running..."
+    processing_message: "The JSON file is being processed."
+    background_processing: "The JSON file is being processed in the background. This may take a few minutes."
+    completed_success_message: "The JSON file has been processed successfully."
+
+  results:
+    total_processed: "Processed items"
+    orders_created: "New orders created"
+    orders_updated: "Orders updated"
+    orders_skipped: "Orders skipped"
+    positions_created: "Order positions created"
+    errors: "Errors"
+    error_details_title: "Error details"
+    error_line: "Line"
+    error_order_number: "Order number"
+    error_sku: "SKU/EAN/ID/ASIN Product"
+    details_title: "Import Results"
+
+  view_details: "View Details"
+
+  errors:
+    file_required: "Please select a JSON file"
+    invalid_format: "Invalid JSON format"
+    file_too_large: "File is too large (max. 10 MB)"
+    upload_failed: "Upload failed"
+    processing_failed: "Processing failed"
+    unknown: "An unknown error occurred."
+    could_not_retrieve_status: "Could not retrieve import status."
+
+  validation:
+    missing_orders_array: "Root level must contain 'orders' array"
+    missing_required_field: "Order #%index%: Missing required field: %field%"
+    invalid_status: "Order #%index%: Invalid status: %status%"
+    positions_must_be_array: "Order #%index%: Positions must be an array"
+    missing_position_sku: "Order #%index%, Position #%position%: Missing required field: sku"
+    elements_must_be_array: "Order #%index%, Position #%position%: Elements must be an array"
+    missing_element_type: "Order #%index%, Position #%position%, Element #%element%: Missing required field: type"
+    invalid_element_type: "Order #%index%, Position #%position%, Element #%element%: Invalid element type: %type%"
+
+  explanation:
+    title: "How does the JSON import work?"
+    content: |
+      <p><strong>JSON Format:</strong><br>
+      The JSON file should contain structured order data with an orders array, where each order includes positions and elements.</p>
+      
+      <p><strong>Order Structure:</strong><br>
+      Each order contains: order_number, channel, customer (firstname, lastname, email), and positions array with order positions.</p>
+      
+      <p><strong>Positions and Elements:</strong><br>
+      Each position has a sku, title, price and elements array with design elements (text, image, etc.).</p>
+      
+      <p><strong>Import Strategies:</strong><br>
+      - <em>Replace:</em> Existing orders with the same number will be completely replaced<br>
+      - <em>Skip:</em> Existing orders remain unchanged</p>
+
+error:
+  import_already_running: "An import is already active. Please wait until it is completed."
+  job_not_found: "Job not found"

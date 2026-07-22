@@ -1,0 +1,74 @@
+font:
+  list:
+    title: 'Fuentes'
+    header: 'Fuentes'
+    table_header: 'Resumen'
+    search_placeholder: 'Buscar nombre de fuente...'
+    filter_button: 'Aplicar filtro'
+    pagination_previous: 'Anterior'
+    pagination_next: 'Siguiente'
+    pagination_first: 'Primero'
+    pagination_last: 'Último'
+    pagination_page: 'Página'
+    pagination_of: 'de'
+    pagination_total: 'Total'
+    pagination_showing: 'Mostrando'
+    pagination_to: 'a'
+    pagination_entries: 'Entradas'
+    table_header_id: 'ID'
+    table_header_name: 'Nombre / Asignación en pedido'
+    table_header_filename: 'Nombre de archivo'
+    table_header_preview: 'Vista previa'
+    table_header_mtime: 'Modificado'
+    table_header_ctime: 'Creado'
+    create_new: 'Agregar fuente'
+    no_results: 'No se encontraron fuentes'
+    action:
+      show: 'Ver'
+      edit: 'Editar'
+      delete: 'Eliminar'
+
+  edit:
+    title: 'Editar fuente'
+    header: 'Editar fuente'
+    update_button: 'Guardar'
+    back_to_list: 'Cancelar'
+    current_image: 'Fuente actual'
+
+  new:
+    title: 'Nueva fuente'
+    header: 'Agregar fuente'
+    back_to_list: 'Cancelar'
+
+  delete:
+    confirm_message: '¿Está seguro de que desea eliminar esta fuente?'
+    button: 'Eliminar'
+
+  form:
+    name: 'Nombre / Asignación en pedido'
+    name_explanation: 'El nombre se vinculará con los datos de su pedido y debe coincidir con el nombre del sistema operativo. Por ejemplo, solo "Arial" y no "Arial-Font-Regular"'
+    file: 'Subir o reemplazar fuente'
+    file_invalid: 'Por favor, suba un archivo de fuente válido (.ttf, TTF, TrueTypeFont)'
+    file_invalid_svg_only: 'Por favor, suba un archivo de fuente válido (máx. 2MB)'
+    save_button: 'Guardar'
+    requirements_title: 'Requisitos'
+    requirement_svg_format: 'Formato TTF'
+    requirement_max_size: 'Tamaño máximo de archivo: 10MB'
+    requirement_no_animation: 'No se permiten animaciones (sin <animate>, animaciones CSS o JavaScript)'
+    requirement_no_linked_fonts: 'No se permiten fuentes vinculadas.'
+    validation_error: 'Por favor asegúrese de que su archivo cumple con todos los requisitos.'
+    preview_alt: 'Vista previa de fuente'
+    preserve_original_color: 'Conservar color original'
+    preserve_original_color_hint: 'Si está desactivado, el color puede ser sobrescrito en elementos de producto con un color de corte para Lightburn'
+    download_existing_file: 'Descargar archivo'
+    preserve_original_color_check: 'Sí'
+    preserve_original_color_check_no: 'No, sobrescribir'
+
+  validation:
+    name_already_exists: 'Ya existe una fuente con este nombre. Por favor elija otro nombre.'
+    no_animations: 'El archivo TTF no debe contener animaciones (<animate>, animaciones CSS o JavaScript).'
+    requirements_error: 'Por favor asegúrese de que su archivo cumple con todos los requisitos.'
+
+flash:
+  image_saved_successfully: 'La fuente se guardó correctamente.'
+  image_name_changed: 'El nombre de la fuente fue cambiado de "%original%" a "%new%" porque ya existe una fuente con ese nombre.'

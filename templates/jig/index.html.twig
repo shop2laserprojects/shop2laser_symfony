@@ -1,0 +1,243 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'jig' %}
+
+{% block title %}{{ 'jig.title'|trans }}{% endblock %}
+
+{% block base_body %}
+  <!-- Subscription Alert Banner -->
+  {% include '_partials/subscription_alert_banner.html.twig' %}
+
+  <div class="flex flex-wrap {% if app.user and app.user.isDemoAccount %}min-h-calc{% else %}min-h-dvh{% endif %}"{% if can_use_jig_generator() %}
+       data-controller="jig" 
+       data-jig-preview-url-value="{{ path('app_jig_preview') }}"
+       data-jig-loading-products-value="{{ 'jig.loading_products'|trans }}"
+       data-jig-select-grid-and-product-value="{{ 'jig.select_grid_and_product'|trans }}"
+       data-jig-loading-preview-value="{{ 'jig.loading_preview'|trans }}"
+       data-jig-no-preview-available-value="{{ 'jig.no_preview_available'|trans }}"
+       data-jig-preview-load-error-value="{{ 'jig.preview_load_error'|trans }}"{% endif %}>
+  {% include '_partials/sidebar.html.twig' %}
+
+  <div class="flex-1 flex flex-col bg-dot-pattern">
+    <main class="flex-1 pl-6 md:pl-2 pe-6 pt-6 pb-6">
+      <div class="w-full">
+
+        <div class="grid gap-8 grid-cols-1 lg:grid-cols-2 items-start">
+          
+          <!-- LEFT COLUMN: Form -->
+          <div class="lg:col-span-1">
+
+            <h1 class="text-3xl font-semibold text-gray-900 mb-6">{{ 'jig.title'|trans }}</h1>
+
+            <div class="bg-white/80 shop2laserclass rounded-lg shadow p-6">
+              <form action="{{ path('app_jig_download') }}" method="post" data-turbo="false" class="space-y-6"{% if can_use_jig_generator() %} data-jig-target="form"{% endif %}>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'jig.grid'|trans }}</label>
+                <select
+                    name="gridId"
+                    class="w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    {% if can_use_jig_generator() %}data-action="change->jig#onGridChange"{% endif %}
+                    aria-label="{{ 'jig.grid_select_label'|trans }}"
+                >
+                  {% for grid in grids %}
+                    <option value="{{ grid.uuid }}">{{ grid.name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="hidden">
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'jig.product'|trans }}</label>
+                <select
+                    name="productId"
+                    class="w-full p-2 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    {% if can_use_jig_generator() %}data-jig-target="productSelect"
+                    data-no-products-text="{{ 'jig.no_products_linked'|trans }}"
+                    data-load-error-text="{{ 'jig.load_error'|trans }}"
+                    data-action="change->jig#onFormChange"{% endif %}
+                    disabled
+                    aria-label="{{ 'jig.product_select_label'|trans }}"
+                >
+                    <option value="">{{ 'jig.select_grid_first'|trans }}</option>
+
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'jig.font_size'|trans }}</label>
+                <div class="flex items-center border border-gray-300 rounded-lg shadow-sm focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+                  <input
+                          type="number"
+                          min="1"
+                          max="99"
+                          step="1"
+                          name="fontSize"
+                          class="w-full p-2 focus:outline-none rounded-lg bg-white text-gray-900"
+                          placeholder="10"
+                          value="10"
+                          data-max-length="2"
+                          data-max-decimals="4"
+                          {% if can_use_jig_generator() %}data-action="jig#limitLength input->jig#onFormChange"{% endif %}
+                          aria-label="{{ 'jig.font_size'|trans }}"
+                  >
+                </div>
+              </div>
+
+
+
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+             <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'jig.color'|trans }}</label>
+                <input type="hidden" name="jigColor" value="00"{% if can_use_jig_generator() %} data-jig-target="colorInput"{% endif %}>
+                <div class="flex flex-wrap gap-2">
+                  {% for code, color in availableColors %}
+                    <button
+                      type="button"
+                      class="w-10 h-10 rounded-lg border-[6px] border-transparent {% if can_use_jig_generator() %}hover:border-blue-500{% endif %} transition-colors flex items-center justify-center text-xs font-medium text-white/80"
+                      style="background-color: {{ color }}"
+                      {% if can_use_jig_generator() %}data-action="click->jig#selectColor"
+                      data-color="{{ code }}"
+                      data-jig-target="colorButton"{% else %}disabled{% endif %}
+                    >
+                      {{ code }}
+                    </button>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'jig.numbering_color'|trans }}</label>
+                <input type="hidden" name="numberingColor" value="00"{% if can_use_jig_generator() %} data-jig-target="numberingColorInput"{% endif %}>
+                <div class="flex flex-wrap gap-2">
+                  {% for code, color in availableColors %}
+                    <button
+                      type="button"
+                      class="w-10 h-10 rounded-lg border-[6px] border-transparent {% if can_use_jig_generator() %}hover:border-blue-500{% endif %} transition-colors flex items-center justify-center text-xs font-medium text-white/80"
+                      style="background-color: {{ color }}"
+                      {% if can_use_jig_generator() %}data-action="click->jig#selectNumberingColor"
+                      data-color="{{ code }}"
+                      data-jig-target="numberingColorButton"{% else %}disabled{% endif %}
+                    >
+                      {{ code }}
+                    </button>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 hidden">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'jig.offset_horizontal'|trans }}</label>
+                <div class="flex items-center border border-gray-300 rounded-lg shadow-sm focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+                  <input
+                    type="number"
+                    name="offsetX"
+                    step="0.1"
+                    class="w-full p-2 focus:outline-none rounded-lg bg-white text-gray-900"
+                    placeholder="0"
+                    aria-label="{{ 'jig.offset_horizontal'|trans }}"
+                  >
+                  <span class="px-3 text-sm text-gray-500">mm</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ 'jig.offset_vertical'|trans }}</label>
+                <div class="flex items-center border border-gray-300 rounded-lg shadow-sm focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+                  <input
+                    type="number"
+                    name="offsetY"
+                    step="0.1"
+                    class="w-full p-2 focus:outline-none rounded-lg bg-white text-gray-900 "
+                    placeholder="0"
+                    aria-label="{{ 'jig.offset_vertical'|trans }}"
+                  >
+                  <span class="px-3 text-sm text-gray-500">mm</span>
+                </div>
+              </div>
+            </div>
+
+                  <div class="space-y-4">
+                      {% if can_use_jig_generator() %}
+                          <button type="submit"
+                                  class="w-full text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                              {{ 'jig.download_button'|trans }}
+                          </button>
+
+                          {# An Laser senden - wird per JavaScript basierend auf dem ausgewählten Grid ein-/ausgeblendet #}
+                          <button type="button"
+                                  data-action="click->jig#sendToLaser"
+                                  data-jig-target="sendToLaserButton"
+                                  class="w-full text-center px-5 py-2.5 rounded-md bg-black text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black gap-2"
+                                  style="display: none;">
+                              <span>{{ 'jig.send_to_laser'|trans }}</span>
+                          </button>
+                      {% else %}
+                          <div class="w-full text-center px-5 py-2.5 rounded-md bg-gray-400 text-white cursor-not-allowed opacity-50">
+                              {{ 'jig.download_button'|trans }}
+                              ({{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }})
+                          </div>
+                      {% endif %}
+                  </div>
+              </form>
+            </div>
+          </div>
+          
+          <!-- RIGHT COLUMN: Preview -->
+          <div class="md:col-span-1">
+            <div class="mb-4">
+              <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-6 mt-2">
+                {{ 'jig.preview_title'|trans|default('Vorschau') }}
+              </h2>
+            </div>
+
+            <div class="bg-white/80 shop2laserclass rounded-lg shadow p-6">
+              
+              {% if can_use_jig_generator() %}
+              <div 
+                data-jig-target="preview"
+                class="relative bg-white overflow-hidden svg-scaler"
+                style="min-height: 400px; max-height: 600px;"
+              >
+                <div class="flex items-center justify-center h-48 text-gray-500">
+                  {{ 'jig.loading_preview'|trans }}
+                </div>
+              </div>
+              
+              <div class="mt-4 text-sm text-gray-600">
+                <p>{{ 'jig.preview_info'|trans|default('Die Vorschau zeigt das echte SVG mit den aktuellen Einstellungen. Änderungen werden automatisch übernommen.') }}</p>
+              </div>
+              {% else %}
+              <div class="relative border border-gray-300 bg-gray-50 rounded-lg overflow-hidden flex items-center justify-center"
+                   style="min-height: 400px; max-height: 600px;">
+                <div class="text-center text-gray-500">
+                  <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636m12.728 12.728L5.636 5.636" />
+                  </svg>
+                  <p class="text-lg font-medium">{{ 'jig.preview_disabled'|trans|default('Vorschau deaktiviert') }}</p>
+                  <p class="text-sm mt-2">{{ 'profile.account_deactivated_access_denied'|trans({}, 'profile') }}</p>
+                </div>
+              </div>
+              
+              <div class="mt-4 text-sm text-gray-600">
+                <p>{{ 'jig.preview_disabled_info'|trans|default('Die Vorschau ist für deaktivierte Accounts nicht verfügbar.') }}</p>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          
+        </div>
+
+        {% include '_partials/explanation_toggle.html.twig' with {
+          title: 'explanations.jig.title',
+          text: 'explanations.jig.text'
+        } %}
+
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

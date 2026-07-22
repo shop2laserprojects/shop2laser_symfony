@@ -1,0 +1,127 @@
+{% apply inline_css(source('@styles/email.css')) %}
+    {% set _locale = 'en' %}
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ 'onboarding.email.subject'|trans({}, 'onboarding', _locale) }}</title>
+    </head>
+    <body>
+    <div class="container">
+        <div class="header-container">
+            <svg id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 229 25"
+                 style="width:300px">
+                <path fill="#000"
+                      d="M84.54,23.44v-4.48l11.03-9.95v-2.63l-1.29-1.29h-5.41l-2.14,2.14-2.4-2.43,2.93-2.92h8.72l3.25,3.25v5.41l-10.53,9.56h10.74v3.33h-14.89Z"/>
+                <path fill="#000"
+                      d="M2.84,23.44v-3.33l10.71-.03,1.29-1.29-.03-3.63-1.26-1.29H5.35l-3.25-3.25v-5.5l3.25-3.25h11.93v3.33l-10.21.03-1.32,1.26.03,2.87,1.29,1.32,8.16-.03,3.25,3.25v6.29l-3.25,3.25H2.84Z"/>
+                <path fill="#000" d="M22.44,23.44V1.89h3.66v8.66h9.45V1.89h3.66v21.56h-3.66v-9.68h-9.45v9.68h-3.66Z"/>
+                <path fill="#000"
+                      d="M46.54,23.44l-3.25-3.25V5.13l3.25-3.25h10.56l3.25,3.25v15.06l-3.25,3.25h-10.56ZM48.26,20.23h7.14l1.29-1.29-.03-12.55-1.26-1.29h-7.17l-1.29,1.29.03,12.55,1.29,1.29Z"/>
+                <path fill="#000"
+                      d="M64.44,23.44V1.89h12.14l3.25,3.25v7.63l-3.25,3.25h-8.48v7.43h-3.66ZM68.1,12.8h6.76l1.32-1.29-.03-5.12-1.29-1.29h-6.76v7.69Z"/>
+                <path fill="#000"
+                      d="M107.59,2.45v18.22h10.44v2.2h-12.96V2.45h2.52M108.16,1.89h-3.66v21.56h14.1v-3.33h-10.44V1.89h0Z"/>
+                <path fill="#000"
+                      d="M131.91,2.45l6.65,20.42h-2.69l-1.49-4.84-.12-.4h-9.35l-.12.4-1.49,4.84h-2.69l6.65-20.42h4.65M125.53,15.56h8.08l-.22-.73-2.93-9.62-.12-.4h-1.54l-.12.4-2.92,9.62-.22.73M132.32,1.89h-5.47l-7.02,21.56h3.89l1.61-5.24h8.51l1.61,5.24h3.89l-7.02-21.56h0ZM126.3,14.99l2.92-9.62h.7l2.93,9.62h-6.55Z"/>
+                <path fill="#000"
+                      d="M155.21,2.45v2.2l-9.64.03h-.23s-.16.16-.16.16l-1.32,1.26-.18.17v.25s.03,2.87.03,2.87v.23s.16.16.16.16l1.29,1.32.17.17h.24s7.93-.03,7.93-.03l2.91,2.91v5.82l-2.91,2.91h-11.6v-2.2l10.14-.03h.23s.17-.17.17-.17l1.29-1.29.17-.17v-.24s-.03-3.63-.03-3.63v-.23s-.16-.16-.16-.16l-1.26-1.29-.17-.17h-8.19l-2.91-2.91v-5.03l2.91-2.91h11.13M155.78,1.89h-11.93l-3.25,3.25v5.5l3.25,3.25h8.19l1.26,1.29.03,3.63-1.29,1.29-10.71.03v3.33h12.4l3.25-3.25v-6.29l-3.25-3.25-8.16.03-1.29-1.32-.03-2.87,1.32-1.26,10.21-.03V1.89h0Z"/>
+                <path fill="#000"
+                      d="M175.11,2.45v2.2h-11.09v6.4h10.12v2.2h-10.12v7.42h11.09v2.2h-13.61V2.45h13.61M175.67,1.89h-14.74v21.56h14.74v-3.33h-11.09v-6.29h10.12v-3.33h-10.12v-5.27h11.09V1.89h0Z"/>
+                <path fill="#000"
+                      d="M191.79,2.45l2.92,2.91v6.67l-2.79,2.79-.28.28.16.36,3.3,7.42h-2.91l-3.25-7.58-.15-.34h-6.24v7.93h-2.52V2.45h11.75M182.56,12.87h8l.17-.17,1.29-1.29.17-.17v-5.09l-.17-.17-1.29-1.29-.17-.17h-8v8.33M192.02,1.89h-12.55v21.56h3.66v-7.93h5.29l3.39,7.93h4.15l-3.66-8.22,2.95-2.95v-7.14l-3.25-3.25h0ZM183.13,12.3v-7.2h7.2l1.29,1.29v4.62l-1.29,1.29h-7.2Z"/>
+                <path fill="#000"
+                      d="M216.1,1.56c-5.96,0-10.8,4.83-10.8,10.8,0,2.53.87,4.85,2.32,6.69l15.16-15.16c-1.84-1.45-4.16-2.32-6.69-2.32Z"/>
+                <path fill="#000"
+                      d="M224.49,6.51c1.2,1.72,1.84,3.73,1.84,5.84,0,5.64-4.59,10.23-10.23,10.23-2.12,0-4.13-.63-5.84-1.84l14.24-14.24M224.55,5.65l-15.17,15.17c1.84,1.46,4.17,2.34,6.71,2.34,5.96,0,10.8-4.83,10.8-10.8,0-2.54-.88-4.87-2.34-6.71h0Z"/>
+            </svg>
+        </div>
+
+        <div class="content-container">
+            <h2>{{ 'onboarding.email.heading'|trans({}, 'onboarding', _locale) }}</h2>
+
+            <p>{{ 'onboarding.email.intro'|trans({}, 'onboarding', _locale) }}</p>
+
+            <div class="info-section">
+                <h3>{{ 'onboarding.email.user_info'|trans({}, 'onboarding', _locale) }}</h3>
+                <ul>
+                    <li><strong>{{ 'onboarding.email.email'|trans({}, 'onboarding', _locale) }}
+                            :</strong> {{ user.emailAddress }}</li>
+                    <li><strong>{{ 'onboarding.email.company'|trans({}, 'onboarding', _locale) }}
+                            :</strong> {{ user.companyName ?: 'N/A' }}</li>
+                    <li><strong>{{ 'onboarding.email.contact_email'|trans({}, 'onboarding', _locale) }}
+                            :</strong> {{ contactEmail }}</li>
+                </ul>
+            </div>
+
+            {% if channels is not empty or channelOther %}
+                <div class="info-section">
+                    <h3>{{ 'onboarding.email.channels'|trans({}, 'onboarding', _locale) }}</h3>
+                    <ul>
+                        {% for channel in channels %}
+                            <li>
+                                {% if channel == 'none' %}
+                                    {{ 'onboarding.form.channels.none.label'|trans({}, 'onboarding', _locale) }}
+                                {% elseif channel == 'other' %}
+                                    {{ 'onboarding.form.channels.other.label'|trans({}, 'onboarding', _locale) }}
+                                {% else %}
+                                    {{ channel|title }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                        {% if channelOther %}
+                            <li>{{ 'onboarding.email.other'|trans({}, 'onboarding', _locale) }}: {{ channelOther }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            {% if crms is not empty or crmOther %}
+                <div class="info-section">
+                    <h3>{{ 'onboarding.email.crms'|trans({}, 'onboarding', _locale) }}</h3>
+                    <ul>
+                        {% for crm in crms %}
+                            <li>
+                                {% if crm == 'none' %}
+                                    {{ 'onboarding.form.crms.none.label'|trans({}, 'onboarding', _locale) }}
+                                {% elseif crm == 'other' %}
+                                    {{ 'onboarding.form.crms.other.label'|trans({}, 'onboarding', _locale) }}
+                                {% else %}
+                                    {{ crm|upper }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                        {% if crmOther %}
+                            <li>{{ 'onboarding.email.other'|trans({}, 'onboarding', _locale) }}: {{ crmOther }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            {% if monthlyProducts %}
+                <div class="info-section">
+                    <h3>{{ 'onboarding.email.monthly_products'|trans({}, 'onboarding', _locale) }}</h3>
+                    <p>
+                        {% if monthlyProducts == 'yes' %}
+                            {{ 'onboarding.form.monthly_products.checkbox_label'|trans({}, 'onboarding', _locale) }}
+                        {% else %}
+                            {{ monthlyProducts }}
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
+
+            <div class="info-section">
+                <h3>{{ 'onboarding.email.next_steps'|trans({}, 'onboarding', _locale) }}</h3>
+                <p>{{ 'onboarding.email.next_steps_text'|trans({}, 'onboarding', _locale) }}</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>{{ 'security.password_reset.email.autogenerated'|trans({}, 'security', _locale) }}</p>
+        </div>
+    </div>
+    </body>
+    </html>
+{% endapply %}

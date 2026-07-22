@@ -1,0 +1,156 @@
+monolog:
+    channels:
+        - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
+        - automatic_tasks
+        - task_upload
+        - sync_subscriptions
+        - file_transfer # Channel for file transfer operations (WebDAV, FTPS)
+        - product_import # Channel for product import operations
+        - font
+
+when@dev:
+    monolog:
+        handlers:
+            main:
+                type: stream
+                path: "%kernel.logs_dir%/%kernel.environment%.log"
+                level: info
+            # uncomment to get logging in your browser
+            # you may have to allow bigger header sizes in your Web server configuration
+            #firephp:
+            #    type: firephp
+            #    level: info
+            #chromephp:
+            #    type: chromephp
+            #    level: info
+            console:
+                type: console
+                process_psr_3_messages: true
+                channels: ["!event", "!doctrine", "!console"]
+            file_transfer:
+                type: rotating_file
+                path: "%kernel.logs_dir%/file-transfer.log"
+                level: debug
+                channels: [file_transfer]
+                max_files: 10
+                formatter: monolog.formatter.line
+            product_import:
+                type: rotating_file
+                path: "%kernel.logs_dir%/product-import.log"
+                level: debug
+                channels: [product_import]
+                max_files: 10
+                formatter: monolog.formatter.line
+            webhook:
+                type: rotating_file
+                path: "%kernel.logs_dir%/webhook.log"
+                level: info
+                channels: [webhook]
+                max_files: 10
+                formatter: monolog.formatter.line
+            font:
+                type: rotating_file
+                path: "%kernel.logs_dir%/font.log"
+                level: debug
+                channels: [font]
+                max_files: 10
+                formatter: monolog.formatter.line
+
+when@test:
+    monolog:
+        handlers:
+            main:
+                type: fingers_crossed
+                action_level: error
+                handler: nested
+                excluded_http_codes: [404, 405]
+                channels: ["!event"]
+            nested:
+                type: stream
+                path: "%kernel.logs_dir%/%kernel.environment%.log"
+                level: debug
+
+when@prod:
+    monolog:
+        handlers:
+            main:
+                type: fingers_crossed
+                action_level: error
+                handler: nested
+                excluded_http_codes: [404, 405]
+                buffer_size: 200 # How many messages should be saved? Prevent memory leaks
+            nested:
+                type: rotating_file
+                path: "%kernel.logs_dir%/%kernel.environment%.log"
+                level: error
+                max_files: 3
+                formatter: monolog.formatter.json
+            console:
+                type: console
+                process_psr_3_messages: false
+                channels: ["!event", "!doctrine"]
+            deprecation:
+                type: rotating_file
+                channels: [ deprecation ]
+                path: '%kernel.logs_dir%/deprecations.log'
+                level: critical
+                max_files: 3
+                formatter: monolog.formatter.json
+
+
+          # Custom handlers for cronjobs - OPTIMIZED for Production
+            automatic_tasks:
+                type: rotating_file
+                path: "%kernel.logs_dir%/automatic-tasks.log"
+                level: warning
+                channels: [automatic_tasks]
+                max_files: 3
+                formatter: monolog.formatter.line
+
+            task_upload:
+                type: rotating_file
+                path: "%kernel.logs_dir%/task_upload.log"
+                level: warning
+                channels: [task_upload]
+                max_files: 3
+                formatter: monolog.formatter.line
+
+            sync_subscriptions:
+                type: rotating_file
+                path: "%kernel.logs_dir%/sync-subscriptions.log"
+                level: warning
+                channels: [sync_subscriptions]
+                max_files: 3
+                formatter: monolog.formatter.line
+
+            file_transfer:
+                type: rotating_file
+                path: "%kernel.logs_dir%/file-transfer.log"
+                level: warning
+                channels: [file_transfer]
+                max_files: 3
+                formatter: monolog.formatter.line
+
+            product_import:
+                type: rotating_file
+                path: "%kernel.logs_dir%/product-import.log"
+                level: warning
+                channels: [product_import]
+                max_files: 3
+                formatter: monolog.formatter.line
+
+            webhook:
+                type: rotating_file
+                path: "%kernel.logs_dir%/webhook.log"
+                level: warning
+                channels: [webhook]
+                max_files: 3
+                formatter: monolog.formatter.json
+
+            font:
+                type: rotating_file
+                path: "%kernel.logs_dir%/font.log"
+                level: warning
+                channels: [font]
+                max_files: 3
+                formatter: monolog.formatter.line

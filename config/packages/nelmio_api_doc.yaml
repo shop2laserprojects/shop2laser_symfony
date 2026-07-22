@@ -1,0 +1,70 @@
+nelmio_api_doc:
+  documentation:
+    info:
+      title: SHOP2LASER Order Import API
+      description: |
+        API für den Import von Bestellungen mit Personalisierungselementen.
+        
+        ## Authentifizierung
+        Diese API benötigt nur ein API-Token - keine Benutzername/Passwort erforderlich.
+        
+        **Header-Format:**
+        - `Authorization: Bearer your-token-here`
+        
+        Beispiel:
+        ```
+        Authorization: Bearer s2l_prod_abc123def456ghi789...
+        ```
+        
+        ## Import-Workflow
+        1. **Validierung** - Prüfen Sie Ihre JSON-Struktur mit `/api/order/import/validate`
+        2. **Import** - Starten Sie den Import mit `/api/order/import/batch`
+        3. **Status** - Überwachen Sie asynchrone Jobs mit `/api/order/import/status/{jobId}`
+        
+        ## Wichtige Hinweise
+        - Imports mit mehr als 10 Bestellungen werden automatisch asynchron verarbeitet
+        - Jede Position benötigt entweder eine SKU oder channel + external_product_id
+        - Element-Matching erfolgt über `name` oder Array-Index
+      version: '1.0.0'
+    tags:
+      - name: 'Order Import'
+        description: 'Import von Bestellungen mit Personalisierungselementen'
+      - name: 'Validation'
+        description: 'Validierung von Import-Daten'
+      - name: 'Job Management'
+        description: 'Verwaltung von asynchronen Import-Jobs'
+      - name: 'Epilog'
+        description: 'Epilog Laser Integration - PRN File Generation und Download'
+    components:
+      securitySchemes:
+        BearerAuth:
+          type: http
+          scheme: bearer
+          bearerFormat: JWT
+          description: 'Bearer Token Authentication'
+    security:
+      - BearerAuth: [ ]
+  models:
+    names:
+      - { alias: OrderImportRequest, type: App\Dto\Api\OrderImportRequestDto }
+      - { alias: Order, type: App\Dto\Api\OrderDto }
+      - { alias: OrderPosition, type: App\Dto\Api\OrderPositionDto }
+      - { alias: Customer, type: App\Dto\Api\CustomerDto }
+      - { alias: Element, type: App\Dto\Api\ElementDto }
+      - { alias: TextElement, type: App\Dto\Api\TextElementDto }
+      - { alias: ImageElement, type: App\Dto\Api\ImageElementDto }
+      - { alias: SlotElement, type: App\Dto\Api\SlotElementDto }
+      - { alias: TextWithImageElement, type: App\Dto\Api\TextWithImageElementDto }
+      - { alias: AmazonSvgElement, type: App\Dto\Api\AmazonSvgElementDto }
+      - { alias: ImportResponse, type: App\Dto\Api\ImportResponseDto }
+      - { alias: ImportStatistics, type: App\Dto\Api\ImportStatisticsDto }
+      - { alias: AsyncImportResponse, type: App\Dto\Api\AsyncImportResponseDto }
+      - { alias: JobStatusResponse, type: App\Dto\Api\JobStatusResponseDto }
+      - { alias: JobListResponse, type: App\Dto\Api\JobListResponseDto }
+      - { alias: ValidationResponse, type: App\Dto\Api\ValidationResponseDto }
+      - { alias: ErrorResponse, type: App\Dto\Api\ErrorResponseDto }
+      - { alias: ErrorDetail, type: App\Dto\Api\ErrorDetailDto }
+  areas:
+    default:
+      path_patterns:
+        - ^/api/

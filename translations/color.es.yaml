@@ -1,0 +1,135 @@
+color:
+  title: Colores
+  new:
+    title: Nuevo Color
+    header: Crear Nuevo Color
+  create: Crear Color
+  update: Actualizar Color
+  delete: Eliminar Color
+  confirm_delete: ¿Está seguro de que desea eliminar este color?
+  created_success: El color se ha creado correctamente
+  updated_success: El color se ha actualizado correctamente
+  deleted_success: El color se ha eliminado correctamente
+  
+  edit:
+    title: Editar Color
+    header: Editar Color
+  
+  form:
+    section:
+      basic: Configuración Básica
+      laser_settings: Configuración Láser
+    code: Lightburn-Code
+    code_placeholder: ej. 00, 01, T1
+    code_help: Identificador único para este color (ej. 00, 01, T1)
+    name: Nombre
+    name_placeholder: ej. Negro, Rojo, Azul
+    hex_value: Color
+    hex_value_help: 'Color en formato hexadecimal (por ejemplo #FF0000 para rojo o #00FF00 para verde)'
+    type: Tipo
+    type_engrave: Grabado
+    type_vector: Vector/Corte
+    type_help: Seleccione el modo - Grabado o Vector/Corte
+    is_vector: Vector/Corte
+    is_vector_help: Activado = Modo Vector/Corte, Desactivado = Modo Grabado
+    speed: Velocidad
+    speed_placeholder: 1-100
+    speed_help: Velocidad en porcentaje (1-100)
+    power: Potencia
+    power_placeholder: 1-100
+    power_help: Potencia en porcentaje (1-100)
+    frequency: Frecuencia
+    frequency_placeholder: ej. 5000
+    frequency_help: Frecuencia para el láser
+    resolution: Resolución
+    resolution_placeholder: ej. 300
+    resolution_help: Resolución DPI para grabados
+    air_assist: Asistencia de Aire
+    air_assist_help: Activar asistencia de aire durante el proceso láser
+    cycles: Ciclos
+    cycles_placeholder: ej. 1, 2, 3
+    cycles_help: Número de pasadas
+    cancel: Cancelar
+    save: Guardar
+  
+  list:
+    title: Lista de Colores
+    header: Lista de Colores
+    no_results: No se encontraron colores
+    action:
+      edit: Editar
+      delete: Eliminar
+    create_new: Nuevo Color
+    table_header_code: Lightburn-Code
+    table_header_color: Color
+    table_header_name: Nombre
+    table_header_type: Tipo
+    table_header_laser_settings: Configuración Láser
+    table_header_laser_speed: Velocidad
+    table_header_laser_power: Fuerza
+    pagination_first: Primera
+    pagination_previous: Anterior
+    pagination_next: Siguiente
+    pagination_last: Última
+    pagination_showing: Mostrando
+    pagination_to: a
+    pagination_of: de
+    pagination_entries: entradas
+
+  type:
+    vector: Vector/Corte
+    engrave: Grabado
+  
+  field:
+    code: Lightburn-Code
+    hex_value: Valor Hex
+    name: Nombre
+    is_vector: Vector/Corte
+    speed: Velocidad
+    power: Potencia
+    frequency: Frecuencia
+    resolution: Resolución
+    air_assist: Asistencia de Aire
+    cycles: Ciclos
+    user: Usuario
+    created_at: Creado el
+    updated_at: Actualizado el
+
+  laser:
+    speed: Velocidad
+    power: Potencia
+    frequency: Frecuencia
+
+  help:
+    code: Lightburn-Code único (ej. 00, 01, T1)
+    hex_value: Color en formato hexadecimal (#RRGGBB)
+    name: Nombre mostrado del color
+    is_vector: Activado = Vector/Corte, Desactivado = Grabado
+    speed: Velocidad en % (1-100)
+    power: Potencia en % (1-100)
+    frequency: Frecuencia en Hz
+    resolution: Resolución DPI
+    air_assist: Activar asistencia de aire
+    cycles: Número de pasadas
+
+  mode:
+    vector: Vector/Corte
+    engrave: Grabado
+
+  system_color: Color del Sistema
+  user_color: Color del Usuario
+  no_colors: No se encontraron colores
+  total_colors: Total de Colores
+  system_color_protected: Los colores del sistema no se pueden eliminar
+  not_owner: Solo puede eliminar sus propios colores
+  
+  validation:
+    code_required: El código es obligatorio
+    code_exists: Este código ya existe
+    hex_required: El valor hex es obligatorio
+    name_required: El nombre es obligatorio
+  
+  flash:
+    color_saved_successfully: El color se ha guardado correctamente
+    color_deleted_successfully: El color se ha eliminado correctamente
+    color_code_changed: El código se cambió de %original% a %new% porque ya existe

@@ -1,0 +1,60 @@
+onboarding:
+  heading: "Tired of the demo? Connect your own shops or CRMs to SHOP2LASER."
+  integration_notice: "Currently, integrations with <strong>Amazon, Shopware, Shopify, Etsy, and other channels</strong> cannot be set up directly."
+  contact_us: "Contact us using the form as soon as you'd like to connect one of these platforms or another system — we'll get started together with a <strong>Quick-Start Session</strong>."
+  connection_fee: "The <strong>one-time connection fee</strong> for your shops or systems is determined individually. It typically ranges between €50 and €500 depending on:"
+  connection_fee_point_1: "how many channels you want to connect in parallel, and"
+  connection_fee_point_2: "what technical challenges and requirements exist on your side."
+  ready_prompt: "Ready to get started? Use the onboarding form below to provide us with the necessary information:"
+  connected_success: "Successfully connected."
+  notsure: "Not sure if SHOP2LASER is right for you?"
+  book_demo: "Book a demo"
+  book_demo_url: "https://example.com/en/book-a-demo"
+
+  form:
+    heading: "Tell us more about your system setup"
+    manage_connection: "Settings"
+    channels:
+      label: "Which shop channels would you like to connect? *"
+      none:
+        label: "No, we don't have any."
+      other:
+        label: "Other"
+        placeholder: "Please specify"
+    crms:
+      label: "Which ERP systems do you use? *"
+      none:
+        label: "No, we don't have any."
+      other:
+        label: "Other"
+        placeholder: "Please specify"
+    monthly_products:
+      label: "How many products do you laser per month?"
+      checkbox_label: "We engrave more than 500 products per month"
+    email:
+      label: "Your Email"
+    submit: "Submit request and start onboarding"
+    success: "Your request has been sent successfully. We will contact you shortly."
+    error:
+      invalid_token: "Invalid security token. Please try again."
+      not_demo_account: "This feature is only available for demo accounts."
+      invalid_email: "Please enter a valid email."
+      send_failed: "An error occurred while sending the email. Please try again later."
+      channels_required: "Please select at least one shop channel."
+      crms_required: "Please select at least one ERP system."
+
+  email:
+    subject: "New Onboarding Request"
+    tagline: "Professional Laser Engraving Automation"
+    heading: "New Onboarding Request"
+    intro: "A new onboarding request for shop/CRM integration has been submitted."
+    user_info: "User Information"
+    email: "Email"
+    company: "Company"
+    contact_email: "Contact Email"
+    channels: "Desired Shop Channels"
+    crms: "Used ERP Systems"
+    monthly_products: "Monthly Product Count"
+    other: "Other"
+    next_steps: "Next Steps"
+    next_steps_text: "Please contact the customer for a Quick-Start Session and discuss the integration details."

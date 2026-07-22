@@ -1,0 +1,31 @@
+<turbo-frame id="model-selection">
+    {{ form_widget(form.model, {
+        'attr': {
+            'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+            'data-laser-target': 'modelSelect',
+            'data-action': 'change->laser#modelChanged',
+        }
+    }) }}
+</turbo-frame>
+
+<!-- Firmware Version Field Update -->
+<turbo-frame id="firmware-version-field">
+    {% if form.firmwareVersion is defined %}
+        <div class="mb-4" data-laser-target="firmwareVersionContainer">
+            {{ form_label(form.firmwareVersion, 'laser.form.firmware_version'|trans, {
+                'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}
+            }) }}
+            {{ form_widget(form.firmwareVersion, {
+                'attr': {
+                    'class': 'w-full bg-white px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    'data-laser-target': 'firmwareVersionField',
+                    'placeholder': 'z.B. 1.2.3'
+                }
+            }) }}
+            {% if form.firmwareVersion.vars.help %}
+                <p class="mt-1 text-sm text-gray-500">{{ form.firmwareVersion.vars.help|trans }}</p>
+            {% endif %}
+            {{ form_errors(form.firmwareVersion) }}
+        </div>
+    {% endif %}
+</turbo-frame>

@@ -1,0 +1,77 @@
+image:
+  list:
+    title: 'Imágenes'
+    header: 'Imágenes'
+    table_header: 'Resumen'
+    search_placeholder: 'Buscar nombre de imagen...'
+    filter_button: 'Filtrar'
+    pagination_previous: 'Anterior'
+    pagination_next: 'Siguiente'
+    pagination_first: 'Primero'
+    pagination_last: 'Último'
+    pagination_page: 'Página'
+    pagination_of: 'de'
+    pagination_total: 'Total'
+    pagination_showing: 'Mostrando'
+    pagination_to: 'a'
+    pagination_entries: 'entradas'
+    table_header_id: 'ID'
+    table_header_name: 'Nombre / Asignación en Pedido'
+    table_header_filename: 'Nombre de archivo'
+    table_header_preview: 'Vista previa'
+    table_header_mtime: 'Última modificación'
+    table_header_ctime: 'Fecha de creación'
+    create_new: 'Agregar Imagen'
+    no_results: 'No se encontraron imágenes.'
+    action:
+      show: 'Mostrar'
+      edit: 'Editar'
+      delete: 'Eliminar'
+
+  edit:
+    title: 'Editar Imagen'
+    header: 'Editar Imagen'
+    update_button: 'Guardar'
+    back_to_list: 'Cancelar'
+    current_image: 'Imagen Actual'
+
+  new:
+    title: 'Nueva Imagen'
+    header: 'Agregar Imagen'
+    back_to_list: 'Cancelar'
+
+  delete:
+    confirm_message: '¿Está seguro de que desea eliminar esta imagen?'
+    button: 'Eliminar'
+
+  form:
+    name: 'Nombre / Asignación en Pedido'
+    name_explanation: 'El nombre se vinculará con los datos de su pedido.'
+    file: 'Subir o Reemplazar Imagen'
+    file_invalid: 'Por favor, suba una imagen válida (JPEG, PNG o SVG, máx. 2MB).'
+    file_invalid_svg_only: 'Por favor, suba un archivo SVG válido (máx. 2MB).'
+    save_button: 'Guardar'
+    requirements_title: 'Requisitos'
+    requirement_svg_format: 'Formato SVG'
+    requirement_max_size: 'Tamaño máximo de archivo: 2MB'
+    requirement_no_animation: 'Sin animaciones (sin <animate>, animaciones CSS o JavaScript)'
+    requirement_no_linked_images: 'Sin imágenes vinculadas (sin referencias externas <image>)'
+    validation_error: 'Por favor, asegúrese de que su archivo cumple con todos los requisitos.'
+    preview_alt: 'Vista previa de imagen'
+    preserve_original_color: 'Preservar color original'
+    preserve_original_color_hint: 'Cuando está desactivado, el color puede ser sobrescrito en elementos del producto con un color de corte para Lightburn.'
+    download_existing_file: 'Descargar Imagen'
+    preserve_original_color_check: 'Sí'
+    preserve_original_color_check_no: 'No, sobrescribir'
+
+  validation:
+    name_already_exists: 'Ya existe una imagen con este nombre. Por favor, elija un nombre diferente.'
+    no_animations: 'El archivo SVG no debe contener animaciones (elementos animate, animaciones CSS o JavaScript).'
+
+flash:
+  image_saved_successfully: 'La imagen se guardó correctamente.'
+  image_name_changed: 'El nombre de la imagen fue cambiado de "%original%" a "%new%" porque ya existe una imagen con ese nombre.'
+  svg_optimized_successfully: 'El archivo SVG fue optimizado y limpiado correctamente.'
+  svg_processing_error: 'Error al procesar el archivo SVG. No se pudo optimizar.'
+  image_upload_error: 'Ocurrió un error al subir la imagen.'
+  image_processing_error: 'Error al procesar la imagen: %message%'

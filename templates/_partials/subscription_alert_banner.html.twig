@@ -1,0 +1,64 @@
+{% trans_default_domain 'sidebar' %}
+
+{% if app.user %}
+    {% set bannerType = '' %}
+    {% set bannerMessage = '' %}
+    {% set bannerButtonText = '' %}
+    {% set bannerButtonLink = path('app_api_credentials') %}
+    {% set bannerColor = 'orange-600' %}
+
+    {# Bestimme Banner-Typ und entsprechende Texte #}
+    {% if app.user.subscription %}
+        {% set subscription = app.user.subscription %}
+        {% if subscription.isTrial() and subscription.getRemainingTrialDays() <= 0 %}
+            {% set bannerType = 'trial_expired' %}
+            {% set bannerMessage = 'subscription_alert.trial_expired'|trans %}
+            {% set bannerButtonText = 'subscription_alert.upgrade_now'|trans %}
+        {% elseif subscription.isTrial() and subscription.getRemainingTrialDays() > 0 and subscription.getRemainingTrialDays() <= 7 %}
+            {% set bannerType = 'trial_expiring' %}
+            {% set bannerMessage = 'subscription_alert.trial_expiring_warning'|trans({'%days%': subscription.getRemainingTrialDays()}) %}
+            {% set bannerButtonText = 'subscription_alert.upgrade_now'|trans %}
+        {% endif %}
+    {% endif %}
+
+    {% if app.user.isDemoAccount %}
+        {% set bannerType = 'demo_account' %}
+        {% set bannerMessage = 'subscription_alert.demo_account_warning'|trans %}
+        {% set bannerButtonText = 'subscription_alert.upgrade_now'|trans %}
+    {% endif %}
+
+    {% if bannerType %}
+        <div class="w-full bg-{{ bannerColor }} text-white px-6 py-3 relative">
+            <div class="mx-auto flex items-center justify-between">
+                <div class="flex items-center">
+                    <svg id="Ebene_1" data-name="Ebene 1"
+                         class="h-5 w-5 mr-2"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 9.35 9.35"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-miterlimit="10"
+                         stroke-width="0.8">
+                        <path d="M1.33.85h6.69l.48.48v6.69l-.48.48H1.33l-.48-.48V1.33l.48-.48Z"/>
+                        <g>
+                            <rect x="4.61" y="2.7" width="0.13" height="2.34"/>
+                            <rect x="4.61" y="6.42" width="0.13" height="0.24"/>
+                        </g>
+                    </svg>
+                    <span class="font-medium">
+                        {{ bannerMessage }}
+                    </span>
+                </div>
+                <a href="{{ bannerButtonLink }}" class="bg-white text-{{ bannerColor }} px-4 py-2 rounded-md font-medium hover:bg-{{ bannerColor }}-50 transition-colors duration-200 flex-shrink-0 ml-4">
+                    {{ bannerButtonText }}
+                </a>
+            </div>
+            <svg height="12" width="12" xmlns="http://www.w3.org/2000/svg" class="left-rounder">
+                <path d="M 0 -1 L 0 12 A 12 12, 0, 0, 1, 12 0 L 12 -1 Z" fill="#05a29b"></path>
+            </svg>
+            <svg height="12" width="12" xmlns="http://www.w3.org/2000/svg" class="right-rounder">
+                <path d="M 0 -1 L 0 12 A 12 12, 0, 0, 1, 12 0 L 12 -1 Z" fill="#05a29b"></path>
+            </svg>
+        </div>
+    {% endif %}
+{% endif %}

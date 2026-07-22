@@ -1,0 +1,150 @@
+grid:
+  orientation:
+    horizontal: Horizontal
+    vertical: Vertikal
+  list:
+    title: 'Raster'
+    header: 'Raster'
+    table_header_id: 'ID'
+    table_header_name: 'Name'
+    table_header_work_surface_width: 'Arbeitsfläche Länge'
+    table_header_work_surface_height: 'Arbeitsfläche Breite'
+    table_header_start_margin_top: 'Startabstand oben ↧'
+    table_header_start_margin_left: 'Startabstand links ↦'
+    table_header_columns_max: 'Maximale Spalten'
+    table_header_rows_max: 'Maximale Zeilen'
+    table_header_column_margin: 'Spaltenabstand ↕'
+    table_header_row_margin: 'Zeilenabstand ↔'
+    table_header_product_orientation: 'Produktausrichtung'
+    table_header_mtime: 'Letzte Änderung'
+    table_header_ctime: 'Erstellungsdatum'
+    create_new: 'Raster erstellen'
+    no_results: 'Keine Raster gefunden'
+    table_header_laser: 'Laser'
+    table_header_products: 'Produkte'
+    table_header_counter: 'Produktanzahl'
+    no_products_linked: 'Keine Produkte zugeordnet'
+    pagination_previous: 'Zurück'
+    pagination_next: 'Weiter'
+    pagination_first: 'Erste'
+    pagination_last: 'Letzte'
+    pagination_page: 'Seite'
+    pagination_of: 'von'
+    pagination_total: 'Einträge'
+    pagination_showing: 'Zeige'
+    pagination_to: 'bis'
+    pagination_entries: 'Einträge'
+
+    action:
+      show: 'Anzeigen'
+      edit: 'Bearbeiten'
+      delete: 'Löschen'
+
+  edit:
+    title: 'Raster bearbeiten'
+    preview_title: "Vorschau"
+    header: 'Raster bearbeiten'
+    update_button: 'Speichern'
+    back_to_list: 'Abbrechen'
+    demoorders_headline: 'Testbestellungen'
+    demoorders_text: 'Um das Produkt und Raster zu testen, empfehlen wir mit einer Vorschau zu prüfen ob alles richtig eingerichtet ist.'
+
+  new:
+    title: 'Neues Raster'
+    header: 'Raster erstellen'
+    back_to_list: 'Abbrechen'
+    save_button: "Speichern"
+    preview_title: "Vorschau"
+    preview_description: "Vorschau des Rasters"
+
+  show:
+    title: 'Raster'
+    header: 'Raster'
+    id: 'ID'
+    name: 'Name'
+    work_surface_width: 'Arbeitsfläche Breite ↔'
+    work_surface_height: 'Arbeitsfläche Höhe ↕'
+    start_margin_top: 'Startabstand oben ↧'
+    start_margin_left: 'Startabstand links ↦'
+    columns_max: 'Maximale Spalten ⋯'
+    rows_max: 'Maximale Zeilen ⋮'
+    column_margin: 'Spaltenabstand ↔'
+    row_margin: 'Zeilenabstand ↕'
+    product_orientation: 'Produktausrichtung'
+    notes: 'Notizen'
+    mtime: 'Änderungsdatum'
+    ctime: 'Erstellungsdatum'
+    back_to_list: 'Abbrechen'
+    edit: 'Bearbeiten'
+    products: 'Produkte'
+    no_products: 'Keine Produkte mit Grid verknüpft'
+
+  delete:
+    confirm_message: 'Sind Sie sicher, dass Sie dieses Raster löschen möchten?'
+    button: 'Löschen'
+    disabled_tooltip: 'Das Raster kann nicht gelöscht werden, da es in Aufträgen verwendet wird'
+
+  form:
+    name: 'Name'
+    work_surface_width: 'Arbeitsfläche Breite ↔'
+    work_surface_height: 'Arbeitsfläche Höhe ↕'
+    start_margin_top: 'Startabstand oben ↧'
+    start_margin_left: 'Startabstand links ↦'
+    columns_max: 'Maximale Spalten ⋯'
+    rows_max: 'Maximale Zeilen ⋮'
+    column_margin: 'Spaltenabstand ↔'
+    row_margin: 'Zeilenabstand ↕'
+    laser_id: 'Laser'
+    laser_placeholder: 'Wählen Sie einen Laser aus'
+    product_orientation: 'Produktausrichtung'
+    notes: 'Notizen'
+    notes_placeholder: 'Zusätzliche Notizen zum Raster...'
+    product_id: 'Produkt'
+    product_variant_id: 'Produktvariante'
+    select_products: 'Produkte auswählen'
+    save_button: 'Speichern'
+    max_columns_hint: 'Maximum'
+    max_rows_hint: 'Maximum'
+    max_start_margin_top_hint: 'Maximum'
+    max_start_margin_left_hint: 'Maximum'
+    product_count_title: 'Produktanzahl'
+    product_count_description: 'Spalten × Zeilen = Gesamtanzahl der Produkte'
+    products: 'Produkte'
+
+  product_selector:
+    title: 'Produkte auswählen'
+    search: 'Suche'
+    search_placeholder: 'Produkt suchen...'
+    showing: 'Zeige'
+    products: 'Produkte'
+    loading: 'Produkte werden geladen...'
+    cancel: 'Abbrechen'
+    confirm: 'Speichern und schließen'
+    no_products_selected: 'Keine Produkte ausgewählt'
+    no_products_selected_display: 'Keine Produkte ausgewählt'
+    loading_selected_products: 'Lade ausgewählte Produkte...'
+    no_products_found: 'Keine Produkte gefunden'
+    error_loading_products: 'Fehler beim Laden der Produkte'
+
+
+  generate_svg:
+    button: 'SVG-Vorschau für Raster generieren'
+    button_disabled: 'Raster speichern um SVG-Vorschau zu generieren'
+    no_products: 'Keine Produkte im Raster gefunden. Bitte fügen Sie zuerst Produkte hinzu.'
+    error: 'Fehler beim Generieren der SVG-Vorschau'
+    error_title: 'Fehler'
+
+  validation:
+    columns_max_required: 'Die Anzahl der Spalten darf nicht leer sein.'
+    columns_max_positive: 'Die maximale Anzahl der Spalten muss größer als 0 sein.'
+    rows_max_required: 'Die Anzahl der Zeilen darf nicht leer sein.'
+    rows_max_positive: 'Die maximale Anzahl der Zeilen muss größer als 0 sein.'
+    columns_max_min: 'Die Anzahl der Spalten muss mindestens 1 sein.'
+    columns_max_invalid: 'Die Anzahl der Spalten muss eine ganze Zahl sein.'
+    rows_max_min: 'Die Anzahl der Zeilen muss mindestens 1 sein.'
+    rows_max_invalid: 'Die Anzahl der Zeilen muss eine ganze Zahl sein.'
+    
+    
+
+flash:
+  grid_saved_successfully: 'Das Raster wurde erfolgreich gespeichert.'

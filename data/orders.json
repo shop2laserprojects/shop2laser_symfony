@@ -1,0 +1,128 @@
+{
+  "orders": [
+    {
+      "channel": "webshop",
+      "order_id": "ORD123456",
+      "firstname": "John",
+      "lastname": "Doe",
+      "status": "toProcess",
+      "positions": [
+        {
+          "external_product_id": "PROD_EXT_001",
+          "elements": [
+            {
+              "id": "el_67c521313cc788.96586143",
+              "type": "text",
+              "color": "00",
+              "top": 0,
+              "font_size": 14,
+              "font": "Abril Fatface",
+              "max_chars": "",
+              "text": "Custom Text from Customer",
+              "alignment": "right",
+              "border_distance": 10
+            }
+          ]
+        },
+        {
+          "external_product_id": "PROD_EXT_002",
+          "elements": [
+            {
+              "id": "el_67ad79bf2a3d39.19389708",
+              "type": "text",
+              "color": "00",
+              "top": 0,
+              "font_size": 16,
+              "font": "Poiret One",
+              "max_chars": "",
+              "text": "First Line",
+              "alignment": "left",
+              "border_distance": 10
+            },
+            {
+              "id": "el_67ad84e3cdf178.27631579",
+              "type": "text",
+              "color": "02",
+              "top": 2,
+              "font_size": 14,
+              "font": "Poiret One",
+              "max_chars": "",
+              "text": "Second Line",
+              "alignment": "right",
+              "border_distance": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "channel": "amazon",
+      "order_id": "AMZ789012",
+      "firstname": "Jane",
+      "lastname": "Smith",
+      "status": "toProcess",
+      "positions": [
+        {
+          "external_product_id": "PROD_EXT_001",
+          "elements": [
+            {
+              "id": "el_67c521313cc788.96586144",
+              "type": "text",
+              "color": "03",
+              "top": 0,
+              "font_size": 12,
+              "font": "Raleway",
+              "max_chars": "",
+              "text": "Amazon Order Text",
+              "alignment": "center",
+              "border_distance": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "channel": "ebay",
+      "order_id": "EB345678",
+      "firstname": "Michael",
+      "lastname": "Johnson",
+      "status": "toProcess",
+      "positions": [
+        {
+          "external_product_id": "PROD_EXT_001",
+          "elements": [
+            {
+              "id": "el_67c521313cc788.96586145",
+              "type": "text",
+              "color": "01",
+              "top": 0,
+              "font_size": 14,
+              "font": "Montserrat",
+              "max_chars": "",
+              "text": "eBay Order Text",
+              "alignment": "left",
+              "border_distance": 10
+            }
+          ]
+        },
+        {
+          "external_product_id": "PROD_EXT_002",
+          "elements": [
+            {
+              "id": "el_67ad79bf2a3d39.19389709",
+              "type": "text",
+              "color": "04",
+              "top": 0,
+              "font_size": 16,
+              "font": "Roboto",
+              "max_chars": "",
+              "text": "eBay Position 2",
+              "alignment": "left",
+              "border_distance": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

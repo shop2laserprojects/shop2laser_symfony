@@ -1,0 +1,13 @@
+epilog:
+  error:
+    no_grid_assigned: 'Task has no grid assigned'
+    no_laser_assigned: 'Grid has no laser assigned'
+    no_user_assigned: 'Grid has no user assigned'
+    color_not_found: 'Color not found in color table'
+    prn_generation_error: 'Error during Epilog PRN generation'
+    service_unreachable: 'Epilog Runner Service unreachable: %error%'
+    service_error: 'Epilog Runner Service error (HTTP %status%): %response%'
+    empty_response: 'Epilog Runner Service returned empty response'
+    unknown_error: 'Unknown error'
+  job:
+    name_with_side: 'Task %task% Page %side%'

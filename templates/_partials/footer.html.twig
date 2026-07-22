@@ -1,0 +1,21 @@
+{% trans_default_domain 'footer' %}
+
+<footer class="w-full max-w-7xl mx-auto px-4 py-8 flex justify-between flex-wrap items-center">
+
+	<div class="flex justify-center items-center text-sm flex-wrap text-black">
+		{{ 'footer.copyright'|trans }}
+		<span class="mx-2">|</span>
+        <a href="{{ 'footer.imprint_url'|trans }}" class="text-black hover:underline" target="_blank">
+			{{ 'footer.imprint'|trans }}
+		</a>
+		<span class="mx-2">|</span>
+        <a href="{{ 'footer.privacy_url'|trans }}" class="text-black hover:underline" target="_blank">
+			{{ 'footer.privacy'|trans }}
+		</a>
+	</div>
+
+	<div class="w-full md:w-auto flex justify-center items-center text-sm flex-wrap mt-10 md:mt-0">
+		{% include '_partials/language_selector.html.twig' %}
+	</div>
+
+</footer>

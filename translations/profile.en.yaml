@@ -1,0 +1,406 @@
+profile:
+  # API Credentials access control
+  processing: "Download order processing agreement"
+  terms: "Download terms of use"
+  unavailable: "Unavailable"
+  delete_orders: "Automatic order deletion in SHOP2LASER"
+  delete_tasks: "Automatic laser job deletion in SHOP2LASER"
+  manually_granted: "Manually granted"
+  service_not_available: "This service is not included in your current subscription."
+  upgrade_subscription: "Upgrade Subscription"
+  contact_us: "Contact Us"
+  api_access_denied: "You do not have access to this service."
+  title: 'Profile'
+  heading: 'Profile'
+  personal_info: 'Personal Information'
+  email: 'Email'
+  customer_number: 'Customer Number'
+  customer_number_help: 'Your unique customer number for support requests and login'
+  customer_number_not_available: 'Not available'
+  company_name: 'Company Name'
+  registration_coupon: 'Registration Coupon'
+  language_preference: 'Language Preference'
+  language_de: 'Deutsch'
+  language_en: 'English'
+  language_es: 'español'
+  current_language: 'Current Language'
+  unit_system_preference: 'Unit System'
+  unit_system_metric: 'Metric (mm, cm, m)'
+  unit_system_imperial: 'Imperial (in, ft)'
+  timezone_preference: 'Timezone'
+  timezone_auto: 'Automatic (based on country)'
+  timezone_help: 'Select your timezone for correct date and time display'
+  timezone_invalid: 'Invalid timezone selected.'
+  paper_size_preference: 'Paper size for docket sheets'
+  paper_size_auto: 'Automatic (A4)'
+  paper_size_help: 'Select preferred paper size for docket sheet PDFs'
+  paper_orientation_preference: 'Paper orientation for docket sheets'
+  paper_orientation_auto: 'Automatic (Portrait)'
+  paper_orientation_portrait: 'Portrait'
+  paper_orientation_landscape: 'Landscape'
+  paper_orientation_help: 'Select preferred orientation for docket sheet PDFs'
+  billing_address: 'Billing Address'
+  billing_country: 'Country'
+  edit_button: 'Edit'
+  view_subscription: 'View My Subscription'
+  update_success: 'Profile updated successfully.'
+  file_transfer_credentials_saved: 'Credentials saved successfully.'
+  file_transfer_credentials_error: 'Error saving credentials.'
+  file_transfer_credentials_updated: 'Credentials updated successfully.'
+  file_transfer_credentials_deleted: 'Credentials deleted successfully.'
+  api_credentials_updated: 'API credentials updated successfully.'
+
+  # Error messages
+  error:
+    invalid_type: 'Invalid type.'
+    credentials_not_found: 'Credentials not found.'
+    order_number_required: 'Please enter an order number.'
+    no_shopify_credentials: 'No Shopify credentials found. Please configure your API credentials first.'
+    shopify_init_error: 'Error initializing Shopify connection.'
+    order_not_found: "No order found with number '%order_number%'."
+    order_search_error: 'Error searching for order: %error%'
+    customer_info_restricted: 'Customer information not available (PII restriction).'
+
+  edit_title: 'Edit Profile'
+  edit_heading: 'Edit Profile'
+  edit_heading_info: 'Edit your profile information.'
+  email_cannot_be_changed: 'Email cannot be changed.'
+  
+  # Email Change
+  email_change:
+    title: 'Change Email Address'
+    heading: 'Change Email Address'
+    change_button: 'Change'
+    change_info: 'Click "Change" to update your email address'
+    important: 'Important Information'
+    info_1_new: 'You only need to confirm your new email address'
+    info_2: 'Confirmation links are valid for 24 hours'
+    info_3: 'Your current password is required for security'
+    info_4_new: 'The email change will take effect after confirming the new address'
+    current_email: 'Current Email Address'
+    new_email: 'New Email Address'
+    new_email_placeholder: 'new@email.com'
+    password_confirmation: 'Password Confirmation'
+    password_placeholder: 'Your current password'
+    password_help: 'Enter your current password for security'
+    submit_button: 'Request Email Change'
+    
+    # Flash messages
+    missing_fields: 'Please fill in all fields.'
+    invalid_email: 'Invalid email address.'
+    same_email: 'The new email address is identical to the current one.'
+    invalid_password: 'Incorrect password.'
+    email_exists: 'This email address is already in use.'
+    confirmation_sent: 'Confirmation links have been sent to both email addresses.'
+    invalid_token: 'Invalid or expired confirmation link.'
+    invalid_type: 'Invalid confirmation type.'
+    old_email_confirmed: 'Old email address confirmed. Please also confirm the new email address.'
+    new_email_confirmed: 'New email address confirmed. Please also confirm the old email address.'
+    completed: 'Email address successfully changed!'
+    
+    # Email subjects and content
+    old_email_subject: 'Confirm Email Change (old address)'
+    new_email_subject: 'Confirm Email Change (new address)'
+    old_email_heading: 'Confirm Email Change'
+    new_email_heading: 'Confirm New Email Address'
+    old_email_greeting: 'Hello %name%,'
+    new_email_greeting: 'Hello %name%,'
+    old_email_message: 'You have requested to change your email address to %new_email%.'
+    new_email_message: 'You have requested to change your email address from %old_email% to this address.'
+    security_notice: 'Security Notice'
+    security_message: 'If you did not request this change, please ignore this email or contact our support.'
+    customer_info: 'Your Customer Information'
+    customer_number_info: 'Your customer number: %customer_number%'
+    old_email_info_only: 'This email is for information only. You only need to confirm your new email address to complete the change.'
+    new_email_action: 'Click the button below to confirm this new email address:'
+    confirm_old_email_button: 'Confirm Old Email Address'
+    confirm_new_email_button: 'Confirm New Email Address'
+    link_alternative: 'Or copy this link into your browser:'
+    expire_notice: 'This link expires in %hours% hours.'
+    both_confirmations_needed: 'Both email addresses must be confirmed for the change to take effect.'
+    no_action_needed: 'If you did not request this email change, no further action is required.'
+
+  save_button: 'Save'
+  cancel_button: 'Cancel'
+
+  # API Credentials
+  manage_api_credentials: 'Manage API Credentials'
+  api_credentials_title: 'Shops'
+  api_credentials_heading: 'Shops'
+  api_credentials_heading_info: 'The credentials for your shops so we can transfer your orders to SHOP2LASER.'
+  api_credentials: 'API Credentials'
+  api_credentials_timetolive: 'Our software enables you to store API credentials to transfer orders directly from your shops to our system. After submitting the data, setup takes up to three business days. You will be notified by email once the connection is established.'
+
+  # Etsy Integration
+  etsy_oauth_info: 'Use OAuth connection to connect easily and securely with Etsy.'
+  connect_with_etsy: 'Connect with Etsy'
+  etsy_connected: 'Your Etsy shop is connected.'
+  etsy_disclaimer: 'The term "Etsy" is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.'
+
+  # Etsy Auth Messages
+  etsy.auth.invalid_state: 'Invalid state parameter. Please try connecting again.'
+  etsy.auth.missing_code: 'Missing authorization code from Etsy. Please try connecting again.'
+  etsy.auth.token_error: 'Error retrieving access token.'
+  etsy.auth.connection_success: 'Successfully connected with Etsy!'
+  etsy.auth.no_credentials: 'No Etsy credentials found.'
+  etsy.auth.missing_refresh_token: 'Missing refresh token for Etsy.'
+  etsy.auth.token_refreshed: 'Etsy token successfully refreshed.'
+  etsy.auth.refresh_error: 'Error refreshing Etsy token.'
+
+  # Amazon Integration
+  amazon_oauth_info: 'Use OAuth connection to connect easily and securely with Amazon.'
+  connect_with_amazon: 'Connect with Amazon'
+  amazon_connected: 'Your Amazon seller account is connected.'
+  amazon_disclaimer: 'By connecting, you authorize Shop2Laser to access your Amazon seller account data.'
+
+  # Amazon Auth Messages
+  amazon.auth.invalid_state: 'Invalid state parameter. Please try connecting again.'
+  amazon.auth.missing_code: 'Missing authorization code from Amazon. Please try connecting again.'
+  amazon.auth.token_error: 'Error retrieving access token.'
+  amazon.auth.connection_success: 'Successfully connected with Amazon!'
+  amazon.auth.no_credentials: 'No Amazon credentials found.'
+  amazon.auth.missing_refresh_token: 'Missing refresh token for Amazon.'
+  amazon.auth.token_refreshed: 'Amazon token successfully refreshed.'
+  amazon.auth.refresh_error: 'Error refreshing Amazon token.'
+
+  # Amazon Region Selection
+  amazon.region_select.title: 'Select Amazon Marketplace'
+  amazon.region_select.header: 'Choose Your Amazon Marketplace'
+  amazon.region_select.description: 'Please select the Amazon marketplace you want to connect with.'
+  amazon.region_select.choose_marketplace: 'Select Marketplace:'
+  amazon.region_select.germany: 'Germany'
+  amazon.region_select.uk: 'United Kingdom'
+  amazon.region_select.us: 'United States'
+  amazon.region_select.france: 'France'
+  amazon.region_select.italy: 'Italy'
+  amazon.region_select.spain: 'Spain'
+  amazon.region_select.continue: 'Continue'
+
+  # File Transfer Credentials
+  manage_file_transfer_credentials: 'Manage File Transfer Credentials'
+  file_transfer_credentials_title: 'Hotfolder'
+  file_transfer_credentials_heading: 'Credentials for Hotfolder of Your Lasers'
+  file_transfer_credentials: 'File Transfer Credentials'
+  file_transfer_credentials_edit_title: 'Edit File Transfer Credentials'
+  file_transfer_credentials_edit_heading: 'Edit File Transfer Credentials'
+  add_file_transfer_credentials: 'Add New Credentials'
+  no_file_transfer_credentials: 'No file transfer credentials available.'
+  test_connection: 'Test Connection'
+  connection_successful: 'Connection successful.'
+  connection_failed: 'Connection failed.'
+  connection_status:
+    not_configured: 'Not configured'
+    testing: 'Testing...'
+    server_error: 'Server error'
+    connected: 'Connected'
+    connection_error: 'Connection error'
+    no_test_url: 'No test URL'
+    test_error: 'Test error'
+    saved: 'Saved'
+    testing_connection: 'Testing connection'
+    select_type: 'Please select a type.'
+    wait_for_fields: 'Please wait until the fields are loaded.'
+    save_first: 'Please save the credentials first before testing the connection.'
+    server_error_prefix: 'Server error: '
+    test_connection: 'Test connection'
+    test_connection_error: 'Error testing connection.'
+  active: 'Active'
+  inactive: 'Inactive'
+  delete_confirm: 'Are you sure you want to delete these credentials?'
+
+  # File Transfer Form Fields
+  file_transfer.type: 'Type'
+  file_transfer.please_select: 'Please select'
+  file_transfer.server: 'Server'
+  file_transfer.username: 'Username'
+  file_transfer.password: 'Password'
+  file_transfer.base_path: 'Base Path'
+
+  # Shopify Integration
+  shopify_test_connection: 'Test Connection'
+  shopify_test_success: 'Connection to Shopify successful!'
+  shopify_test_failed: 'Connection to Shopify failed. Please check your credentials.'
+  shopify_test_init_failed: 'Failed to initialize Shopify API. Please check your shop URL.'
+  shopify_test_missing_params: 'Missing URL or Access Token.'
+
+  # Password fields
+  password_saved: 'Password saved. Leave empty to keep the current password.'
+  button:
+    cancel: 'Cancel'
+
+  # API Credentials Page
+  api_credentials_stored: 'API credentials are stored.'
+  test_with_saved_credentials: 'To test with saved credentials, click "Test Connection".'
+  shopify_url_example: 'Example: abc12345-a1.myshopify.com'
+  connect_with: 'Connect with %service%'
+  order_lookup_title: 'Order Lookup for Custom Properties'
+  order_number: 'Order Number'
+  order_number_placeholder: 'e.g. #1234 or enter order number'
+  search_button: 'Search'
+  testing_connection: 'Testing connection...'
+  test_connection_button: 'Test Connection'
+  missing_credentials: 'Please enter your credentials.'
+  connection_test_error: 'An error occurred while testing the connection.'
+
+  # Shopify Custom Fields
+  page: 'Page'
+  engraving_text_field: 'Engraving Text Field'
+  font_field: 'Font Field'
+  icon_field: 'Icon Field'
+  svg_code_field: 'SVG Code Field'
+
+  # Security Settings
+  security_settings: 'Security Settings'
+  security:
+    2fa_enabled: 'Two-factor authentication enabled'
+    2fa_disabled: 'Two-factor authentication disabled'
+    setup_2fa: 'Set Up 2FA'
+    disable_2fa: 'Disable 2FA'
+    level: 'Security Level'
+    level_standard: 'Standard'
+    level_elevated: 'Elevated'
+    level_paranoid: 'Extrem'
+    level_standard_desc: 'Balanced security with user-friendly settings.'
+    level_elevated_desc: 'Enhanced security with shorter timeouts.'
+    level_paranoid_desc: 'Maximum security—2FA required for every login.'
+    current: 'Current'
+    select: 'Select'
+    auth_methods: 'Authentication Methods'
+    password: 'Password'
+    password_desc: 'Your main password for login.'
+    change: 'Change'
+    authenticator_app: 'Authenticator App'
+    authenticator_app_desc: 'Google Authenticator, Microsoft Authenticator, etc.'
+    authenticator_app_active: 'Active and configured'
+    setup: 'Set Up'
+    remove: 'Remove'
+    passkeys: 'Passkeys'
+    passkeys_desc: 'Modern, secure passwordless authentication.'
+    hardware_tokens: 'Security Keys'
+    hardware_tokens_desc: 'YubiKey, Nitrokey, and other hardware tokens.'
+    manage: 'Manage'
+    trusted_devices: 'Trusted Devices'
+    trusted_devices_count: 'Trusted Devices (%count%)'
+    trusted_devices_desc: 'Devices trusted for 30 days.'
+    trusted_devices_cookie: 'Cookie-based trusted devices'
+    trusted_devices_cookie_desc: 'Trusted devices are managed via secure cookies (valid for 30 days).'
+    coming_soon: 'Coming Soon'
+    created: 'Created'
+    last_used: 'Last Used'
+    expires: 'Expires'
+    expired: 'Expired'
+    remove_device_confirm: 'Are you sure you want to remove this trusted device?'
+    no_trusted_devices: 'No trusted devices'
+    no_trusted_devices_desc: "You haven't marked any devices as trusted yet. Devices are automatically trusted when you log in with 2FA."
+    show_details: 'Show Details'
+    help_title: 'About Trusted Devices'
+    help_1: "Trusted devices don't need to go through 2FA on every login."
+    help_2: 'Trust duration depends on your security level.'
+    help_3: 'You can remove devices from the list at any time.'
+    type: 'Type'
+    webauthn_remove_coming_soon: 'Removing hardware tokens will be available soon.'
+    add_hardware_key: 'Add Hardware Key'
+    add_hardware_key_coming_soon: 'Adding hardware keys will be available soon.'
+    hardware_keys_desc: 'Manage your hardware security keys for strong authentication.'
+    hardware_keys_info: 'Hardware keys provide the highest security for your account.'
+    no_hardware_keys: 'No hardware keys registered.'
+    no_hardware_keys_desc: 'You have not added any hardware security keys yet. These provide the strongest authentication.'
+    supported_hardware: 'Supported Hardware'
+    yubikey_support: 'YubiKey 5 Series, Security Key Series, Bio Series'
+    titan_support: 'Google Titan Security Keys (USB-A, USB-C, Bluetooth)'
+    other_keys: 'Other Keys'
+    other_keys_support: 'Feitian, SoloKeys, Nitrokey FIDO2, and other FIDO2-compatible devices'
+    builtin_auth: 'Built-in Authenticators'
+    builtin_auth_support: 'Windows Hello, macOS Touch ID, Android/iOS Biometrics'
+
+  back_button: 'Back'
+
+  customer: 'Customer'
+  system_settings: 'System Settings'
+  adresses: 'Adresses'
+
+  # Technical Settings
+  technical_settings: 'Technical Settings'
+  laser_job_retention_days: 'Delete completed laser jobs after X days'
+  laser_job_retention_help: 'Minimum 60 days (for billing purposes).'
+  order_retention_days: 'Delete orders older than X days'
+  order_retention_help: 'Minimum 60 days (for billing purposes).'
+  data_retention_info_title: 'Important Information on Data Retention'
+  data_retention_info_1: 'Only completed orders and laser jobs will be deleted.'
+  data_retention_info_2: 'Usage statistics are stored for billing purposes.'
+  data_retention_info_3: 'Minimum retention period is 60 days.'
+  required_for_subscription: 'Required for subscription changes.'
+
+  # Tax ID validation errors
+  tax_id_errors:
+    us_invalid_format: 'Invalid US Tax ID format. Please use format: XX-XXXXXXX'
+    ca_invalid_format: 'Invalid Canadian Business Number format. Please use format: 123456789RP0001'
+    stripe_tax_id_invalid: 'Invalid Tax ID: %message%'
+    stripe_tax_id_error: 'Tax ID error: %message%'
+
+  # VAT ID validation errors
+  validation:
+    vat_id:
+      invalid_format: 'Invalid VAT ID format. Please use format: Country code (2 letters) followed by the number (e.g. DE123456789)'
+      country_mismatch: 'The country code in the VAT ID does not match the selected country'
+      invalid_country_format: 'Invalid VAT ID format for the selected country. Please check your input'
+
+  # Account Deactivation
+  account_deactivation: 'Deactivate Account'
+  deactivate_account: 'Deactivate Account'
+  deactivate_account_title: 'Deactivate Account'
+  deactivate_account_heading: 'Deactivate Account'
+  deactivate_account_warning: 'Warning: This action will permanently deactivate your account'
+  deactivate_account_info: 'When you deactivate your account, the following actions will be performed:'
+  deactivate_account_consequences: |
+    • All API credentials will be removed
+    • All file transfer credentials will be removed
+    • You cannot create new tasks
+    • You cannot edit orders
+    • You cannot create, edit, or delete lasers
+    • You cannot create, edit, or delete images
+    • You cannot manage products
+    • You cannot use grids
+    • The jig generator is not available
+    • Your account will be marked as deactivated
+  deactivate_confirmation_text: 'To deactivate your account, enter "DEACTIVATE":'
+  deactivate_confirmation_placeholder: 'Enter DEACTIVATE'
+  deactivate_button: 'Deactivate Account'
+  deactivation_confirmation_invalid: 'Invalid confirmation. Please enter "DEACTIVATE".'
+  account_deactivated: 'Your account has been successfully deactivated.'
+  account_reactivated: 'Your account has been successfully reactivated.'
+  account_status: 'Account Status'
+  account_active: 'Active'
+  account_deactivated_status: 'Deactivated'
+  account_deactivated_since: 'Deactivated since: %date%'
+  reactivate_account: 'Reactivate Account'
+  reactivate_account_info: 'Your account is currently deactivated. You can reactivate it at any time.'
+  account_deactivated_access_denied: 'Your account is deactivated. You can only access limited functions.'
+  subscription_required: 'This function requires an active subscription.'
+  subscription_cancelled_with_deactivation: 'Your Stripe subscription has been automatically cancelled.'
+  subscription_cancel_error: 'Warning: Error cancelling subscription: %error%. Please contact support.'
+  api_credentials_deactivated_info: 'You cannot manage API credentials because your account is deactivated.'
+  file_transfer_credentials_deactivated_info: 'You cannot manage file transfer credentials because your account is deactivated.'
+  
+  # Deactivation form
+  deactivate_stripe_warning: 'Additionally, your active Stripe subscription will be automatically cancelled.'
+  account_information: 'Account Information'
+  email_label: 'Email'
+  company_label: 'Company'
+  not_specified: 'Not specified'
+  registered_since: 'Registered since'
+  account_type: 'Account Type'
+  demo_account: 'Demo Account'
+  active_subscription: 'Active Subscription'
+  standard_account: 'Standard Account'
+  deactivate_exact_text: 'Enter exactly "DEACTIVATE" to continue.'
+  deactivate_exact_error: 'Please enter exactly "DEACTIVATE" to continue.'
+  deactivate_final_confirm: 'Are you sure you want to deactivate your account? This action cannot be undone.'
+  important_notes: 'Important Notes'
+  deactivate_note_reactivate: 'You can reactivate your account at any time'
+  deactivate_note_data: 'Your profile data remains stored'
+  deactivate_note_subscription: 'Active subscriptions will be automatically cancelled'
+  deactivate_note_support: 'If you have questions, contact our support'
+  deactivate_confirmation_keyword: 'DEACTIVATE'
+  subscription_resumed: 'Your subscription has been successfully resumed.'
+  subscription_resume_error: 'Warning: Error resuming subscription: %error%. Please contact support.'

@@ -1,0 +1,117 @@
+impress:
+  login_heading: "Login"
+  title: "Impressum"
+  back: "Zurück"
+  label_tmg: "Angaben gemäß § 5 TMG:"
+  provider_heading: "Anbieter und Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV"
+  address_example: |
+    EXAMPLE
+    Geschäftsführer: Max Mustermann
+    Musterstraße 1
+    12345 Musterstadt
+    Deutschland
+    Europa
+
+  contact_heading: "Kontakt"
+  phone_label: "Telefon:"
+  mail_label: "E-Mail:"
+  mailto_text: "&#105;&#110;&#102;&#111;&#64;&#115;&#104;&#111;&#112;&#50;&#108;&#97;&#115;&#101;&#114;&#46;&#99;&#111;&#109;"
+  website_label: "Website:"
+  website_link_text: "https://example.com"
+  vat_heading: "Umsatzsteuer-ID"
+  vat_paragraph: "Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE000000000"
+  responsible_heading: "Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV"
+  concept_heading: "Idee und Konzeption"
+  eu_dispute_heading: "EU-Streitschlichtung"
+  eu_dispute_paragraph: "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr. Unsere E-Mail-Adresse finden Sie oben im Kontaktbereich."
+  disclaimer_heading: "Haftungsausschluss (Disclaimer)"
+  liability_content_heading: "Haftung für Inhalte"
+  liability_content_text_1: "Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen."
+  liability_content_text_2: "Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen."
+  liability_links_heading: "Haftung für Links"
+  liability_links_text_1: "Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar."
+  liability_links_text_2: "Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen."
+
+datenschutz:
+  login_heading: "Login"
+  title: "Datenschutz"
+  back: "Zurück"
+  teaser: "Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen."
+  heading_1: "1. Verantwortlicher"
+  text_1: "EXAMPLE<br>Max Mustermann<br>Musterstraße 1<br>12345 Musterstadt<br><a href=\"mailto:info@example.com\" class=\"text-black underline\">info@example.com</a>"
+  heading_2: "2. Art der verarbeiteten Daten"
+  text_2: "Wir verarbeiten personenbezogene Daten, die bei der Nutzung unserer Plattform anfallen, insbesondere:<br><br>• Anmeldedaten (Name, E-Mail-Adresse, Passwort)<br><br>• Nutzungsdaten (Login-Zeiten, Gravuranzahl)<br><br>• Bestelldaten über verbundene Drittanbieter (z. B. Etsy, Amazon)<br><br>• Geräteinformationen und IP-Adressen"
+  heading_3: "3. Zweck der Datenverarbeitung"
+  text_3: "Die Datenverarbeitung erfolgt zur:<br><br>• Bereitstellung des Dienstes<br><br>• Vertragserfüllung gemäß Art. 6 Abs. 1 lit. b DSGVO<br><br>• Systemwartung, Support und Missbrauchserkennung<br><br>• Nutzung von Schnittstellen zu Drittanbietern auf Wunsch des Nutzers"
+  heading_4: "4. Drittanbieter & Datenweitergabe"
+  text_4: "Wir greifen auf APIs von Drittanbietern (z. B. Etsy, Amazon) zu, sofern der Nutzer dies konfiguriert. Dabei können personenbezogene Daten aus diesen Systemen abgerufen und temporär verarbeitet werden. Eine Weitergabe an Dritte erfolgt nur, wenn dies zur Vertragserfüllung notwendig ist oder gesetzlich vorgeschrieben wird."
+  heading_5: "5. Auftragsverarbeitung"
+  text_5: "Für Hosting, Betrieb und Support setzen wir Dienstleister im Rahmen der Auftragsverarbeitung gemäß Art. 28 DSGVO ein. Diese sind vertraglich verpflichtet, Daten vertraulich zu behandeln."
+  heading_6: "6. Speicherdauer"
+  text_6: "Personenbezogene Daten werden gelöscht, sobald sie für die genannten Zwecke nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen."
+  heading_7: "7. Rechte der Nutzer"
+  text_7_part1: "Sie haben das Recht auf:<br><br>• Auskunft (Art. 15 DSGVO)<br><br>• Berichtigung (Art. 16 DSGVO)<br><br>• Löschung (Art. 17 DSGVO)<br><br>• Einschränkung der Verarbeitung (Art. 18 DSGVO)<br><br>• Datenübertragbarkeit (Art. 20 DSGVO)<br><br>• Widerspruch (Art. 21 DSGVO)"
+  text_7_part2: "Bitte wenden Sie sich zur Ausübung dieser Rechte an: info"
+  heading_8: "8. Zahlungsdienstleister Stripe"
+  text_8_part1: "Zur Zahlungsabwicklung verwenden wir Stripe. Bei der Bestellung werden Zahlungsdaten (z. B. Kreditkartennummer, Name, Adresse) direkt an Stripe übermittelt. Wir erhalten keine vollständigen Zahlungsdetails."
+  text_8_part2: "Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an sicherer Zahlungsabwicklung). Mehr Informationen zur Datenverarbeitung durch Stripe finden Sie unter: <a href=\"https://stripe.com/de/privacy\" class=\"text-black underline\" target=\"_blank\">https://stripe.com/de/privacy</a>"
+
+agb:
+  title: "Allgemeine Geschäftsbedingungen"
+  heading: "Allgemeine Geschäftsbedingungen (AGB)"
+  back: "Zurück"
+  imprint: "Impressum"
+  privacy_policy: "Datenschutzerklärung"
+  section_1_title: "Geltungsbereich"
+  section_1_content: "Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge zwischen dem Nutzer (nachfolgend \"Kunde\") und SHOP2LASER (nachfolgend \"Anbieter\"), die über die Plattform geschlossen werden. Mit der Registrierung erkennt der Kunde diese AGB als verbindlich an."
+  section_2_title: "Vertragsgegenstand"
+  section_2_content: "SHOP2LASER ist ein cloudbasierter Software-Service zur Erstellung von SVG-Dateien für die Lasergravur. Der Export erfolgt zur Weiterverarbeitung in Software wie Lightburn."
+  section_3_title: "Registrierung und Nutzerkonto"
+  section_3_content: "Zur Nutzung des Dienstes ist eine Registrierung erforderlich. Der Kunde verpflichtet sich, bei der Registrierung wahrheitsgemäße Angaben zu machen und Zugangsdaten vertraulich zu behandeln."
+  section_4_title: "Leistungsbeschreibung & Tarife"
+  section_4_content: |
+    <p class="font-semibold mt-4">Tarif "Selbstständige"</p>
+    <ul class="mt-4 space-y-3 text-md text-gray-700">
+    <li class="flex items-center">
+    <span>eine Lasermaschine (CO₂- oder Faserlaser, alle Hersteller)</span>
+    </li>
+    <li class="flex items-center">
+    <span>100% Anbindungskosten</span>
+    </li>
+    <li class="flex items-center">
+    <span>Alle aktuellen und zukünftigen Funktionen</span>
+    </li>
+    <li class="flex items-center">
+    <span>jede weitere Gravur 0,10 € netto.</span>
+    </li>
+    </ul>
+
+    <p class="font-semibold mt-4">Tarif "Unternehmen"</p>
+    <ul class="mt-4 space-y-3 text-md text-gray-700">
+    <li class="flex items-center">
+    <span>10+ Lasermaschinen (CO₂- oder Faserlaser, alle Hersteller)</span>
+    </li>
+    <li class="flex items-center">
+    <span>50% Rabatt auf deine Anbindungskosten</span>
+    </li>
+    <li class="flex items-center">
+    <span>Alle aktuellen und zukünftigen Funktionen</span>
+    </li>
+    <li class="flex items-center">
+    <span>jede weitere Gravur 0,10 € netto.</span>
+    </li>
+    </ul>
+  section_5_title: "Verfügbarkeit & Haftungsausschluss"
+  section_5_content: "Der Anbieter bemüht sich um eine hohe Verfügbarkeit der Plattform, übernimmt jedoch keine Gewähr für unterbrechungsfreie Erreichbarkeit. Der Anbieter haftet nicht für direkte oder indirekte Schäden infolge von Ausfällen, insbesondere bei unternehmensinterner Prozessintegration. Die Nutzung erfolgt auf eigenes Risiko."
+  section_6_title: "Pflichten des Kunden"
+  section_6_content: "Der Kunde verpflichtet sich zur rechtmäßigen Nutzung. Das Erstellen, Hochladen oder Verwenden urheberrechtsverletzender Inhalte ist untersagt. Verstöße können zur Sperrung führen."
+  section_7_title: "Zahlungsbedingungen"
+  section_7_content: "Alle Preise verstehen sich netto zzgl. USt. Die Abrechnung erfolgt monatlich im Voraus. Überschreitungen der Gravurlimits werden entsprechend der Staffelung nachberechnet."
+  section_8_title: "Kündigung"
+  section_8_content: "Kunden können monatlich kündigen. Bei Kündigung innerhalb eines laufenden Abrechnungszeitraums besteht kein Anspruch auf Rückerstattung."
+  section_9_title: "Schlussbestimmungen"
+  section_9_content: "Es gilt deutsches Recht. Gerichtsstand ist der Sitz des Anbieters, sofern es sich beim Kunden um ein Unternehmen handelt."
+  section_10_title: "Nutzung von Schnittstellen / API-Verbindungen"
+  section_10_content: "SHOP2LASER bietet optionale Schnittstellen zu Drittplattformen wie Etsy oder Amazon sowie ggf. zu eigenen Systemen des Kunden (z. B. Webshops, ERP). Der Kunde ermächtigt SHOP2LASER, im Rahmen der Vertragserfüllung auf diese Systeme zuzugreifen, Bestelldaten zu lesen und zu verarbeiten.<br><br>Der Kunde ist dafür verantwortlich, die rechtliche Zulässigkeit dieser Datenübertragungen sicherzustellen, insbesondere in Hinblick auf Datenschutz und Nutzungsbedingungen der Drittanbieter. SHOP2LASER haftet nicht für Fehler oder Ausfälle in Dritt-APIs, fehlerhafte Daten oder wirtschaftliche Schäden infolge automatisierter Verarbeitung."
+  section_11_title: "Zahlungsabwicklung über Stripe"
+  section_11_content: "Die Abwicklung der Zahlungen erfolgt über den Zahlungsdienstleister Stripe (Stripe Payments Europe Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Irland). Es gelten ergänzend die Geschäftsbedingungen und Datenschutzrichtlinien von Stripe. SHOP2LASER speichert selbst keine Zahlungsinformationen wie Kreditkartennummern oder Bankverbindungen.<br><br>Im Falle von Rücklastschriften, Kreditkartenproblemen oder Verdachtsfällen von Betrug behalten wir uns das Recht vor, Benutzerkonten bis zur Klärung zu sperren."
