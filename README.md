@@ -137,10 +137,10 @@ docker compose up -d db
 docker compose ps
 ```
 
-Mailpit, WebDAV und FTP-Testdienste aus `compose.override.yaml` können bei Bedarf ebenfalls gestartet werden:
+Starte Mailpit für die Bestätigungsmail des ersten Administrators. SMTP und Posteingang sind damit nur auf deinem Rechner erreichbar.
 
 ```bash
-docker compose up -d mailer webdav ftps
+docker compose run -d --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 mailer
 ```
 
 #### 4. Lokale Konfiguration anlegen
@@ -161,7 +161,7 @@ DATABASE_USER=root
 DATABASE_PASSWORD=root
 
 MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0
-MAILER_DSN=null://null
+MAILER_DSN=smtp://127.0.0.1:1025
 LOCK_DSN=flock
 HTTPS_ONLY=0
 CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'
@@ -244,7 +244,7 @@ Starte danach die Anwendung:
 symfony serve
 ```
 
-SHOP2LASER ist anschließend üblicherweise unter `https://127.0.0.1:8000` erreichbar.
+Öffne auf der von Symfony angezeigten lokalen Adresse den Pfad `/resend-verification`. Gib dort die E-Mail-Adresse des gerade angelegten Administrators ein. Lass den Worker laufen, öffne den Mailpit-Posteingang unter `http://127.0.0.1:8025` und folge dem Bestätigungslink. Er gilt 24 Stunden. Melde dich anschließend unter `/login` mit der bestätigten Adresse und deinem Passwort an.
 
 #### 8. Installation prüfen
 
@@ -439,10 +439,10 @@ docker compose up -d db
 docker compose ps
 ```
 
-You can also start the Mailpit, WebDAV, and FTP test services defined in `compose.override.yaml` when needed:
+Start Mailpit to receive the first administrator’s verification email. These port bindings keep SMTP and the inbox on your local machine.
 
 ```bash
-docker compose up -d mailer webdav ftps
+docker compose run -d --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 mailer
 ```
 
 #### 4. Create your local configuration
@@ -463,7 +463,7 @@ DATABASE_USER=root
 DATABASE_PASSWORD=root
 
 MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0
-MAILER_DSN=null://null
+MAILER_DSN=smtp://127.0.0.1:1025
 LOCK_DSN=flock
 HTTPS_ONLY=0
 CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'
@@ -546,7 +546,7 @@ Then start the application:
 symfony serve
 ```
 
-SHOP2LASER is usually available at `https://127.0.0.1:8000`.
+Open `/resend-verification` at the local address printed by Symfony. Enter the email address you used to create the administrator. Keep the worker running, open the Mailpit inbox at `http://127.0.0.1:8025`, and follow the verification link. It expires after 24 hours. Then sign in at `/login` with the verified address and your password.
 
 #### 8. Verify the installation
 
