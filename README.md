@@ -100,10 +100,12 @@ Einrichtung und Beratung sind kostenpflichtige Leistungen auf Stundensatzbasis. 
 
 Die folgenden Schritte bilden eine lokale Entwicklungsinstallation ab. Für einen Produktivbetrieb brauchst du zusätzlich unter anderem TLS, Backups, Monitoring, dauerhaft laufende Worker, Cronjobs und ein abgestimmtes Secret-Management.
 
+> **Stand 9. Dezember 2026:** Auf einem frischen Klon blockiert Composer 2.11 die Installation. Die in [composer.json](composer.json) festgelegten Symfony-7.2-Pakete sind von Sicherheitsmeldungen betroffen. Mit den Schritten ab der Installation der Abhängigkeiten kannst du fortfahren, sobald eine korrigierte Version verfügbar ist.
+
 #### 1. Voraussetzungen
 
 - PHP 8.2 oder neuer; PHP 8.4 wird empfohlen
-- PHP-Erweiterungen: `ctype`, `dom`, `gd`, `iconv`, `xsl` und `zip`
+- PHP-Erweiterungen: `ctype`, `dom`, `gd`, `iconv`, `pdo_mysql`, `xsl` und `zip`
 - Composer
 - MariaDB 11.4
 - Node.js und npm
@@ -116,15 +118,14 @@ Für das Node-Paket `canvas` werden native Bibliotheken benötigt. Unter macOS k
 brew install pkg-config cairo pango libpng jpeg giflib librsvg pixman
 ```
 
-#### 2. Repository klonen und Abhängigkeiten installieren
+#### 2. Öffentliches Repository klonen
 
 Klone das Repository und wechsle anschließend in das Projektverzeichnis:
 
 ```bash
-git clone https://github.com/saxony-switzerland-developers/shop2laser_symfony.git
+git clone https://github.com/shop2laserprojects/shop2laser_symfony.git
 cd shop2laser_symfony
-composer install
-npm ci
+touch .env
 ```
 
 #### 3. Datenbank starten
@@ -144,7 +145,7 @@ docker compose up -d mailer webdav ftps
 
 #### 4. Lokale Konfiguration anlegen
 
-Lege deine lokalen Werte in `.env.local` ab. Diese Datei darf keine echten Zugangsdaten enthalten, die in Git eingecheckt werden.
+Symfony liest zuerst die in Schritt 2 angelegte `.env`. Speichere deine lokalen Einstellungen und Zugangsdaten in der von Git ignorierten Datei `.env.local`.
 
 Ein minimales Beispiel für die mitgelieferte MariaDB:
 
@@ -163,6 +164,7 @@ MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0
 MAILER_DSN=null://null
 LOCK_DSN=flock
 HTTPS_ONLY=0
+CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'
 
 TEXT_TO_SVG_SERVER_URL=http://127.0.0.1:3000
 EPILOG_SERVER_URL=http://127.0.0.1:3002
@@ -176,15 +178,17 @@ php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
 
 Erzeuge für `APP_SECRET` und `ENCRYPTION_KEY` jeweils einen eigenen Wert. Bewahre den `ENCRYPTION_KEY` dauerhaft und sicher auf: Ohne den ursprünglichen Schlüssel können gespeicherte API- und Dateiübertragungszugänge nicht mehr entschlüsselt werden.
 
-Stripe, Amazon, Etsy und andere optionale Integrationen benötigen zusätzliche Variablen und eigene Zugangsdaten. Die benötigten Variablennamen sind in `.env` und `config/services.yaml` dokumentiert. Trage niemals echte Secrets in versionierte Dateien ein.
+Stripe, Amazon, Etsy und andere optionale Integrationen benötigen zusätzliche Variablen und eigene Zugangsdaten. Die Variablennamen findest du in der [Dienstkonfiguration](config/services.yaml).
 
-#### 5. Datenbank vorbereiten
+#### 5. Abhängigkeiten installieren und Datenbank vorbereiten
 
 ```bash
+composer install
+npm ci
 php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
-Einen Benutzer kannst du über `/register` anlegen. Alternativ steht lokal der Konsolenbefehl zur Verfügung:
+Lege den ersten Administrator in deiner eigenen Installation über die Konsole an.
 
 ```bash
 php bin/console app:create-user you@example.com 'choose-a-strong-password' ROLE_ADMIN
@@ -251,19 +255,7 @@ php bin/phpunit
 node --check scripts/text-to-svg-server.js
 ```
 
-Die Cypress-End-to-End-Tests benötigen eine laufende Anwendung:
-
-```bash
-npx cypress run
-```
-
-Weitere technische Dokumentation:
-
-- [Entwicklung und Deployment](DEVELOPMENT.md)
-- [Server-Migration](MIGRATION-CX23.md)
-- [Verwaltung von API-Zugangsdaten](README-api-credentials-management.md)
-- [Deployment der Epilog-Generatoren](DEPLOYMENT-EPILOG-GENERATORS.md)
-- Interaktive API-Dokumentation einer laufenden Instanz: `/api/doc`
+Die interaktive API-Dokumentation findest du auf deiner laufenden Instanz unter `/api/doc`. Die [Messenger-Konfiguration](config/packages/messenger.yaml) zeigt, welche Nachrichten der Worker verarbeitet.
 
 ### Häufige Fragen
 
@@ -308,7 +300,7 @@ Für eine zuverlässige Umwandlung personalisierter Texte in Pfade sollte der mi
 
 #### Ist die Anwendung nach dem lokalen Start produktionsbereit?
 
-Nein. Ein Produktivbetrieb benötigt mindestens einen abgesicherten Webserver, TLS, sichere Secrets, Backups, Monitoring, Worker-Prozessverwaltung, geplante Import- und Wartungsjobs sowie Tests mit den tatsächlichen Shop-, Produkt- und Laserdaten. Hinweise zur bestehenden Deployment-Struktur stehen in [`DEVELOPMENT.md`](DEVELOPMENT.md).
+Nein. Ein Produktivbetrieb benötigt mindestens einen abgesicherten Webserver, TLS, sichere Secrets, Backups, Monitoring, Worker-Prozessverwaltung, geplante Import- und Wartungsjobs sowie Tests mit den tatsächlichen Shop-, Produkt- und Laserdaten.
 
 #### Wo bekomme ich Hilfe?
 
@@ -410,10 +402,12 @@ Setup and consulting are paid services billed at an hourly rate. Scope, availabi
 
 The following steps describe a local development installation. A production deployment also requires TLS, backups, monitoring, continuously running workers, scheduled jobs, and appropriate secret management.
 
+> **December 9, 2026:** On a fresh clone, Composer 2.11 blocks installation because security advisories affect the Symfony 7.2 packages required by [composer.json](composer.json). Continue with dependency installation and the steps that follow once a corrected version is available.
+
 #### 1. Requirements
 
 - PHP 8.2 or newer; PHP 8.4 is recommended
-- PHP extensions: `ctype`, `dom`, `gd`, `iconv`, `xsl`, and `zip`
+- PHP extensions: `ctype`, `dom`, `gd`, `iconv`, `pdo_mysql`, `xsl`, and `zip`
 - Composer
 - MariaDB 11.4
 - Node.js and npm
@@ -426,15 +420,14 @@ The Node.js `canvas` package requires native libraries. On macOS, install them w
 brew install pkg-config cairo pango libpng jpeg giflib librsvg pixman
 ```
 
-#### 2. Clone the repository and install dependencies
+#### 2. Clone the public repository
 
 Clone the repository, then enter the project directory:
 
 ```bash
-git clone https://github.com/saxony-switzerland-developers/shop2laser_symfony.git
+git clone https://github.com/shop2laserprojects/shop2laser_symfony.git
 cd shop2laser_symfony
-composer install
-npm ci
+touch .env
 ```
 
 #### 3. Start the database
@@ -454,7 +447,7 @@ docker compose up -d mailer webdav ftps
 
 #### 4. Create your local configuration
 
-Store local values in `.env.local`. Never commit real credentials from this file to Git.
+Symfony first reads the `.env` file created in step 2. Store your local settings and credentials in `.env.local`, which Git ignores.
 
 A minimal example for the included MariaDB service:
 
@@ -473,6 +466,7 @@ MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0
 MAILER_DSN=null://null
 LOCK_DSN=flock
 HTTPS_ONLY=0
+CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'
 
 TEXT_TO_SVG_SERVER_URL=http://127.0.0.1:3000
 EPILOG_SERVER_URL=http://127.0.0.1:3002
@@ -486,15 +480,17 @@ php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
 
 Generate separate values for `APP_SECRET` and `ENCRYPTION_KEY`. Keep the `ENCRYPTION_KEY` safe and permanent: stored API and file-transfer credentials cannot be decrypted without the original key.
 
-Stripe, Amazon, Etsy, and other optional integrations require additional environment variables and service-specific credentials. The required variable names are documented in `.env` and `config/services.yaml`. Never place real secrets in version-controlled files.
+Stripe, Amazon, Etsy, and other optional integrations require additional environment variables and service-specific credentials. See the [service configuration](config/services.yaml) for the variable names.
 
-#### 5. Prepare the database
+#### 5. Install dependencies and prepare the database
 
 ```bash
+composer install
+npm ci
 php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
-Create a user through `/register`. For local environments, you may also use the console command:
+Create the first administrator from the console on your own installation.
 
 ```bash
 php bin/console app:create-user you@example.com 'choose-a-strong-password' ROLE_ADMIN
@@ -561,19 +557,7 @@ php bin/phpunit
 node --check scripts/text-to-svg-server.js
 ```
 
-The Cypress end-to-end tests require a running application:
-
-```bash
-npx cypress run
-```
-
-Additional technical documentation:
-
-- [Development and deployment](DEVELOPMENT.md)
-- [Server migration](MIGRATION-CX23.md)
-- [API credential management](README-api-credentials-management.md)
-- [Epilog generator deployment](DEPLOYMENT-EPILOG-GENERATORS.md)
-- Interactive API documentation on a running instance: `/api/doc`
+Open `/api/doc` on your running instance for the interactive API documentation. The [Messenger configuration](config/packages/messenger.yaml) shows which messages the worker processes.
 
 ### Frequently asked questions
 
@@ -618,7 +602,7 @@ The included Node.js service should be running to reliably convert personalized 
 
 #### Is the application production-ready after I start it locally?
 
-No. Production use requires at least a secured web server, TLS, safe secret storage, backups, monitoring, worker process management, scheduled import and maintenance jobs, and testing with your actual stores, products, and laser equipment. See [`DEVELOPMENT.md`](DEVELOPMENT.md) for the existing deployment structure.
+No. Production use requires at least a secured web server, TLS, safe secret storage, backups, monitoring, worker process management, scheduled import and maintenance jobs, and testing with your actual stores, products, and laser equipment.
 
 #### Where can I get help?
 
